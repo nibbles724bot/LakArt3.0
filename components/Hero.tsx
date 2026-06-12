@@ -19,7 +19,7 @@ export default function Hero() {
           <defs>
             <radialGradient id="vignette" cx="50%" cy="55%" r="75%">
               <stop offset="40%" stopColor="rgba(0,0,0,0)" />
-              <stop offset="100%" stopColor="rgba(0,0,0,0.55)" />
+              <stop offset="100%" stopColor="rgba(0,0,0,0.6)" />
             </radialGradient>
             <filter id="hero-blur">
               <feGaussianBlur stdDeviation="60" />
@@ -57,7 +57,11 @@ export default function Hero() {
           >
             <span className="block w-10 rule" />
             <span className="font-han text-[11px] tracking-[0.6em] text-[var(--fg-muted)]">
-              全球華人硯文化 · 數位博物館
+              饗觀塁・LAK ARTS
+            </span>
+            <span className="block w-6 rule opacity-50" />
+            <span className="font-han text-[11px] tracking-[0.5em] text-[var(--fg-faint)]">
+              全球華人硯文化．數位博物館
             </span>
           </motion.div>
 
@@ -65,10 +69,11 @@ export default function Hero() {
             initial={{ opacity: 0, filter: "blur(20px)", y: 30 }}
             animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
             transition={{ duration: 2.0, ease: [0.16, 1, 0.3, 1], delay: 0.25 }}
-            className="font-han font-light text-[var(--fg)] leading-[1.05] tracking-[0.04em] text-[clamp(2.6rem,6.6vw,6.4rem)]"
+            className="font-han font-medium text-[var(--fg)] leading-[1.05] tracking-[0.04em] text-[clamp(2.8rem,7vw,7rem)]"
+            style={{ textShadow: "0 1px 30px rgba(184,153,104,0.08)" }}
           >
             <span className="block">一方硯，</span>
-            <span className="block italic font-display text-[var(--gold)] text-[clamp(1.6rem,3.4vw,3.2rem)] tracking-[0.18em] mt-3 mb-2 ml-1">
+            <span className="block italic font-display text-[var(--gold)] text-[clamp(1.6rem,3.4vw,3.2rem)] tracking-[0.18em] mt-3 mb-2 ml-1 font-normal">
               one stone, one millennium ——
             </span>
             <span className="block">承載千年文脈。</span>
@@ -78,7 +83,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.2, delay: 1.0 }}
-            className="mt-10 max-w-[36ch] text-[var(--fg-muted)] font-han text-[15px] md:text-[16px] leading-[2.0] tracking-[0.18em]"
+            className="mt-10 max-w-[36ch] text-[var(--fg-muted)] font-han text-[15px] md:text-[17px] leading-[2.0] tracking-[0.18em] font-normal"
           >
             私人典藏 ・ 學術研究 ・ 數位傳承。<br />
             收藏不只是擁有，而是守護文明的痕跡。
@@ -113,7 +118,7 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Right: cinematic inkstone */}
+        {/* Right: cinematic inkstone plate */}
         <div className="md:col-span-5 relative">
           <motion.div
             initial={{ opacity: 0, scale: 1.06, filter: "blur(18px)" }}
@@ -122,48 +127,30 @@ export default function Hero() {
             className="relative aspect-[4/5] w-full"
           >
             {/* Frame */}
-            <div className="absolute inset-0 border border-[var(--rule)] pointer-events-none" />
-            <div className="absolute -inset-px rounded-none pointer-events-none" style={{
+            <div className="absolute inset-0 border border-[var(--rule)] pointer-events-none z-20" />
+            <div className="absolute -inset-px pointer-events-none z-20" style={{
               background: "linear-gradient(135deg, rgba(184,153,104,0.18), transparent 40%, rgba(139,44,32,0.10))",
               mixBlendMode: "screen",
             }} />
 
-            {/* Studio backdrop */}
-            <div className="absolute inset-0 overflow-hidden">
-              <div
-                className="absolute inset-0 animate-slow-pan"
-                style={{
-                  background:
-                    "radial-gradient(ellipse 70% 60% at 50% 35%, rgba(184,153,104,0.20), transparent 65%), linear-gradient(180deg, #1a1410 0%, #0e0b08 60%, #221a14 100%)",
-                }}
-              />
-              {/* Light shaft */}
-              <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-[140%] h-[140%]"
-                style={{
-                  background: "conic-gradient(from 200deg at 60% 0%, rgba(245,239,228,0.10), transparent 30%, rgba(245,239,228,0.06) 60%, transparent 90%)",
-                  mixBlendMode: "screen",
-                  opacity: 0.7,
-                }}
-              />
-              {/* Wisp */}
-              <div className="absolute inset-x-0 bottom-0 h-1/2"
-                style={{
-                  background: "linear-gradient(180deg, transparent, rgba(0,0,0,0.6))",
-                }}
-              />
-            </div>
+            {/* Studio scene */}
+            <StudioScene />
 
             {/* Inkstone */}
-            <div className="absolute inset-x-0 bottom-[10%] flex justify-center">
-              <InkstoneArt hue="#2a1f17" form="oval" className="w-[88%] drop-shadow-[0_30px_60px_rgba(0,0,0,0.7)]" />
+            <div className="absolute inset-x-0 bottom-[18%] flex justify-center z-10">
+              <InkstoneArt
+                hue="#2a1f17"
+                form="oval"
+                className="w-[88%] drop-shadow-[0_30px_60px_rgba(0,0,0,0.85)]"
+              />
             </div>
 
             {/* Float caption */}
-            <div className="absolute top-6 left-6 text-[var(--paper)]/70">
+            <div className="absolute top-6 left-6 text-[var(--paper)]/80 z-30">
               <p className="font-display italic text-[11px] tracking-[0.3em]">PLATE I</p>
               <p className="font-han text-[11px] tracking-[0.4em] mt-1">歙州・龍尾石</p>
             </div>
-            <div className="absolute bottom-6 right-6 text-right text-[var(--paper)]/70">
+            <div className="absolute bottom-6 right-6 text-right text-[var(--paper)]/80 z-30">
               <p className="font-han text-[11px] tracking-[0.4em]">北宋・元豐三年</p>
               <p className="font-display italic text-[10px] tracking-[0.25em] mt-1">N.S. · A.D. 1080</p>
             </div>
@@ -175,7 +162,7 @@ export default function Hero() {
               "bottom-2 left-2 border-b border-l",
               "bottom-2 right-2 border-b border-r",
             ].map((c) => (
-              <span key={c} className={`absolute ${c} w-3 h-3 border-[var(--gold)]/60`} />
+              <span key={c} className={`absolute ${c} w-3 h-3 border-[var(--gold)]/60 z-30`} />
             ))}
           </motion.div>
 
@@ -202,6 +189,172 @@ export default function Hero() {
         <span className="block h-10 w-px bg-current opacity-60 animate-shimmer" />
       </motion.div>
     </section>
+  );
+}
+
+function StudioScene() {
+  return (
+    <div className="absolute inset-0 overflow-hidden">
+      {/* Backdrop room */}
+      <div
+        className="absolute inset-0 animate-slow-pan"
+        style={{
+          background:
+            "radial-gradient(ellipse 70% 60% at 50% 30%, rgba(184,153,104,0.22), transparent 65%), linear-gradient(180deg, #1a1410 0%, #0e0b08 55%, #221a14 100%)",
+        }}
+      />
+
+      {/* Window light shaft */}
+      <svg className="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="shaft" x1="20%" y1="0%" x2="80%" y2="100%">
+            <stop offset="0%" stopColor="rgba(245,239,228,0.18)" />
+            <stop offset="60%" stopColor="rgba(245,239,228,0.06)" />
+            <stop offset="100%" stopColor="rgba(245,239,228,0)" />
+          </linearGradient>
+          <linearGradient id="shaft2" x1="0%" y1="0%" x2="40%" y2="100%">
+            <stop offset="0%" stopColor="rgba(245,239,228,0.12)" />
+            <stop offset="100%" stopColor="rgba(245,239,228,0)" />
+          </linearGradient>
+          <filter id="shaft-blur">
+            <feGaussianBlur stdDeviation="3" />
+          </filter>
+        </defs>
+        <polygon
+          points="40,0 75,0 92,68 56,72"
+          fill="url(#shaft)"
+          filter="url(#shaft-blur)"
+          style={{ mixBlendMode: "screen" } as any}
+          transform="scale(8 8)"
+        />
+        <polygon
+          points="20,0 30,0 60,40 50,46"
+          fill="url(#shaft2)"
+          filter="url(#shaft-blur)"
+          style={{ mixBlendMode: "screen" } as any}
+          transform="scale(8 8)"
+          opacity="0.8"
+        />
+      </svg>
+
+      {/* Dust particles */}
+      <svg className="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="xMidYMid slice">
+        {Array.from({ length: 24 }).map((_, i) => {
+          const x = ((i * 73) % 100);
+          const y = ((i * 137) % 80) + 5;
+          const r = 0.6 + ((i * 11) % 5) * 0.18;
+          return (
+            <circle
+              key={i}
+              cx={`${x}%`}
+              cy={`${y}%`}
+              r={r}
+              fill="rgba(245,239,228,0.55)"
+              opacity={0.25 + ((i * 17) % 50) / 100}
+            >
+              <animate
+                attributeName="cy"
+                values={`${y}%;${y - 5}%;${y}%`}
+                dur={`${8 + (i % 5) * 2}s`}
+                repeatCount="indefinite"
+              />
+              <animate
+                attributeName="opacity"
+                values="0.15;0.55;0.15"
+                dur={`${6 + (i % 4) * 2}s`}
+                repeatCount="indefinite"
+              />
+            </circle>
+          );
+        })}
+      </svg>
+
+      {/* Wooden desk surface (lower portion) */}
+      <div className="absolute inset-x-0 bottom-0 h-[36%]">
+        {/* desk top with wood gradient */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(58,40,28,0) 0%, rgba(58,40,28,0.55) 16%, rgba(34,20,12,0.95) 100%)",
+          }}
+        />
+        {/* wood grain */}
+        <svg className="absolute inset-0 w-full h-full" preserveAspectRatio="none">
+          <defs>
+            <filter id="wood-grain">
+              <feTurbulence type="turbulence" baseFrequency="0.012 0.6" numOctaves="2" seed="5" />
+              <feColorMatrix values="0 0 0 0 0.18  0 0 0 0 0.12  0 0 0 0 0.08  0 0 0 0.45 0" />
+            </filter>
+          </defs>
+          <rect width="100%" height="100%" filter="url(#wood-grain)" opacity="0.55" />
+        </svg>
+        {/* table edge highlight */}
+        <div
+          className="absolute inset-x-0 top-0 h-[3px]"
+          style={{
+            background:
+              "linear-gradient(90deg, transparent, rgba(184,153,104,0.45) 30%, rgba(184,153,104,0.6) 50%, rgba(184,153,104,0.45) 70%, transparent)",
+            filter: "blur(0.4px)",
+          }}
+        />
+        {/* desk reflection beneath inkstone */}
+        <div
+          className="absolute inset-x-0 top-0 h-[55%]"
+          style={{
+            background:
+              "radial-gradient(ellipse 40% 100% at 50% 0%, rgba(245,239,228,0.05), transparent 70%)",
+          }}
+        />
+      </div>
+
+      {/* Bottom vignette */}
+      <div
+        className="absolute inset-x-0 bottom-0 h-1/2 pointer-events-none"
+        style={{ background: "linear-gradient(180deg, transparent, rgba(0,0,0,0.7))" }}
+      />
+
+      {/* Scroll on desk (left) */}
+      <svg
+        className="absolute left-[6%] bottom-[12%] w-[28%] opacity-60"
+        viewBox="0 0 200 60"
+        aria-hidden
+      >
+        <rect x="0" y="22" width="200" height="14" rx="2" fill="rgba(245,239,228,0.85)" />
+        <rect x="0" y="22" width="200" height="2" fill="rgba(184,153,104,0.55)" />
+        <rect x="0" y="34" width="200" height="2" fill="rgba(184,153,104,0.55)" />
+        <ellipse cx="0" cy="29" rx="6" ry="9" fill="rgba(60,40,25,0.9)" />
+        <ellipse cx="200" cy="29" rx="6" ry="9" fill="rgba(60,40,25,0.9)" />
+        {/* faint brushstrokes */}
+        <path d="M 30 28 L 50 28 M 60 28 L 75 28 M 85 28 L 110 28 M 120 28 L 140 28"
+          stroke="rgba(0,0,0,0.4)" strokeWidth="0.6" />
+      </svg>
+
+      {/* Brush leaning right (small) */}
+      <svg
+        className="absolute right-[8%] bottom-[10%] w-[22%] opacity-65"
+        viewBox="0 0 160 80"
+        aria-hidden
+      >
+        <line x1="20" y1="68" x2="140" y2="14" stroke="#8b6c3f" strokeWidth="3" strokeLinecap="round" />
+        <ellipse cx="22" cy="68" rx="5" ry="9" fill="#1a1410" transform="rotate(-25 22 68)" />
+        <line x1="14" y1="74" x2="30" y2="62" stroke="rgba(0,0,0,0.7)" strokeWidth="1.4" />
+        {/* Cap end */}
+        <circle cx="142" cy="12" r="3" fill="#b89968" />
+      </svg>
+
+      {/* Tea cup back-left (very small) */}
+      <svg
+        className="absolute left-[16%] bottom-[26%] w-[8%] opacity-50"
+        viewBox="0 0 60 60"
+        aria-hidden
+      >
+        <ellipse cx="30" cy="30" rx="22" ry="6" fill="rgba(0,0,0,0.7)" />
+        <path d="M 8 28 Q 8 50 30 50 Q 52 50 52 28 Z" fill="rgba(36,24,16,1)" />
+        <ellipse cx="30" cy="28" rx="22" ry="6" fill="rgba(245,239,228,0.08)" />
+        <ellipse cx="30" cy="28" rx="14" ry="3" fill="rgba(0,0,0,0.85)" />
+      </svg>
+    </div>
   );
 }
 

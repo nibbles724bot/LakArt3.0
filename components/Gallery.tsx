@@ -17,7 +17,11 @@ export default function Gallery() {
         setActive((i) => (i! - 1 + galleryItems.length) % galleryItems.length);
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    if (active !== null) document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
   }, [active]);
 
   return (
@@ -142,16 +146,39 @@ export default function Gallery() {
               </button>
               <button
                 onClick={() => setActive(null)}
-                className="absolute top-4 right-4 h-9 w-9 grid place-items-center text-[var(--paper)]/70 hover:text-[var(--paper)] border border-[var(--paper)]/15"
+                className="absolute top-4 right-4 h-9 w-9 grid place-items-center text-[var(--paper)]/70 hover:text-[var(--paper)] hover:border-[var(--cinnabar)] hover:bg-[var(--cinnabar)]/40 border border-[var(--paper)]/15 transition"
                 aria-label="close"
               >
-                ✕
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
               </button>
+
+              {/* keyboard hint */}
+              <div className="absolute -bottom-12 left-0 right-0 flex items-center justify-center gap-6 text-[10px] tracking-[0.3em] text-[var(--paper)]/55">
+                <span className="flex items-center gap-2">
+                  <KbdLight>esc</KbdLight>
+                  <span className="font-han">關閉</span>
+                </span>
+                <span className="flex items-center gap-2">
+                  <KbdLight>←</KbdLight>
+                  <KbdLight>→</KbdLight>
+                  <span className="font-han">前後</span>
+                </span>
+              </div>
             </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
     </section>
+  );
+}
+
+function KbdLight({ children }: { children: React.ReactNode }) {
+  return (
+    <kbd className="inline-flex items-center justify-center min-w-[22px] h-5 px-1.5 border border-[var(--paper)]/25 font-display italic text-[10px] text-[var(--paper)]/70 bg-[var(--paper)]/5">
+      {children}
+    </kbd>
   );
 }
 

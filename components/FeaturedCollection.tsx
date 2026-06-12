@@ -1,13 +1,35 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { featuredCollection } from "@/lib/data";
 import { InkstoneArt, formForIndex } from "./Inkstone";
 import SectionHeader from "./SectionHeader";
 
 export default function FeaturedCollection() {
   const [active, setActive] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!active) return;
+    const idx = featuredCollection.findIndex((x) => x.id === active);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActive(null);
+      if (e.key === "ArrowRight") {
+        setActive(featuredCollection[(idx + 1) % featuredCollection.length].id);
+      }
+      if (e.key === "ArrowLeft") {
+        setActive(
+          featuredCollection[(idx - 1 + featuredCollection.length) % featuredCollection.length].id
+        );
+      }
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [active]);
 
   return (
     <section
@@ -142,24 +164,61 @@ export default function FeaturedCollection() {
       </div>
 
       {/* Modal */}
-      {active && (
-        <CollectionModal id={active} onClose={() => setActive(null)} />
-      )}
+      <AnimatePresence>
+        {active && (
+          <CollectionModal
+            id={active}
+            onClose={() => setActive(null)}
+            onPrev={() => {
+              const idx = featuredCollection.findIndex((x) => x.id === active);
+              setActive(
+                featuredCollection[(idx - 1 + featuredCollection.length) % featuredCollection.length].id
+              );
+            }}
+            onNext={() => {
+              const idx = featuredCollection.findIndex((x) => x.id === active);
+              setActive(featuredCollection[(idx + 1) % featuredCollection.length].id);
+            }}
+          />
+        )}
+      </AnimatePresence>
     </section>
   );
 }
 
-function CollectionModal({ id, onClose }: { id: string; onClose: () => void }) {
+function CollectionModal({
+  id,
+  onClose,
+  onPrev,
+  onNext,
+}: {
+  id: string;
+  onClose: () => void;
+  onPrev: () => void;
+  onNext: () => void;
+}) {
   const item = featuredCollection.find((x) => x.id === id);
   if (!item) return null;
   const idx = featuredCollection.indexOf(item);
   return (
-    <div className="fixed inset-0 z-[100] lightbox-backdrop flex items-center justify-center px-6" onClick={onClose}>
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.4 }}
+      className="fixed inset-0 z-[100] lightbox-backdrop flex items-center justify-center px-6"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={`modal-${item.id}`}
+    >
       <motion.div
+        key={item.id}
         initial={{ opacity: 0, y: 30, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 20, scale: 0.98 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className="relative w-full max-w-[1100px] grid md:grid-cols-2 gap-0 border border-[var(--rule)] bg-[var(--bg)]"
+        className="relative w-full max-w-[1100px] grid md:grid-cols-2 gap-0 border border-[var(--rule)] bg-[var(--bg)] max-h-[92vh] overflow-y-auto no-scrollbar"
         onClick={(e) => e.stopPropagation()}
       >
         <div
@@ -169,21 +228,55 @@ function CollectionModal({ id, onClose }: { id: string; onClose: () => void }) {
           }}
         >
           <div className="absolute inset-0 flex items-center justify-center">
-            <InkstoneArt hue={item.hue} form={formForIndex(idx)} className="w-[78%] drop-shadow-[0_30px_60px_rgba(0,0,0,0.7)]" />
+            <InkstoneArt hue={item.hue} form={formForIndex(idx)} className="w-[82%] drop-shadow-[0_30px_60px_rgba(0,0,0,0.7)]" />
           </div>
           <div className="absolute top-4 left-4 text-[var(--paper)]/80">
             <p className="font-display italic text-[11px] tracking-[0.3em]">
               {item.catalogNumber}
             </p>
           </div>
+          {/* Frame ticks */}
+          {[
+            "top-2 left-2 border-t border-l",
+            "top-2 right-2 border-t border-r",
+            "bottom-2 left-2 border-b border-l",
+            "bottom-2 right-2 border-b border-r",
+          ].map((c) => (
+            <span key={c} className={`absolute ${c} w-3 h-3 border-[var(--gold)]/60`} />
+          ))}
         </div>
         <div className="p-8 md:p-12 flex flex-col gap-5">
-          <button onClick={onClose} aria-label="close" className="self-end h-8 w-8 grid place-items-center text-[var(--fg-muted)] hover:text-[var(--fg)]">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2">
-              <path d="M6 6l12 12M18 6L6 18" />
-            </svg>
-          </button>
-          <div>
+          <div className="flex items-center justify-between text-[var(--fg-faint)]">
+            <span className="font-display italic text-[11px] tracking-[0.3em]">
+              {String(idx + 1).padStart(2, "0")} / {String(featuredCollection.length).padStart(2, "0")}
+            </span>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={onPrev}
+                aria-label="previous"
+                className="h-8 w-8 grid place-items-center border border-[var(--rule)] hover:border-[var(--rule-strong)] text-[var(--fg-muted)] hover:text-[var(--fg)] transition"
+              >
+                ‹
+              </button>
+              <button
+                onClick={onNext}
+                aria-label="next"
+                className="h-8 w-8 grid place-items-center border border-[var(--rule)] hover:border-[var(--rule-strong)] text-[var(--fg-muted)] hover:text-[var(--fg)] transition"
+              >
+                ›
+              </button>
+              <button
+                onClick={onClose}
+                aria-label="close"
+                className="h-8 w-8 grid place-items-center border border-[var(--rule)] hover:border-[var(--cinnabar)] hover:text-[var(--cinnabar)] text-[var(--fg-muted)] transition ml-1"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div id={`modal-${item.id}`}>
             <h3 className="font-han text-[28px] leading-[1.3] tracking-[0.04em]">
               {item.nameZh}
             </h3>
@@ -219,8 +312,28 @@ function CollectionModal({ id, onClose }: { id: string; onClose: () => void }) {
           <p className="mt-4 font-han text-[14px] leading-[2.0] tracking-[0.05em] text-[var(--fg)]/85">
             {item.significance}
           </p>
+
+          <div className="mt-auto pt-6 border-t border-[var(--rule)] flex items-center justify-between text-[10px] tracking-[0.3em] text-[var(--fg-faint)]">
+            <span className="flex items-center gap-2">
+              <Kbd>esc</Kbd>
+              <span className="font-han">關閉</span>
+            </span>
+            <span className="flex items-center gap-2">
+              <Kbd>←</Kbd>
+              <Kbd>→</Kbd>
+              <span className="font-han">上下件</span>
+            </span>
+          </div>
         </div>
       </motion.div>
-    </div>
+    </motion.div>
+  );
+}
+
+function Kbd({ children }: { children: React.ReactNode }) {
+  return (
+    <kbd className="inline-flex items-center justify-center min-w-[24px] h-5 px-1.5 border border-[var(--rule-strong)] font-display italic text-[10px] tracking-[0.1em] text-[var(--fg-muted)] bg-[var(--bg-elev)]">
+      {children}
+    </kbd>
   );
 }

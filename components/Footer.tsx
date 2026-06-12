@@ -1,5 +1,7 @@
 "use client";
 
+import Logo from "./Logo";
+
 export default function Footer() {
   const year = 2026;
   return (
@@ -12,15 +14,13 @@ export default function Footer() {
       <div className="mx-auto max-w-[1480px] grid lg:grid-cols-12 gap-12 lg:gap-20">
         {/* Brand block */}
         <div className="lg:col-span-5">
-          <div className="flex items-center gap-4">
-            <div className="seal w-12 h-12 text-[12px]">硯</div>
-            <div className="leading-tight">
-              <p className="font-han text-[16px] tracking-[0.4em] text-[var(--fg)]">千年硯韻</p>
-              <p className="font-display italic text-[12px] tracking-[0.25em] text-[var(--fg-muted)]">
-                Qian-Nian Yan-Yun · Digital Museum of Chinese Inkstones
-              </p>
-            </div>
-          </div>
+          <Logo size={56} />
+          <p className="mt-6 font-han text-[15px] tracking-[0.4em] text-[var(--fg)]">
+            千年硯韻 · 全球華人硯文化數位博物館
+          </p>
+          <p className="font-display italic text-[12px] tracking-[0.22em] text-[var(--fg-muted)] mt-1">
+            A Lak Arts initiative · Digital Museum of Chinese Inkstones
+          </p>
           <p className="mt-8 max-w-[42ch] font-han text-[13px] leading-[2.0] tracking-[0.05em] text-[var(--fg-muted)]">
             一位三十載硯緣的私人藏家，匯五百方稀世名器，為全球華人讀者打造一座數位
             博物館——以期硯之文脈，不囿於書齋，得以與天下同好共觀、共究、共傳。

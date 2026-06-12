@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 
 const links = [
@@ -33,16 +34,8 @@ export default function Nav() {
       ].join(" ")}
     >
       <div className="mx-auto max-w-[1480px] px-6 md:px-10 h-16 md:h-20 flex items-center justify-between">
-        <a href="#top" className="flex items-center gap-3 group">
-          <div className="seal text-[10px] w-9 h-9">硯</div>
-          <div className="flex flex-col leading-tight">
-            <span className="font-han text-[13px] tracking-[0.4em] text-[var(--fg)]">
-              千年硯韻
-            </span>
-            <span className="font-display italic text-[10px] tracking-[0.25em] text-[var(--fg-muted)]">
-              Qian-Nian Yan-Yun · Est. since the brush
-            </span>
-          </div>
+        <a href="#top" className="group">
+          <Logo size={42} />
         </a>
 
         <ul className="hidden lg:flex items-center gap-10">
