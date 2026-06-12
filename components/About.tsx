@@ -146,7 +146,7 @@ export default function About() {
           </motion.div>
 
           {/* Stats */}
-          <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-px bg-[var(--rule)] border border-[var(--rule)]">
+          <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-px bg-[var(--rule)] border border-[var(--rule)]">
             {stats.map((s, i) => (
               <motion.div
                 key={s.label}

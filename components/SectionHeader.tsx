@@ -35,8 +35,8 @@ export default function SectionHeader({
           </span>
         )}
       </div>
-      <h2 className="font-cursive text-[clamp(2.4rem,5vw,4.4rem)] leading-[1.15] tracking-[0.05em] text-[var(--fg)]"
-          style={{ textShadow: "0 1px 30px rgba(184,153,104,0.12)" }}>
+      <h2 className="font-semi text-[clamp(2.4rem,5vw,4.6rem)] leading-[1.2] tracking-[0.06em] text-[var(--fg)]"
+          style={{ textShadow: "0 1px 30px rgba(184,153,104,0.18)" }}>
         {zh}
       </h2>
       <p className="font-display italic text-[var(--fg-muted)] text-[15px] md:text-[17px] tracking-[0.18em]">

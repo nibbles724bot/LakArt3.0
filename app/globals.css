@@ -18,10 +18,10 @@
   --bg-elev: var(--ink-50);
   --bg-elev-2: var(--ink-100);
   --fg: var(--paper);
-  --fg-muted: rgba(245, 239, 228, 0.62);
-  --fg-faint: rgba(245, 239, 228, 0.32);
-  --rule: rgba(184, 153, 104, 0.22);
-  --rule-strong: rgba(184, 153, 104, 0.45);
+  --fg-muted: rgba(245, 239, 228, 0.84);
+  --fg-faint: rgba(245, 239, 228, 0.55);
+  --rule: rgba(184, 153, 104, 0.30);
+  --rule-strong: rgba(184, 153, 104, 0.55);
   --accent: var(--cinnabar);
   --gold: var(--teagold);
 }
@@ -31,10 +31,10 @@ html.light {
   --bg-elev: #FBF8F1;
   --bg-elev-2: #EBE2D1;
   --fg: var(--ink);
-  --fg-muted: rgba(14, 11, 8, 0.66);
-  --fg-faint: rgba(14, 11, 8, 0.36);
-  --rule: rgba(14, 11, 8, 0.16);
-  --rule-strong: rgba(139, 44, 32, 0.45);
+  --fg-muted: rgba(14, 11, 8, 0.82);
+  --fg-faint: rgba(14, 11, 8, 0.55);
+  --rule: rgba(14, 11, 8, 0.20);
+  --rule-strong: rgba(139, 44, 32, 0.55);
 }
 
 * {

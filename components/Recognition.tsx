@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { recognitions } from "@/lib/data";
 import SectionHeader from "./SectionHeader";
 
 const institutions = [
@@ -40,35 +39,6 @@ export default function Recognition() {
               </span>
             ))}
           </div>
-        </div>
-
-        <div className="mt-16 grid md:grid-cols-2 gap-px bg-[var(--rule)] border border-[var(--rule)]">
-          {recognitions.map((r, i) => (
-            <motion.article
-              key={r.title}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.9, delay: (i % 2) * 0.12 }}
-              className="bg-[var(--bg)] p-8 md:p-10 group"
-            >
-              <div className="flex items-baseline justify-between text-[var(--fg-faint)]">
-                <span className="font-display italic text-[12px] tracking-[0.35em]">
-                  {r.type}
-                </span>
-                <span className="numeral font-display text-[var(--gold)] text-[28px] leading-none group-hover:text-[var(--accent)] transition">
-                  {r.year}
-                </span>
-              </div>
-              <span className="block mt-4 w-10 rule" />
-              <h4 className="mt-5 font-han text-[18px] leading-[1.5] tracking-[0.05em] text-[var(--fg)]">
-                {r.title}
-              </h4>
-              <p className="mt-3 font-han text-[13px] leading-[2.0] tracking-[0.04em] text-[var(--fg-muted)]">
-                {r.body}
-              </p>
-            </motion.article>
-          ))}
         </div>
 
         {/* Quotation */}

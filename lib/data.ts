@@ -217,7 +217,6 @@ export const stats = [
   { figure: "30+", label: "年深耕硯學", labelEn: "Years devoted" },
   { figure: "500+", label: "方稀世藏品", labelEn: "Rare inkstones" },
   { figure: "100+", label: "件斷代名器", labelEn: "Historical pieces" },
-  { figure: "20+", label: "次國際展覽", labelEn: "Exhibitions worldwide" },
 ];
 
 export const fourTreasures = [
