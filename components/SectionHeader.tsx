@@ -27,10 +27,10 @@ export default function SectionHeader({
       ].join(" ")}
     >
       <div className="flex items-center gap-4">
-        <span className="font-display italic text-[var(--gold)] text-[12px] tracking-[0.4em]">{chapter}</span>
+        <span className="font-display italic text-[var(--gold)] text-[14px] tracking-[0.4em]">{chapter}</span>
         <span className="block h-px w-14 bg-[var(--rule-strong)]" />
         {kicker && (
-          <span className="font-han text-[10px] tracking-[0.5em] text-[var(--fg-faint)] uppercase">
+          <span className="font-han text-[11px] tracking-[0.5em] text-[var(--fg-faint)] uppercase">
             {kicker}
           </span>
         )}
@@ -39,7 +39,7 @@ export default function SectionHeader({
           style={{ textShadow: "0 1px 30px rgba(184,153,104,0.18)" }}>
         {zh}
       </h2>
-      <p className="font-display italic text-[var(--fg-muted)] text-[15px] md:text-[17px] tracking-[0.18em]">
+      <p className="font-display italic text-[var(--fg-muted)] text-[17px] md:text-[19px] tracking-[0.18em]">
         {en}
       </p>
     </motion.div>

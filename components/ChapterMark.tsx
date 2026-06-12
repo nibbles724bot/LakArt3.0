@@ -25,7 +25,7 @@ export default function ChapterMark({
       }}
     >
       {/* upper hairline */}
-      <div className="mx-auto max-w-[1480px] px-6 md:px-10">
+      <div className="mx-auto max-w-[1640px] px-6 md:px-10">
         <div
           className="h-px w-full"
           style={{
@@ -35,7 +35,7 @@ export default function ChapterMark({
         />
       </div>
 
-      <div className="relative mx-auto max-w-[1480px] px-6 md:px-10 py-20 md:py-28 grid grid-cols-12 gap-6 items-center">
+      <div className="relative mx-auto max-w-[1640px] px-6 md:px-10 py-12 md:py-16 grid grid-cols-12 gap-6 items-center">
         {/* faded giant numeral as background architectural element */}
         <span
           aria-hidden
@@ -57,7 +57,7 @@ export default function ChapterMark({
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
           className="col-span-12 md:col-span-3 flex md:flex-col items-baseline md:items-start gap-4 md:gap-3 relative z-10"
         >
-          <span className="font-display italic text-[12px] tracking-[0.4em] text-[var(--gold)]">
+          <span className="font-display italic text-[14px] tracking-[0.4em] text-[var(--gold)]">
             CHAPTER · {roman}
           </span>
           <span className="hidden md:block w-10 rule" />
@@ -81,7 +81,7 @@ export default function ChapterMark({
           >
             {zh}
           </h2>
-          <p className="mt-4 font-display italic text-[14px] md:text-[15px] tracking-[0.18em] text-[var(--fg-muted)]">
+          <p className="mt-4 font-display italic text-[16px] md:text-[17px] tracking-[0.18em] text-[var(--fg-muted)]">
             {en}
           </p>
         </motion.div>
@@ -95,14 +95,14 @@ export default function ChapterMark({
           className="col-span-12 md:col-span-3 flex md:justify-end items-center gap-4 relative z-10"
         >
           <Ornament />
-          <span className="font-display italic text-[11px] tracking-[0.35em] text-[var(--fg-faint)]">
+          <span className="font-display italic text-[12px] tracking-[0.35em] text-[var(--fg-faint)]">
             {side ?? "MMXXVI"}
           </span>
         </motion.div>
       </div>
 
       {/* lower hairline */}
-      <div className="mx-auto max-w-[1480px] px-6 md:px-10">
+      <div className="mx-auto max-w-[1640px] px-6 md:px-10">
         <div
           className="h-px w-full"
           style={{

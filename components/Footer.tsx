@@ -27,29 +27,29 @@ export default function Footer() {
       </span>
 
       {/* Closing seal — top center */}
-      <div className="relative mx-auto max-w-[1480px] flex items-center justify-center mb-20">
+      <div className="relative mx-auto max-w-[1640px] flex items-center justify-center mb-20">
         <span className="block flex-1 h-px bg-gradient-to-r from-transparent via-[var(--rule-strong)] to-[var(--gold)]/60" />
-        <span className="px-6 font-display italic text-[11px] tracking-[0.4em] text-[var(--fg-muted)]">
+        <span className="px-6 font-display italic text-[12px] tracking-[0.4em] text-[var(--fg-muted)]">
           fin · 卷終
         </span>
         <span className="block flex-1 h-px bg-gradient-to-l from-transparent via-[var(--rule-strong)] to-[var(--gold)]/60" />
       </div>
 
-      <div className="relative mx-auto max-w-[1480px] grid lg:grid-cols-12 gap-12 lg:gap-20">
+      <div className="relative mx-auto max-w-[1640px] grid lg:grid-cols-12 gap-12 lg:gap-20">
         {/* Brand block */}
         <div className="lg:col-span-5">
           <Logo size={64} />
-          <p className="mt-8 font-semi text-[20px] tracking-[0.18em] text-[var(--fg)]">
+          <p className="mt-8 font-semi text-[23px] tracking-[0.18em] text-[var(--fg)]">
             千年硯韻
           </p>
-          <p className="mt-1 font-display italic text-[12px] tracking-[0.25em] text-[var(--fg-muted)]">
+          <p className="mt-1 font-display italic text-[14px] tracking-[0.25em] text-[var(--fg-muted)]">
             A Lak Arts initiative · Digital Museum of Chinese Inkstones
           </p>
-          <p className="mt-7 max-w-[42ch] font-han text-[13px] leading-[2.0] tracking-[0.05em] text-[var(--fg-muted)]">
+          <p className="mt-7 max-w-[42ch] font-han text-[15px] leading-[2.0] tracking-[0.05em] text-[var(--fg-muted)]">
             一位三十載硯緣的私人藏家，匯五百方稀世名器，為全球華人讀者打造一座數位
             博物館——以期硯之文脈，不囿於書齋，得以與天下同好共觀、共究、共傳。
           </p>
-          <p className="mt-5 font-display italic text-[12px] leading-[1.9] tracking-[0.18em] text-[var(--fg-faint)]">
+          <p className="mt-5 font-display italic text-[14px] leading-[1.9] tracking-[0.18em] text-[var(--fg-faint)]">
             A private archive of five hundred rare inkstones, opened to scholars,
             curators, and the curious — wherever a brush still touches paper.
           </p>
@@ -57,7 +57,7 @@ export default function Footer() {
 
         {/* Sitemap */}
         <div className="lg:col-span-3">
-          <p className="font-display italic text-[12px] tracking-[0.3em] text-[var(--gold)] mb-5">
+          <p className="font-display italic text-[14px] tracking-[0.3em] text-[var(--gold)] mb-5">
             Index · 目 次
           </p>
           <ul className="space-y-3 text-[var(--fg-muted)]">
@@ -70,9 +70,9 @@ export default function Footer() {
               ["#consultation", "預約交流", "Consult"],
             ].map(([h, zh, en]) => (
               <li key={h}>
-                <a href={h} className="link-underline flex items-baseline justify-between text-[13px]">
+                <a href={h} className="link-underline flex items-baseline justify-between text-[15px]">
                   <span className="font-han tracking-[0.3em]">{zh}</span>
-                  <span className="font-display italic text-[10px] tracking-[0.18em] opacity-60">{en}</span>
+                  <span className="font-display italic text-[11px] tracking-[0.18em] opacity-60">{en}</span>
                 </a>
               </li>
             ))}
@@ -81,10 +81,10 @@ export default function Footer() {
 
         {/* Contact + QR */}
         <div className="lg:col-span-4">
-          <p className="font-display italic text-[12px] tracking-[0.3em] text-[var(--gold)] mb-5">
+          <p className="font-display italic text-[14px] tracking-[0.3em] text-[var(--gold)] mb-5">
             Studio · 書 齋
           </p>
-          <ul className="space-y-3 text-[var(--fg-muted)] font-han text-[13px] tracking-[0.1em]">
+          <ul className="space-y-3 text-[var(--fg-muted)] font-han text-[15px] tracking-[0.1em]">
             <li>studio@qiannian-yanyun.art</li>
             <li>WeChat · YanYun-Studio-2026</li>
             <li>Weibo · @千年硯韻</li>
@@ -101,32 +101,32 @@ export default function Footer() {
       </div>
 
       {/* Closing seal stamp + collector mark */}
-      <div className="relative mx-auto max-w-[1480px] mt-24 flex flex-col md:flex-row items-center justify-between gap-8">
+      <div className="relative mx-auto max-w-[1640px] mt-24 flex flex-col md:flex-row items-center justify-between gap-8">
         <div className="flex items-center gap-5">
           <ClosingSeal />
           <div className="flex flex-col leading-tight text-[var(--fg-muted)]">
-            <span className="font-han text-[12px] tracking-[0.4em]">素心藏硯</span>
-            <span className="font-display italic text-[10px] tracking-[0.25em] mt-1">
+            <span className="font-han text-[14px] tracking-[0.4em]">素心藏硯</span>
+            <span className="font-display italic text-[11px] tracking-[0.25em] mt-1">
               Sealed · the Plain Heart Studio
             </span>
           </div>
         </div>
 
         <div className="flex flex-col md:items-end items-center gap-2 text-[var(--fg-faint)]">
-          <p className="font-display italic text-[11px] tracking-[0.25em]">
+          <p className="font-display italic text-[12px] tracking-[0.25em]">
             Crafted with restraint · Built in the spirit of the Song.
           </p>
-          <p className="font-han text-[11px] tracking-[0.4em]">
+          <p className="font-han text-[12px] tracking-[0.4em]">
             一方・一墨・一念
           </p>
         </div>
       </div>
 
-      <div className="relative mt-12 pt-8 border-t border-[var(--rule)] mx-auto max-w-[1480px] flex flex-col md:flex-row items-center justify-between gap-3 text-[var(--fg-faint)]">
-        <p className="font-han text-[11px] tracking-[0.3em]">
+      <div className="relative mt-12 pt-8 border-t border-[var(--rule)] mx-auto max-w-[1640px] flex flex-col md:flex-row items-center justify-between gap-3 text-[var(--fg-faint)]">
+        <p className="font-han text-[12px] tracking-[0.3em]">
           © {year} 樂觀堂 · Lak Arts × 千年硯韻. All rights reserved.
         </p>
-        <p className="font-display italic text-[11px] tracking-[0.2em]">
+        <p className="font-display italic text-[12px] tracking-[0.2em]">
           Site by Yan-Yun Studio · Hong Kong
         </p>
       </div>

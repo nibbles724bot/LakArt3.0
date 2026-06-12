@@ -34,17 +34,17 @@ export default function FeaturedCollection() {
   return (
     <section
       id="collection"
-      className="relative py-32 md:py-44 px-6 md:px-10 overflow-hidden"
+      className="relative py-20 md:py-28 px-6 md:px-10 overflow-hidden"
       style={{
         background:
           "linear-gradient(180deg, var(--bg) 0%, var(--bg-elev) 50%, var(--bg) 100%)",
       }}
     >
-      <span className="hidden md:block absolute right-10 top-32 vertical-rl font-han text-[11px] tracking-[0.6em] text-[var(--fg-faint)]">
+      <span className="hidden md:block absolute right-10 top-32 vertical-rl font-han text-[12px] tracking-[0.6em] text-[var(--fg-faint)]">
         參・典藏選粹
       </span>
 
-      <div className="mx-auto max-w-[1480px]">
+      <div className="mx-auto max-w-[1640px]">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-20">
           <SectionHeader
             chapter="III · Featured"
@@ -52,10 +52,10 @@ export default function FeaturedCollection() {
             zh="館藏選粹．六方名器"
             en="Six masterworks · selected from the archive"
           />
-          <p className="max-w-[36ch] font-han text-[14px] leading-[2.0] tracking-[0.06em] text-[var(--fg-muted)]">
+          <p className="max-w-[36ch] font-han text-[16px] leading-[2.0] tracking-[0.06em] text-[var(--fg-muted)]">
             每一方皆獨立成卷．以斷代、產地、銘識、流傳為四條經緯。
             <br />
-            <span className="font-display italic text-[12px] text-[var(--fg-faint)] tracking-[0.2em]">
+            <span className="font-display italic text-[14px] text-[var(--fg-faint)] tracking-[0.2em]">
               Each catalog entry is a small monograph.
             </span>
           </p>
@@ -74,10 +74,10 @@ export default function FeaturedCollection() {
             >
               {/* Catalog number */}
               <div className="flex items-baseline justify-between text-[var(--fg-faint)]">
-                <span className="font-display italic text-[12px] tracking-[0.3em]">
+                <span className="font-display italic text-[14px] tracking-[0.3em]">
                   {item.catalogNumber}
                 </span>
-                <span className="font-han text-[10px] tracking-[0.5em]">
+                <span className="font-han text-[11px] tracking-[0.5em]">
                   {String(i + 1).padStart(2, "0")} / {String(featuredCollection.length).padStart(2, "0")}
                 </span>
               </div>
@@ -118,17 +118,17 @@ export default function FeaturedCollection() {
               {/* Museum label */}
               <div className="flex flex-col gap-3 text-[var(--fg)]">
                 <div>
-                  <h3 className="font-han text-[20px] leading-[1.4] tracking-[0.06em]">
+                  <h3 className="font-han text-[23px] leading-[1.4] tracking-[0.06em]">
                     {item.nameZh}
                   </h3>
-                  <p className="font-display italic text-[13px] tracking-[0.18em] text-[var(--fg-muted)] mt-1">
+                  <p className="font-display italic text-[15px] tracking-[0.18em] text-[var(--fg-muted)] mt-1">
                     {item.nameEn}
                   </p>
                 </div>
 
                 <span className="block w-10 rule" />
 
-                <dl className="grid grid-cols-3 gap-x-3 gap-y-2 text-[11px] tracking-[0.15em]">
+                <dl className="grid grid-cols-3 gap-x-3 gap-y-2 text-[12px] tracking-[0.15em]">
                   <dt className="font-han text-[var(--fg-faint)]">斷代</dt>
                   <dd className="col-span-2 font-han text-[var(--fg-muted)]">{item.dynasty}</dd>
                   <dt className="font-han text-[var(--fg-faint)]">石材</dt>
@@ -139,12 +139,12 @@ export default function FeaturedCollection() {
                   </dd>
                 </dl>
 
-                <p className="mt-2 font-han text-[13px] leading-[1.9] tracking-[0.04em] text-[var(--fg-muted)] line-clamp-3">
+                <p className="mt-2 font-han text-[15px] leading-[1.9] tracking-[0.04em] text-[var(--fg-muted)] line-clamp-3">
                   {item.significance}
                 </p>
 
                 <div className="pt-4 mt-2 border-t border-[var(--rule)] flex items-center justify-between text-[var(--fg-faint)]">
-                  <span className="font-han text-[10px] tracking-[0.5em]">細覽 · view entry</span>
+                  <span className="font-han text-[11px] tracking-[0.5em]">細覽 · view entry</span>
                   <span className="text-[var(--gold)] transition-transform duration-700 group-hover:translate-x-1">
                     →
                   </span>
@@ -156,7 +156,7 @@ export default function FeaturedCollection() {
 
         <div className="mt-14 flex items-center justify-center gap-6">
           <span className="block w-16 rule" />
-          <p className="font-han text-[12px] tracking-[0.5em] text-[var(--fg-muted)]">
+          <p className="font-han text-[14px] tracking-[0.5em] text-[var(--fg-muted)]">
             完整圖錄正在數位化中・敬請致函索閱
           </p>
           <span className="block w-16 rule" />
@@ -231,7 +231,7 @@ function CollectionModal({
             <InkstoneArt hue={item.hue} form={formForIndex(idx)} className="w-[82%] drop-shadow-[0_30px_60px_rgba(0,0,0,0.7)]" />
           </div>
           <div className="absolute top-4 left-4 text-[var(--paper)]/80">
-            <p className="font-display italic text-[11px] tracking-[0.3em]">
+            <p className="font-display italic text-[12px] tracking-[0.3em]">
               {item.catalogNumber}
             </p>
           </div>
@@ -247,7 +247,7 @@ function CollectionModal({
         </div>
         <div className="p-8 md:p-12 flex flex-col gap-5">
           <div className="flex items-center justify-between text-[var(--fg-faint)]">
-            <span className="font-display italic text-[11px] tracking-[0.3em]">
+            <span className="font-display italic text-[12px] tracking-[0.3em]">
               {String(idx + 1).padStart(2, "0")} / {String(featuredCollection.length).padStart(2, "0")}
             </span>
             <div className="flex items-center gap-2">
@@ -277,26 +277,26 @@ function CollectionModal({
             </div>
           </div>
           <div id={`modal-${item.id}`}>
-            <h3 className="font-han text-[28px] leading-[1.3] tracking-[0.04em]">
+            <h3 className="font-han text-[32px] leading-[1.3] tracking-[0.04em]">
               {item.nameZh}
             </h3>
-            <p className="font-display italic text-[15px] tracking-[0.18em] text-[var(--fg-muted)] mt-2">
+            <p className="font-display italic text-[17px] tracking-[0.18em] text-[var(--fg-muted)] mt-2">
               {item.nameEn}
             </p>
           </div>
           <span className="block w-10 rule" />
-          <dl className="grid grid-cols-3 gap-x-4 gap-y-3 text-[12px] tracking-[0.12em]">
+          <dl className="grid grid-cols-3 gap-x-4 gap-y-3 text-[14px] tracking-[0.12em]">
             <dt className="font-han text-[var(--fg-faint)]">斷代</dt>
             <dd className="col-span-2 font-han text-[var(--fg-muted)]">
               {item.dynasty}
-              <span className="block text-[10px] mt-0.5 italic font-display tracking-[0.18em]">
+              <span className="block text-[11px] mt-0.5 italic font-display tracking-[0.18em]">
                 {item.dynastyEn}
               </span>
             </dd>
             <dt className="font-han text-[var(--fg-faint)]">石材</dt>
             <dd className="col-span-2 font-han text-[var(--fg-muted)]">
               {item.material}
-              <span className="block text-[10px] mt-0.5 italic font-display tracking-[0.18em]">
+              <span className="block text-[11px] mt-0.5 italic font-display tracking-[0.18em]">
                 {item.materialEn}
               </span>
             </dd>
@@ -309,11 +309,11 @@ function CollectionModal({
               {item.provenance}
             </dd>
           </dl>
-          <p className="mt-4 font-han text-[14px] leading-[2.0] tracking-[0.05em] text-[var(--fg)]/85">
+          <p className="mt-4 font-han text-[16px] leading-[2.0] tracking-[0.05em] text-[var(--fg)]/85">
             {item.significance}
           </p>
 
-          <div className="mt-auto pt-6 border-t border-[var(--rule)] flex items-center justify-between text-[10px] tracking-[0.3em] text-[var(--fg-faint)]">
+          <div className="mt-auto pt-6 border-t border-[var(--rule)] flex items-center justify-between text-[11px] tracking-[0.3em] text-[var(--fg-faint)]">
             <span className="flex items-center gap-2">
               <Kbd>esc</Kbd>
               <span className="font-han">關閉</span>
@@ -332,7 +332,7 @@ function CollectionModal({
 
 function Kbd({ children }: { children: React.ReactNode }) {
   return (
-    <kbd className="inline-flex items-center justify-center min-w-[24px] h-5 px-1.5 border border-[var(--rule-strong)] font-display italic text-[10px] tracking-[0.1em] text-[var(--fg-muted)] bg-[var(--bg-elev)]">
+    <kbd className="inline-flex items-center justify-center min-w-[24px] h-5 px-1.5 border border-[var(--rule-strong)] font-display italic text-[11px] tracking-[0.1em] text-[var(--fg-muted)] bg-[var(--bg-elev)]">
       {children}
     </kbd>
   );

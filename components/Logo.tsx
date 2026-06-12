@@ -35,10 +35,10 @@ export default function Logo({
       <div className="flex flex-col items-center gap-3">
         {mark}
         <div className="text-center leading-tight">
-          <p className="font-semi text-[20px] tracking-[0.3em] text-[var(--fg)]">
+          <p className="font-semi text-[23px] tracking-[0.3em] text-[var(--fg)]">
             樂觀堂
           </p>
-          <p className="font-display italic text-[11px] tracking-[0.25em] text-[var(--fg-muted)] mt-1">
+          <p className="font-display italic text-[12px] tracking-[0.25em] text-[var(--fg-muted)] mt-1">
             Lak Arts · Studio of the Inkstone Archive
           </p>
         </div>
@@ -51,13 +51,13 @@ export default function Logo({
       {mark}
       {withWordmark && (
         <div className="flex flex-col leading-tight">
-          <span className="font-semi text-[18px] tracking-[0.3em] text-[var(--fg)] flex items-baseline gap-3">
+          <span className="font-semi text-[21px] tracking-[0.3em] text-[var(--fg)] flex items-baseline gap-3">
             樂觀堂
-            <span className="text-[var(--fg-muted)] font-display italic tracking-[0.2em] text-[11px]">
+            <span className="text-[var(--fg-muted)] font-display italic tracking-[0.2em] text-[12px]">
               Lak Arts
             </span>
           </span>
-          <span className="font-display italic text-[10px] tracking-[0.22em] text-[var(--fg-muted)] mt-1">
+          <span className="font-display italic text-[11px] tracking-[0.22em] text-[var(--fg-muted)] mt-1">
             千年硯韻 · Yan-Yun Digital Museum
           </span>
         </div>

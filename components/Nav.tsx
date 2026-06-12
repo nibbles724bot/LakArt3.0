@@ -27,13 +27,13 @@ export default function Nav() {
   return (
     <nav
       className={[
-        "fixed inset-x-0 top-0 z-50 transition-all duration-700",
+        "fixed inset-x-0 top-0 z-[80] transition-all duration-500 isolate",
         scrolled
-          ? "backdrop-blur-md bg-[var(--bg)]/80 border-b border-[var(--rule)]"
-          : "bg-transparent",
+          ? "bg-[var(--bg)] border-b border-[var(--rule-strong)] shadow-[0_10px_30px_-12px_rgba(0,0,0,0.6)]"
+          : "bg-gradient-to-b from-[var(--bg)]/85 to-[var(--bg)]/0 backdrop-blur-md",
       ].join(" ")}
     >
-      <div className="mx-auto max-w-[1480px] px-6 md:px-10 h-16 md:h-20 flex items-center justify-between">
+      <div className="mx-auto max-w-[1640px] px-6 md:px-10 h-16 md:h-20 flex items-center justify-between">
         <a href="#top" className="group">
           <Logo size={42} />
         </a>
@@ -45,7 +45,7 @@ export default function Nav() {
                 href={l.href}
                 className="group flex flex-col items-center gap-0.5 text-[var(--fg-muted)] hover:text-[var(--fg)] transition"
               >
-                <span className="font-han text-[12px] tracking-[0.4em]">{l.zh}</span>
+                <span className="font-han text-[14px] tracking-[0.4em]">{l.zh}</span>
                 <span className="font-display italic text-[9px] tracking-[0.18em] opacity-60">
                   {l.en}
                 </span>
@@ -57,7 +57,7 @@ export default function Nav() {
         <div className="flex items-center gap-3">
           <a
             href="#consultation"
-            className="hidden md:inline-flex items-center gap-2 text-[11px] font-han tracking-[0.4em] text-[var(--fg-muted)] hover:text-[var(--accent)] transition"
+            className="hidden md:inline-flex items-center gap-2 text-[12px] font-han tracking-[0.4em] text-[var(--fg-muted)] hover:text-[var(--accent)] transition"
           >
             <span className="w-1.5 h-1.5 bg-[var(--accent)] rounded-full" />
             預約交流
@@ -88,8 +88,8 @@ export default function Nav() {
                   className="flex items-baseline justify-between text-[var(--fg)]"
                   onClick={() => setOpen(false)}
                 >
-                  <span className="font-han text-[14px] tracking-[0.4em]">{l.zh}</span>
-                  <span className="font-display italic text-[11px] tracking-[0.2em] text-[var(--fg-muted)]">
+                  <span className="font-han text-[16px] tracking-[0.4em]">{l.zh}</span>
+                  <span className="font-display italic text-[12px] tracking-[0.2em] text-[var(--fg-muted)]">
                     {l.en}
                   </span>
                 </a>

@@ -48,7 +48,13 @@ html, body {
   -moz-osx-font-smoothing: grayscale;
   font-feature-settings: "kern", "liga", "calt", "ss01";
   scroll-behavior: smooth;
+  scroll-padding-top: 92px; /* clear fixed nav on anchor jumps */
 }
+
+/* Global type scale-up — bump everything ~12% so the page reads denser */
+html { font-size: 17px; }
+@media (min-width: 768px) { html { font-size: 18px; } }
+@media (min-width: 1280px) { html { font-size: 19px; } }
 
 body {
   font-family: var(--font-serif), "Noto Serif TC", "Songti SC", serif;

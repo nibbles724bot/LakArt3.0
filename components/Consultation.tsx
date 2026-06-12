@@ -16,17 +16,17 @@ export default function Consultation() {
   return (
     <section
       id="consultation"
-      className="relative py-32 md:py-44 px-6 md:px-10 overflow-hidden"
+      className="relative py-20 md:py-28 px-6 md:px-10 overflow-hidden"
       style={{
         background:
           "linear-gradient(180deg, var(--bg) 0%, var(--bg-elev) 100%)",
       }}
     >
-      <span className="hidden md:block absolute left-10 top-32 vertical-rl font-han text-[11px] tracking-[0.6em] text-[var(--fg-faint)]">
+      <span className="hidden md:block absolute left-10 top-32 vertical-rl font-han text-[12px] tracking-[0.6em] text-[var(--fg-faint)]">
         柒・藏硯交流
       </span>
 
-      <div className="mx-auto max-w-[1480px] grid lg:grid-cols-12 gap-12 lg:gap-20">
+      <div className="mx-auto max-w-[1640px] grid lg:grid-cols-12 gap-12 lg:gap-20">
         {/* Left */}
         <div className="lg:col-span-5">
           <SectionHeader
@@ -35,7 +35,7 @@ export default function Consultation() {
             zh="藏硯交流．敬候雅函"
             en="A correspondence between connoisseurs."
           />
-          <p className="mt-10 max-w-[40ch] font-han text-[15px] leading-[2.0] tracking-[0.05em] text-[var(--fg-muted)]">
+          <p className="mt-10 max-w-[40ch] font-han text-[17px] leading-[2.0] tracking-[0.05em] text-[var(--fg-muted)]">
             凡有志於文房四寶、欲索閱完整圖錄、研究合作、藏品鑒定、或機構借展者，
             敬請賜函。回覆通常在七日之內，書齋無事，必當細覆。
           </p>
@@ -50,11 +50,11 @@ export default function Consultation() {
                 transition={{ duration: 0.7, delay: i * 0.08 }}
                 className="bg-[var(--bg)] p-5 flex flex-col gap-1"
               >
-                <span className="font-han text-[14px] tracking-[0.2em] text-[var(--fg)]">{o.zh}</span>
-                <span className="font-display italic text-[11px] tracking-[0.2em] text-[var(--fg-muted)]">
+                <span className="font-han text-[16px] tracking-[0.2em] text-[var(--fg)]">{o.zh}</span>
+                <span className="font-display italic text-[12px] tracking-[0.2em] text-[var(--fg-muted)]">
                   {o.en}
                 </span>
-                <span className="font-han text-[11px] tracking-[0.15em] text-[var(--fg-faint)] mt-1">
+                <span className="font-han text-[12px] tracking-[0.15em] text-[var(--fg-faint)] mt-1">
                   {o.note}
                 </span>
               </motion.li>
@@ -62,20 +62,20 @@ export default function Consultation() {
           </ul>
 
           <div className="mt-10 space-y-3 text-[var(--fg-muted)]">
-            <p className="font-display italic text-[12px] tracking-[0.25em] text-[var(--fg-faint)]">
+            <p className="font-display italic text-[14px] tracking-[0.25em] text-[var(--fg-faint)]">
               direct lines · 直通
             </p>
-            <p className="font-han text-[14px] tracking-[0.15em]">
+            <p className="font-han text-[16px] tracking-[0.15em]">
               <span className="text-[var(--gold)] mr-3">✉</span>
               studio@qiannian-yanyun.art
             </p>
-            <p className="font-han text-[14px] tracking-[0.15em]">
+            <p className="font-han text-[16px] tracking-[0.15em]">
               <span className="text-[var(--gold)] mr-3">微</span>
               WeChat · YanYun-Studio-2026
             </p>
-            <p className="font-han text-[14px] tracking-[0.15em]">
+            <p className="font-han text-[16px] tracking-[0.15em]">
               <span className="text-[var(--gold)] mr-3">℡</span>
-              +852 2898 ★★★★ <span className="text-[10px] opacity-60">（書齋專線）</span>
+              +852 2898 ★★★★ <span className="text-[11px] opacity-60">（書齋專線）</span>
             </p>
           </div>
         </div>
@@ -93,7 +93,7 @@ export default function Consultation() {
             }}
             className="relative border border-[var(--rule)] p-8 md:p-12 bg-[var(--bg)]"
           >
-            <div className="absolute -top-3 left-8 px-3 bg-[var(--bg)] font-display italic text-[12px] tracking-[0.3em] text-[var(--gold)]">
+            <div className="absolute -top-3 left-8 px-3 bg-[var(--bg)] font-display italic text-[14px] tracking-[0.3em] text-[var(--gold)]">
               Letter of Introduction · 書 函
             </div>
 
@@ -106,14 +106,14 @@ export default function Consultation() {
 
             <div className="mt-8">
               <label htmlFor="topic" className="flex items-baseline justify-between mb-2">
-                <span className="font-han text-[12px] tracking-[0.3em] text-[var(--fg)]">主題</span>
-                <span className="font-display italic text-[10px] tracking-[0.2em] text-[var(--fg-faint)]">
+                <span className="font-han text-[14px] tracking-[0.3em] text-[var(--fg)]">主題</span>
+                <span className="font-display italic text-[11px] tracking-[0.2em] text-[var(--fg-faint)]">
                   Subject
                 </span>
               </label>
               <select
                 id="topic"
-                className="w-full bg-transparent border-b border-[var(--rule-strong)] py-3 font-han text-[14px] tracking-[0.1em] text-[var(--fg)] outline-none focus:border-[var(--accent)] transition"
+                className="w-full bg-transparent border-b border-[var(--rule-strong)] py-3 font-han text-[16px] tracking-[0.1em] text-[var(--fg)] outline-none focus:border-[var(--accent)] transition"
                 defaultValue=""
               >
                 <option value="" disabled>—— 請擇一 ——</option>
@@ -127,8 +127,8 @@ export default function Consultation() {
 
             <div className="mt-8">
               <label htmlFor="message" className="flex items-baseline justify-between mb-2">
-                <span className="font-han text-[12px] tracking-[0.3em] text-[var(--fg)]">來函</span>
-                <span className="font-display italic text-[10px] tracking-[0.2em] text-[var(--fg-faint)]">
+                <span className="font-han text-[14px] tracking-[0.3em] text-[var(--fg)]">來函</span>
+                <span className="font-display italic text-[11px] tracking-[0.2em] text-[var(--fg-faint)]">
                   Message
                 </span>
               </label>
@@ -136,12 +136,12 @@ export default function Consultation() {
                 id="message"
                 rows={6}
                 placeholder="敬請略述來意 ……"
-                className="w-full bg-transparent border-b border-[var(--rule-strong)] py-3 font-han text-[14px] leading-[1.9] tracking-[0.08em] text-[var(--fg)] outline-none focus:border-[var(--accent)] transition resize-none placeholder:text-[var(--fg-faint)]"
+                className="w-full bg-transparent border-b border-[var(--rule-strong)] py-3 font-han text-[16px] leading-[1.9] tracking-[0.08em] text-[var(--fg)] outline-none focus:border-[var(--accent)] transition resize-none placeholder:text-[var(--fg-faint)]"
               />
             </div>
 
             <div className="mt-10 flex flex-wrap items-center gap-6 justify-between">
-              <p className="font-display italic text-[11px] tracking-[0.25em] text-[var(--fg-faint)] max-w-[40ch]">
+              <p className="font-display italic text-[12px] tracking-[0.25em] text-[var(--fg-faint)] max-w-[40ch]">
                 Replies are sent from the studio within seven days. Korean, Japanese, English correspondence welcome.
               </p>
               <button type="submit" className="btn-primary">
@@ -174,10 +174,10 @@ function Field({
   return (
     <div>
       <label htmlFor={id} className="flex items-baseline justify-between mb-2">
-        <span className="font-han text-[12px] tracking-[0.3em] text-[var(--fg)]">
+        <span className="font-han text-[14px] tracking-[0.3em] text-[var(--fg)]">
           {label}{required && <span className="text-[var(--accent)] ml-1">*</span>}
         </span>
-        <span className="font-display italic text-[10px] tracking-[0.2em] text-[var(--fg-faint)]">
+        <span className="font-display italic text-[11px] tracking-[0.2em] text-[var(--fg-faint)]">
           {labelEn}
         </span>
       </label>
@@ -186,7 +186,7 @@ function Field({
         type={type}
         required={required}
         placeholder={placeholder}
-        className="w-full bg-transparent border-b border-[var(--rule-strong)] py-3 font-han text-[14px] tracking-[0.08em] text-[var(--fg)] outline-none focus:border-[var(--accent)] transition placeholder:text-[var(--fg-faint)]"
+        className="w-full bg-transparent border-b border-[var(--rule-strong)] py-3 font-han text-[16px] tracking-[0.08em] text-[var(--fg)] outline-none focus:border-[var(--accent)] transition placeholder:text-[var(--fg-faint)]"
       />
     </div>
   );

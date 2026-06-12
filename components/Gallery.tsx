@@ -25,13 +25,13 @@ export default function Gallery() {
   }, [active]);
 
   return (
-    <section id="gallery" className="relative py-32 md:py-44 overflow-hidden"
+    <section id="gallery" className="relative py-20 md:py-28 overflow-hidden"
       style={{
         background:
           "linear-gradient(180deg, var(--bg) 0%, var(--bg-elev-2) 50%, var(--bg) 100%)",
       }}
     >
-      <div className="px-6 md:px-10 mx-auto max-w-[1480px]">
+      <div className="px-6 md:px-10 mx-auto max-w-[1640px]">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-16">
           <SectionHeader
             chapter="V · Plates"
@@ -39,9 +39,9 @@ export default function Gallery() {
             zh="影像志．案頭之微"
             en="Plates · the macro of the desk"
           />
-          <p className="max-w-[36ch] font-han text-[13px] tracking-[0.05em] leading-[2.0] text-[var(--fg-muted)]">
+          <p className="max-w-[36ch] font-han text-[15px] tracking-[0.05em] leading-[2.0] text-[var(--fg-muted)]">
             鏡頭之下，硯堂如海，石眼如星。<br />
-            <span className="font-display italic text-[11px] tracking-[0.2em] text-[var(--fg-faint)]">
+            <span className="font-display italic text-[12px] tracking-[0.2em] text-[var(--fg-faint)]">
               Through the macro lens, the ink-pool becomes ocean.
             </span>
           </p>
@@ -78,8 +78,8 @@ export default function Gallery() {
               {/* Hover label */}
               <div className="absolute inset-0 bg-gradient-to-t from-[rgba(0,0,0,0.85)] via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
               <div className="absolute bottom-3 left-3 right-3 text-left text-[var(--paper)] opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-700">
-                <p className="font-han text-[12px] tracking-[0.3em]">{g.caption}</p>
-                <p className="font-display italic text-[10px] tracking-[0.18em] opacity-70 mt-0.5">
+                <p className="font-han text-[14px] tracking-[0.3em]">{g.caption}</p>
+                <p className="font-display italic text-[11px] tracking-[0.18em] opacity-70 mt-0.5">
                   {g.detail}
                 </p>
               </div>
@@ -117,14 +117,14 @@ export default function Gallery() {
               <GalleryArt seed={active} hue={galleryItems[active].hue} large />
               <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between text-[var(--paper)]">
                 <div>
-                  <p className="font-han text-[15px] tracking-[0.3em]">
+                  <p className="font-han text-[17px] tracking-[0.3em]">
                     {galleryItems[active].caption}
                   </p>
-                  <p className="font-display italic text-[12px] tracking-[0.2em] text-[var(--paper)]/70 mt-1">
+                  <p className="font-display italic text-[14px] tracking-[0.2em] text-[var(--paper)]/70 mt-1">
                     {galleryItems[active].detail}
                   </p>
                 </div>
-                <p className="font-display italic text-[11px] tracking-[0.3em] text-[var(--paper)]/60">
+                <p className="font-display italic text-[12px] tracking-[0.3em] text-[var(--paper)]/60">
                   PLATE {String(active + 1).padStart(2, "0")} / {String(galleryItems.length).padStart(2, "0")}
                 </p>
               </div>
@@ -155,7 +155,7 @@ export default function Gallery() {
               </button>
 
               {/* keyboard hint */}
-              <div className="absolute -bottom-12 left-0 right-0 flex items-center justify-center gap-6 text-[10px] tracking-[0.3em] text-[var(--paper)]/55">
+              <div className="absolute -bottom-12 left-0 right-0 flex items-center justify-center gap-6 text-[11px] tracking-[0.3em] text-[var(--paper)]/55">
                 <span className="flex items-center gap-2">
                   <KbdLight>esc</KbdLight>
                   <span className="font-han">關閉</span>
@@ -176,7 +176,7 @@ export default function Gallery() {
 
 function KbdLight({ children }: { children: React.ReactNode }) {
   return (
-    <kbd className="inline-flex items-center justify-center min-w-[22px] h-5 px-1.5 border border-[var(--paper)]/25 font-display italic text-[10px] text-[var(--paper)]/70 bg-[var(--paper)]/5">
+    <kbd className="inline-flex items-center justify-center min-w-[22px] h-5 px-1.5 border border-[var(--paper)]/25 font-display italic text-[11px] text-[var(--paper)]/70 bg-[var(--paper)]/5">
       {children}
     </kbd>
   );

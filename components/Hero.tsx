@@ -49,14 +49,14 @@ export default function Hero() {
       {/* Decorative left vertical chapter mark */}
       <div className="hidden md:flex absolute left-10 top-1/2 -translate-y-1/2 flex-col items-center gap-6 text-[var(--fg-faint)] z-20">
         <span className="rule-v h-32" />
-        <span className="vertical-rl font-han text-[11px] tracking-[0.6em]">壹・序章</span>
+        <span className="vertical-rl font-han text-[12px] tracking-[0.6em]">壹・序章</span>
         <span className="rule-v h-32" />
       </div>
 
       {/* Decorative right rotating year */}
       <div className="hidden md:flex absolute right-10 top-1/2 -translate-y-1/2 flex-col items-center gap-6 text-[var(--fg-faint)] z-20">
         <span className="rule-v h-32" />
-        <span className="vertical-rl font-display italic text-[10px] tracking-[0.5em]">A.D. MMXXVI</span>
+        <span className="vertical-rl font-display italic text-[11px] tracking-[0.5em]">A.D. MMXXVI</span>
         <span className="rule-v h-32" />
       </div>
 
@@ -67,22 +67,22 @@ export default function Hero() {
         transition={{ duration: 1, delay: 0.6 }}
         className="absolute top-24 md:top-28 inset-x-0 z-10"
       >
-        <div className="mx-auto max-w-[1480px] px-6 md:px-24 flex items-center justify-between text-[var(--fg-faint)]">
-          <span className="flex items-center gap-3 font-display italic text-[10px] tracking-[0.4em]">
+        <div className="mx-auto max-w-[1640px] px-6 md:px-24 flex items-center justify-between text-[var(--fg-faint)]">
+          <span className="flex items-center gap-3 font-display italic text-[11px] tracking-[0.4em]">
             <span className="block w-6 h-px bg-current opacity-60" />
             EDITIO PRIMA
           </span>
-          <span className="hidden md:block font-han text-[10px] tracking-[0.6em]">
+          <span className="hidden md:block font-han text-[11px] tracking-[0.6em]">
             首卷・序章
           </span>
-          <span className="font-display italic text-[10px] tracking-[0.4em]">
+          <span className="font-display italic text-[11px] tracking-[0.4em]">
             No. 001 / 千
           </span>
         </div>
       </motion.div>
 
       {/* Content */}
-      <div className="relative z-10 mx-auto max-w-[1480px] px-6 md:px-24 pt-44 md:pt-48 pb-28 grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16 items-center min-h-[100svh]">
+      <div className="relative z-10 mx-auto max-w-[1640px] px-6 md:px-24 pt-32 md:pt-36 pb-20 grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16 items-center min-h-[100svh]">
         {/* Left: typographic block */}
         <div className="md:col-span-7">
           <motion.div
@@ -92,11 +92,11 @@ export default function Hero() {
             className="flex items-center gap-4 mb-10"
           >
             <span className="block w-10 rule" />
-            <span className="font-han text-[11px] tracking-[0.6em] text-[var(--fg-muted)]">
+            <span className="font-han text-[12px] tracking-[0.6em] text-[var(--fg-muted)]">
               樂觀堂・LAK ARTS
             </span>
             <span className="block w-6 rule opacity-50" />
-            <span className="font-han text-[11px] tracking-[0.5em] text-[var(--fg-faint)]">
+            <span className="font-han text-[12px] tracking-[0.5em] text-[var(--fg-faint)]">
               全球華人硯文化．數位博物館
             </span>
           </motion.div>
@@ -119,7 +119,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.2, delay: 1.0 }}
-            className="mt-12 max-w-[36ch] text-[var(--fg-muted)] font-han text-[15px] md:text-[17px] leading-[2.0] tracking-[0.18em] font-normal"
+            className="mt-12 max-w-[36ch] text-[var(--fg-muted)] font-han text-[17px] md:text-[19px] leading-[2.0] tracking-[0.18em] font-normal"
           >
             私人典藏 ・ 學術研究 ・ 數位傳承。<br />
             收藏不只是擁有，而是守護文明的痕跡。
@@ -137,7 +137,7 @@ export default function Hero() {
             </a>
             <a href="#essay" className="group inline-flex items-center gap-3 text-[var(--fg-muted)] hover:text-[var(--fg)] transition">
               <span className="block h-px w-8 bg-current opacity-50 group-hover:w-14 transition-[width] duration-700" />
-              <span className="font-display italic text-[14px]">read the essay</span>
+              <span className="font-display italic text-[16px]">read the essay</span>
             </a>
           </motion.div>
 
@@ -154,10 +154,10 @@ export default function Hero() {
               { k: "ANNO", v: "丙午孟夏" },
             ].map((c) => (
               <div key={c.k} className="bg-[var(--bg)] py-3 px-4 flex flex-col gap-1">
-                <span className="font-display italic text-[10px] tracking-[0.35em] text-[var(--gold)]">
+                <span className="font-display italic text-[11px] tracking-[0.35em] text-[var(--gold)]">
                   {c.k}
                 </span>
-                <span className="font-han text-[12px] tracking-[0.25em] text-[var(--fg-muted)]">
+                <span className="font-han text-[14px] tracking-[0.25em] text-[var(--fg-muted)]">
                   {c.v}
                 </span>
               </div>
@@ -194,12 +194,12 @@ export default function Hero() {
 
             {/* Float caption */}
             <div className="absolute top-6 left-6 text-[var(--paper)]/85 z-30">
-              <p className="font-display italic text-[11px] tracking-[0.3em]">PLATE I</p>
-              <p className="font-han text-[11px] tracking-[0.4em] mt-1">歙州・龍尾石</p>
+              <p className="font-display italic text-[12px] tracking-[0.3em]">PLATE I</p>
+              <p className="font-han text-[12px] tracking-[0.4em] mt-1">歙州・龍尾石</p>
             </div>
             <div className="absolute bottom-6 right-6 text-right text-[var(--paper)]/85 z-30">
-              <p className="font-han text-[11px] tracking-[0.4em]">北宋・元豐三年</p>
-              <p className="font-display italic text-[10px] tracking-[0.25em] mt-1">N.S. · A.D. 1080</p>
+              <p className="font-han text-[12px] tracking-[0.4em]">北宋・元豐三年</p>
+              <p className="font-display italic text-[11px] tracking-[0.25em] mt-1">N.S. · A.D. 1080</p>
             </div>
 
             {/* Corner ticks */}
@@ -218,7 +218,7 @@ export default function Hero() {
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1, delay: 1.6 }}
-            className="hidden md:block absolute -left-10 top-10 vertical-rl font-han text-[10px] tracking-[0.5em] text-[var(--fg-faint)]"
+            className="hidden md:block absolute -left-10 top-10 vertical-rl font-han text-[11px] tracking-[0.5em] text-[var(--fg-faint)]"
           >
             千年硯韻・傳世珍藏
           </motion.aside>
@@ -232,7 +232,7 @@ export default function Hero() {
         transition={{ duration: 1, delay: 2.0 }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 text-[var(--fg-muted)] z-10"
       >
-        <span className="font-display italic text-[11px] tracking-[0.4em]">scroll · 啟卷</span>
+        <span className="font-display italic text-[12px] tracking-[0.4em]">scroll · 啟卷</span>
         <span className="block h-10 w-px bg-current opacity-60 animate-shimmer" />
       </motion.div>
     </section>
