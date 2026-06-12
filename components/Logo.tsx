@@ -19,7 +19,7 @@ export default function Logo({
     >
       <Image
         src="/lak-arts-logo.png"
-        alt="Lak Arts 饗觀塁"
+        alt="Lak Arts 樂觀堂"
         width={size * 2}
         height={size * 2}
         className="h-full w-full object-contain"
@@ -36,7 +36,7 @@ export default function Logo({
         {mark}
         <div className="text-center leading-tight">
           <p className="font-han text-[14px] tracking-[0.4em] text-[var(--fg)]">
-            饗觀塁 · Lak Arts
+            樂觀堂 · Lak Arts
           </p>
           <p className="font-display italic text-[11px] tracking-[0.25em] text-[var(--fg-muted)] mt-1">
             Studio of the Inkstone Archive
@@ -52,7 +52,7 @@ export default function Logo({
       {withWordmark && (
         <div className="flex flex-col leading-tight">
           <span className="font-han text-[13px] tracking-[0.4em] text-[var(--fg)]">
-            饗觀塁
+            樂觀堂
             <span className="ml-2 text-[var(--fg-muted)] font-display italic tracking-[0.18em] text-[12px]">
               Lak Arts
             </span>

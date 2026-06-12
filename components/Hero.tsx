@@ -57,7 +57,7 @@ export default function Hero() {
           >
             <span className="block w-10 rule" />
             <span className="font-han text-[11px] tracking-[0.6em] text-[var(--fg-muted)]">
-              饗觀塁・LAK ARTS
+              樂觀堂・LAK ARTS
             </span>
             <span className="block w-6 rule opacity-50" />
             <span className="font-han text-[11px] tracking-[0.5em] text-[var(--fg-faint)]">

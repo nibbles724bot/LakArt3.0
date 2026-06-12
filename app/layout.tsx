@@ -33,11 +33,11 @@ const seal = ZCOOL_XiaoWei({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://lakarts.studio"),
-  title: "饗觀塁 Lak Arts · 千年硯韻 — 全球華人硯文化數位博物館",
+  title: "樂觀堂 Lak Arts · 千年硯韻 — 全球華人硯文化數位博物館",
   description:
     "一方硯，承載千年文脈。私人典藏 × 學術研究 × 數位傳承。A Lak Arts digital museum of rare Chinese inkstones — Tang, Song, Ming and Qing masterworks.",
   keywords: [
-    "Lak Arts", "饗觀塁",
+    "Lak Arts", "樂觀堂",
     "硯台", "歙硯", "端硯", "洮河硯", "澄泥硯",
     "Chinese inkstone", "scholar's studio", "Four Treasures of the Study",
     "私人博物館", "文房四寶", "宋代美學",
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     apple: "/lak-arts-logo.png",
   },
   openGraph: {
-    title: "饗觀塁 Lak Arts · 千年硯韻",
+    title: "樂觀堂 Lak Arts · 千年硯韻",
     description: "一方硯，承載千年文脈。",
     type: "website",
     locale: "zh_TW",
