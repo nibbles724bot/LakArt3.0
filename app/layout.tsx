@@ -1,5 +1,12 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, EB_Garamond, Noto_Serif_TC, ZCOOL_XiaoWei } from "next/font/google";
+import {
+  Cormorant_Garamond,
+  EB_Garamond,
+  Long_Cang,
+  Ma_Shan_Zheng,
+  Noto_Serif_TC,
+  ZCOOL_XiaoWei,
+} from "next/font/google";
 import "./globals.css";
 
 const display = Cormorant_Garamond({
@@ -28,6 +35,22 @@ const seal = ZCOOL_XiaoWei({
   subsets: ["latin"],
   weight: ["400"],
   variable: "--font-seal",
+  display: "swap",
+});
+
+// 草書 — wild cursive grass-script for showpiece headlines
+const cursive = Long_Cang({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-cursive",
+  display: "swap",
+});
+
+// 行書 — semi-cursive, still legible, used for sub-headlines and the brand wordmark
+const semi = Ma_Shan_Zheng({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-semi",
   display: "swap",
 });
 
@@ -62,7 +85,7 @@ export default function RootLayout({
   return (
     <html
       lang="zh-Hant"
-      className={`${display.variable} ${serif.variable} ${han.variable} ${seal.variable}`}
+      className={`${display.variable} ${serif.variable} ${han.variable} ${seal.variable} ${cursive.variable} ${semi.variable}`}
       suppressHydrationWarning
     >
       <head>

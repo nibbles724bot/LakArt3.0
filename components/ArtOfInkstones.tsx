@@ -61,7 +61,7 @@ export default function ArtOfInkstones() {
                     className="bg-[var(--bg)] p-5 flex flex-col gap-2"
                   >
                     <div className="flex items-baseline justify-between">
-                      <span className="font-han text-[28px] leading-none text-[var(--fg)]">{t.zh}</span>
+                      <span className="font-cursive text-[36px] leading-none text-[var(--fg)]">{t.zh}</span>
                       <span className="font-display italic text-[11px] tracking-[0.25em] text-[var(--fg-faint)]">
                         {t.en}
                       </span>
@@ -105,7 +105,7 @@ export default function ArtOfInkstones() {
                 className="bg-[var(--bg)] p-7 flex flex-col gap-4 relative group"
               >
                 <div className="flex items-baseline justify-between">
-                  <span className="font-han text-[42px] leading-none font-light text-[var(--gold)] group-hover:text-[var(--accent)] transition-colors duration-700">
+                  <span className="font-cursive text-[64px] leading-none text-[var(--gold)] group-hover:text-[var(--accent)] transition-colors duration-700">
                     {t.era}
                   </span>
                   <span className="font-display italic text-[12px] tracking-[0.3em] text-[var(--fg-faint)]">
@@ -161,7 +161,7 @@ export default function ArtOfInkstones() {
               className="bg-[var(--bg)] p-10"
             >
               <p className="font-display italic text-[12px] tracking-[0.3em] text-[var(--gold)]">{p.ch}</p>
-              <h4 className="mt-4 font-han text-[28px] tracking-[0.1em]">{p.zh}</h4>
+              <h4 className="mt-4 font-cursive text-[42px] tracking-[0.08em]">{p.zh}</h4>
               <span className="block mt-5 w-8 rule" />
               <p className="mt-5 font-han text-[14px] leading-[2.0] tracking-[0.05em] text-[var(--fg-muted)]">
                 {p.body}

@@ -45,6 +45,8 @@ const config: Config = {
         serif: ["var(--font-serif)", "Noto Serif TC", "serif"],
         han: ["var(--font-han)", "Noto Serif TC", "serif"],
         seal: ["var(--font-seal)", "ZCOOL XiaoWei", "serif"],
+        cursive: ["var(--font-cursive)", "Long Cang", "Ma Shan Zheng", "cursive"],
+        semi: ["var(--font-semi)", "Ma Shan Zheng", "Long Cang", "cursive"],
         mono: ["ui-monospace", "SFMono-Regular", "monospace"],
       },
       letterSpacing: {

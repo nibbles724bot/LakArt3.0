@@ -69,11 +69,11 @@ export default function Hero() {
             initial={{ opacity: 0, filter: "blur(20px)", y: 30 }}
             animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
             transition={{ duration: 2.0, ease: [0.16, 1, 0.3, 1], delay: 0.25 }}
-            className="font-han font-medium text-[var(--fg)] leading-[1.05] tracking-[0.04em] text-[clamp(2.8rem,7vw,7rem)]"
-            style={{ textShadow: "0 1px 30px rgba(184,153,104,0.08)" }}
+            className="font-cursive text-[var(--fg)] leading-[1.05] tracking-[0.05em] text-[clamp(3.2rem,8vw,8rem)]"
+            style={{ textShadow: "0 1px 40px rgba(184,153,104,0.18), 0 0 60px rgba(0,0,0,0.5)" }}
           >
             <span className="block">一方硯，</span>
-            <span className="block italic font-display text-[var(--gold)] text-[clamp(1.6rem,3.4vw,3.2rem)] tracking-[0.18em] mt-3 mb-2 ml-1 font-normal">
+            <span className="block italic font-display text-[var(--gold)] text-[clamp(1.5rem,3.2vw,2.8rem)] tracking-[0.22em] mt-4 mb-3 ml-1 font-normal">
               one stone, one millennium ——
             </span>
             <span className="block">承載千年文脈。</span>

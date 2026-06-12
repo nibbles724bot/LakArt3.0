@@ -80,8 +80,10 @@ export default function Recognition() {
           className="mt-24 max-w-[60ch] mx-auto text-center"
         >
           <p className="font-display italic text-[var(--gold)] text-[44px] leading-none mb-4">「</p>
-          <p className="font-han text-[18px] md:text-[20px] leading-[2.0] tracking-[0.06em] text-[var(--fg)]">
-            其藏無炫，其學有徵；其器入庫，其識入冊。<br />
+          <p className="font-semi text-[24px] md:text-[28px] leading-[1.9] tracking-[0.1em] text-[var(--fg)]">
+            其藏無炫，其學有徵；<br />其器入庫，其識入冊。
+          </p>
+          <p className="mt-4 font-han text-[12px] tracking-[0.4em] text-[var(--fg-muted)]">
             ——香港學界，二〇二〇年
           </p>
           <p className="mt-6 font-display italic text-[12px] tracking-[0.3em] text-[var(--fg-muted)]">
