@@ -122,17 +122,28 @@ export default function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 1.2, delay: 0.2 }}
-            className="mt-12 max-w-[58ch] space-y-6 text-[var(--fg-muted)] font-han text-[15px] leading-[2.0] tracking-[0.05em]"
+            className="mt-14 max-w-[58ch] space-y-7 text-[var(--fg-muted)] font-han text-[15px] leading-[2.0] tracking-[0.05em]"
           >
+            <figure className="border-l-2 border-[var(--gold)]/50 pl-6 my-2">
+              <blockquote className="font-semi text-[22px] md:text-[26px] leading-[1.7] tracking-[0.08em] text-[var(--fg)]">
+                藏者，所以記<br />文明之痕也。
+              </blockquote>
+              <figcaption className="mt-3 font-display italic text-[12px] tracking-[0.3em] text-[var(--fg-muted)]">
+                —— the collector, on collecting
+              </figcaption>
+            </figure>
+
             <p>
-              <span className="font-display italic text-[var(--gold)] text-[18px] mr-1">「</span>
-              藏者，所以記文明之痕也。
-              <span className="font-display italic text-[var(--gold)] text-[18px] ml-1">」</span>
-              ——藏家自言。三十年踏遍歙州、肇慶、洮河、絳州，伏案研習，夜不釋卷。所
-              藏五百方，斷代而錄者過百，皆有來歷、有銘文、有研究，非為玩物，乃為文
-              脈而藏。
+              <span
+                className="float-left mr-3 mt-1 font-cursive text-[var(--gold)] leading-[0.85]"
+                style={{ fontSize: "5.5rem", textShadow: "0 1px 30px rgba(184,153,104,0.25)" }}
+              >
+                藏
+              </span>
+              三十年踏遍歙州、肇慶、洮河、絳州，伏案研習，夜不釋卷。所藏五百方，斷代
+              而錄者過百，皆有來歷、有銘文、有研究——非為玩物，乃為文脈而藏。
             </p>
-            <p className="text-[var(--fg-muted)]">
+            <p>
               曾受邀於故宮博物院、Sotheby's 香港、出光美術館協助學術編目；著作《硯緣三
               十載》、論文〈論北宋歙硯石眼之分布規律〉並錄於兩岸三地多份學術期刊。今
               欲以數位之姿，使千年文脈不囿於書齋，得與天下同好共觀、共究、共傳。

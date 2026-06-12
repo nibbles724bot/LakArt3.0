@@ -1,0 +1,48 @@
+"use client";
+
+import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useState } from "react";
+
+export default function BackToTop() {
+  const [show, setShow] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShow(window.scrollY > window.innerHeight * 0.8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <AnimatePresence>
+      {show && (
+        <motion.button
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 20 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          aria-label="回到頁首"
+          className="group fixed right-6 md:right-10 bottom-8 z-40 flex flex-col items-center gap-3 text-[var(--fg-muted)] hover:text-[var(--fg)] transition"
+        >
+          {/* vertical hairline */}
+          <span className="block w-px h-12 bg-[var(--rule-strong)] origin-bottom group-hover:scale-y-125 transition-transform duration-700" />
+          {/* arrow up */}
+          <svg width="14" height="20" viewBox="0 0 14 20" fill="none" aria-hidden>
+            <path
+              d="M7 19 L7 1 M1 7 L7 1 L13 7"
+              stroke="currentColor"
+              strokeWidth="0.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          {/* vertical Han label */}
+          <span className="vertical-rl font-han text-[10px] tracking-[0.5em] mt-1">
+            回首
+          </span>
+        </motion.button>
+      )}
+    </AnimatePresence>
+  );
+}

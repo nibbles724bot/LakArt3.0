@@ -29,7 +29,10 @@ export default function ArtOfInkstones() {
             className="lg:col-span-7 max-w-[60ch]"
           >
             <p className="font-han text-[18px] leading-[2.0] tracking-[0.05em] text-[var(--fg)]">
-              <span className="float-left mr-3 mt-1 font-display italic text-[var(--gold)] text-[64px] leading-none">
+              <span
+                className="float-left mr-4 mt-2 font-cursive text-[var(--gold)] leading-[0.85]"
+                style={{ fontSize: "8rem", textShadow: "0 1px 40px rgba(184,153,104,0.3)" }}
+              >
                 硯
               </span>
               ，文房四寶之首。匠者以三載相石、半載伐石、再以三十六道工序，方得一方
