@@ -198,19 +198,91 @@ export type GalleryItem = {
   hue: string;
   height: number; // grid spans
   detail: string;
+  body?: string;
+  meta?: string;
 };
 
 export const galleryItems: GalleryItem[] = [
-  { id: "g01", caption: "硯堂・微觀", detail: "Macro · ink-pool patina", hue: "#1a1310", height: 2 },
-  { id: "g02", caption: "石眼七星", detail: "Seven-star ‘stone-eyes’", hue: "#241b14", height: 1 },
-  { id: "g03", caption: "硯銘殘墨", detail: "Inscription, residual ink", hue: "#13110d", height: 2 },
-  { id: "g04", caption: "蕉葉白", detail: "Banana-leaf white pattern", hue: "#1f1814", height: 1 },
-  { id: "g05", caption: "案頭一景", detail: "Scholar’s desk, dawn light", hue: "#2a2018", height: 2 },
-  { id: "g06", caption: "宣紙與印", detail: "Xuan paper, vermilion seal", hue: "#3a2a1f", height: 1 },
-  { id: "g07", caption: "雕工之微", detail: "Carving detail, 0.6 mm chisel", hue: "#171410", height: 2 },
-  { id: "g08", caption: "魚腦凍", detail: "Fish-brain frost figure", hue: "#1c1611", height: 1 },
-  { id: "g09", caption: "硯背款識", detail: "Verso reign-mark", hue: "#221912", height: 1 },
-  { id: "g10", caption: "墨色三層", detail: "Three layers of ground ink", hue: "#0e0c0a", height: 2 },
+  {
+    id: "g01",
+    caption: "硯堂・微觀",
+    detail: "Macro · ink-pool patina",
+    body: "墨堂中央，三十年用墨堆積的薄釉。每一道光，皆是文人案頭夜思的痕跡。",
+    meta: "Canon EOS · 100 mm macro · ƒ/8",
+    hue: "#1a1310", height: 2,
+  },
+  {
+    id: "g02",
+    caption: "石眼七星",
+    detail: "Seven-star stone-eyes",
+    body: "歙硯特有的石眼，圓形玉黃色斑點，傳為龍尾石之精華。七顆排列宛若北斗。",
+    meta: "Detail · NW quadrant",
+    hue: "#241b14", height: 1,
+  },
+  {
+    id: "g03",
+    caption: "硯銘殘墨",
+    detail: "Inscription · residual ink",
+    body: "硯背陰刻款，「貞元四年滌硯」，墨痕已浸入石理，與石同化。",
+    meta: "Verso · raking light",
+    hue: "#13110d", height: 2,
+  },
+  {
+    id: "g04",
+    caption: "蕉葉白",
+    detail: "Banana-leaf white",
+    body: "端硯老坑特有的白色雲狀紋理，宛如初春初融之芭蕉葉，是石中之最。",
+    meta: "Quarry · Old Pit, Duanzhou",
+    hue: "#1f1814", height: 1,
+  },
+  {
+    id: "g05",
+    caption: "案頭一景",
+    detail: "Scholar's desk · dawn",
+    body: "硯、紙、墨、筆——四物相須，缺一不成書。晨光自東窗斜射，硯面映出半縷光輝。",
+    meta: "Studio · 06:42 · winter",
+    hue: "#2a2018", height: 2,
+  },
+  {
+    id: "g06",
+    caption: "宣紙與印",
+    detail: "Xuan paper · vermilion seal",
+    body: "新蓋朱印，硃砂泥色尚潤。宣紙吸墨，留印不化。",
+    meta: "Seal · 素心",
+    hue: "#3a2a1f", height: 1,
+  },
+  {
+    id: "g07",
+    caption: "雕工之微",
+    detail: "Carving · 0.6 mm chisel",
+    body: "宋代雕工以「藏鋒」為要——刀路不顯，紋飾自生。眉毛紋細若髮絲。",
+    meta: "Detail · 4× magnification",
+    hue: "#171410", height: 2,
+  },
+  {
+    id: "g08",
+    caption: "魚腦凍",
+    detail: "Fish-brain frost",
+    body: "端石中央偶見一凍如初融之雪，形如魚腦，乃石中最貴。一硯千金，僅在此寸。",
+    meta: "Center · 12 × 18 mm",
+    hue: "#1c1611", height: 1,
+  },
+  {
+    id: "g09",
+    caption: "硯背款識",
+    detail: "Verso · reign-mark",
+    body: "「元豐三年・東坡」六字陰刻，疑為北宋紹聖年間後人補刻，亦或當年原款，存疑。",
+    meta: "Provenance research ongoing",
+    hue: "#221912", height: 1,
+  },
+  {
+    id: "g10",
+    caption: "墨色三層",
+    detail: "Three layers · ground ink",
+    body: "新墨、半乾、全乾——墨色於硯堂中如潮起潮落。第一層為書，第二層為畫，第三層為靜。",
+    meta: "Time-lapse · 4 hours",
+    hue: "#0e0c0a", height: 2,
+  },
 ];
 
 export const stats = [

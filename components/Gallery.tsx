@@ -104,67 +104,105 @@ export default function Gallery() {
             onClick={() => setActive(null)}
           >
             <motion.div
-              initial={{ scale: 0.95, y: 20 }}
+              initial={{ scale: 0.96, y: 20 }}
               animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.95, y: 20 }}
+              exit={{ scale: 0.96, y: 20 }}
               transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="relative w-full max-w-[1000px] aspect-[4/3] border border-[var(--rule)]"
+              className="relative w-full max-w-[1180px] max-h-[88vh] flex flex-col border border-[var(--rule-strong)] bg-[#0a0807]"
               onClick={(e) => e.stopPropagation()}
-              style={{
-                background: `radial-gradient(ellipse 70% 60% at 30% 30%, ${galleryItems[active].hue}, #000)`,
-              }}
             >
-              <GalleryArt seed={active} hue={galleryItems[active].hue} large />
-              <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between text-[var(--paper)]">
-                <div>
-                  <p className="font-han text-[17px] tracking-[0.3em]">
+              {/* Top bar — running titles + counter + close */}
+              <header className="flex items-center justify-between px-6 py-4 border-b border-[var(--paper)]/10 text-[var(--paper)]/80">
+                <div className="flex items-baseline gap-4">
+                  <span className="font-display italic text-[12px] tracking-[0.3em] text-[var(--gold)]">
+                    PLATE {String(active + 1).padStart(2, "0")} / {String(galleryItems.length).padStart(2, "0")}
+                  </span>
+                  <span className="block w-8 h-px bg-[var(--paper)]/20" />
+                  <span className="hidden md:inline font-han text-[12px] tracking-[0.45em]">
+                    影像志・館藏微觀
+                  </span>
+                </div>
+                <button
+                  onClick={() => setActive(null)}
+                  className="h-9 w-9 grid place-items-center text-[var(--paper)]/70 hover:text-[var(--paper)] hover:border-[var(--cinnabar)] hover:bg-[var(--cinnabar)]/30 border border-[var(--paper)]/20 transition"
+                  aria-label="close"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                    <path d="M6 6l12 12M18 6L6 18" />
+                  </svg>
+                </button>
+              </header>
+
+              {/* Image stage — flexible height, capped */}
+              <div
+                className="relative flex-1 min-h-[300px] max-h-[60vh] overflow-hidden"
+                style={{
+                  background: `radial-gradient(ellipse 70% 60% at 30% 30%, ${galleryItems[active].hue}, #000)`,
+                }}
+              >
+                <GalleryArt seed={active} hue={galleryItems[active].hue} large />
+                {/* corner ticks */}
+                {[
+                  "top-3 left-3 border-t border-l",
+                  "top-3 right-3 border-t border-r",
+                  "bottom-3 left-3 border-b border-l",
+                  "bottom-3 right-3 border-b border-r",
+                ].map((c) => (
+                  <span key={c} className={`absolute ${c} w-3 h-3 border-[var(--gold)]/55`} />
+                ))}
+
+                {/* nav arrows */}
+                <button
+                  onClick={() => setActive((i) => (i! - 1 + galleryItems.length) % galleryItems.length)}
+                  className="absolute left-4 top-1/2 -translate-y-1/2 h-11 w-11 grid place-items-center text-[var(--paper)]/75 hover:text-[var(--paper)] border border-[var(--paper)]/15 hover:border-[var(--paper)]/45 hover:bg-black/40 backdrop-blur-sm transition"
+                  aria-label="prev"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
+                    <path d="M15 18l-6-6 6-6" />
+                  </svg>
+                </button>
+                <button
+                  onClick={() => setActive((i) => (i! + 1) % galleryItems.length)}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 h-11 w-11 grid place-items-center text-[var(--paper)]/75 hover:text-[var(--paper)] border border-[var(--paper)]/15 hover:border-[var(--paper)]/45 hover:bg-black/40 backdrop-blur-sm transition"
+                  aria-label="next"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
+                    <path d="M9 6l6 6-6 6" />
+                  </svg>
+                </button>
+              </div>
+
+              {/* Caption block */}
+              <div className="grid md:grid-cols-12 gap-6 px-6 md:px-10 py-7 border-t border-[var(--paper)]/10 text-[var(--paper)]">
+                <div className="md:col-span-5">
+                  <h3 className="font-semi text-[26px] md:text-[30px] leading-[1.25] tracking-[0.1em]">
                     {galleryItems[active].caption}
-                  </p>
-                  <p className="font-display italic text-[14px] tracking-[0.2em] text-[var(--paper)]/70 mt-1">
+                  </h3>
+                  <p className="font-display italic text-[14px] tracking-[0.2em] text-[var(--paper)]/65 mt-2">
                     {galleryItems[active].detail}
                   </p>
                 </div>
-                <p className="font-display italic text-[12px] tracking-[0.3em] text-[var(--paper)]/60">
-                  PLATE {String(active + 1).padStart(2, "0")} / {String(galleryItems.length).padStart(2, "0")}
-                </p>
-              </div>
-
-              {/* Nav */}
-              <button
-                onClick={() => setActive((i) => (i! - 1 + galleryItems.length) % galleryItems.length)}
-                className="absolute left-4 top-1/2 -translate-y-1/2 h-10 w-10 grid place-items-center text-[var(--paper)]/70 hover:text-[var(--paper)] border border-[var(--paper)]/15 hover:border-[var(--paper)]/40 transition"
-                aria-label="prev"
-              >
-                ‹
-              </button>
-              <button
-                onClick={() => setActive((i) => (i! + 1) % galleryItems.length)}
-                className="absolute right-4 top-1/2 -translate-y-1/2 h-10 w-10 grid place-items-center text-[var(--paper)]/70 hover:text-[var(--paper)] border border-[var(--paper)]/15 hover:border-[var(--paper)]/40 transition"
-                aria-label="next"
-              >
-                ›
-              </button>
-              <button
-                onClick={() => setActive(null)}
-                className="absolute top-4 right-4 h-9 w-9 grid place-items-center text-[var(--paper)]/70 hover:text-[var(--paper)] hover:border-[var(--cinnabar)] hover:bg-[var(--cinnabar)]/40 border border-[var(--paper)]/15 transition"
-                aria-label="close"
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
-                  <path d="M6 6l12 12M18 6L6 18" />
-                </svg>
-              </button>
-
-              {/* keyboard hint */}
-              <div className="absolute -bottom-12 left-0 right-0 flex items-center justify-center gap-6 text-[11px] tracking-[0.3em] text-[var(--paper)]/55">
-                <span className="flex items-center gap-2">
-                  <KbdLight>esc</KbdLight>
-                  <span className="font-han">關閉</span>
-                </span>
-                <span className="flex items-center gap-2">
-                  <KbdLight>←</KbdLight>
-                  <KbdLight>→</KbdLight>
-                  <span className="font-han">前後</span>
-                </span>
+                <div className="md:col-span-7 md:border-l md:border-[var(--paper)]/10 md:pl-8">
+                  <p className="font-han text-[14px] leading-[2.0] tracking-[0.04em] text-[var(--paper)]/85 max-w-[58ch]">
+                    {galleryItems[active].body ?? galleryItems[active].detail}
+                  </p>
+                  <div className="mt-5 flex items-center justify-between text-[11px] tracking-[0.3em] text-[var(--paper)]/55">
+                    <span className="font-display italic">
+                      {galleryItems[active].meta ?? "Museum-grade plate"}
+                    </span>
+                    <span className="flex items-center gap-3">
+                      <span className="flex items-center gap-2">
+                        <KbdLight>esc</KbdLight>
+                        <span className="font-han">關閉</span>
+                      </span>
+                      <span className="flex items-center gap-2">
+                        <KbdLight>←</KbdLight>
+                        <KbdLight>→</KbdLight>
+                        <span className="font-han">前後</span>
+                      </span>
+                    </span>
+                  </div>
+                </div>
               </div>
             </motion.div>
           </motion.div>
@@ -234,17 +272,38 @@ function GalleryArt({ seed, hue, large = false }: { seed: number; hue: string; l
       )}
       {pat === 2 && (
         <>
-          {/* Frost figure */}
-          {Array.from({ length: 60 }).map((_, i) => (
-            <circle key={i}
-              cx={(i * 137) % 800}
-              cy={(i * 211) % 600}
-              r={1 + ((i * 31) % 4)}
-              fill="rgba(245,239,228,0.4)"
-              opacity={0.3 + ((i * 19) % 60) / 100}
+          {/* Frost figure — fish-brain frost */}
+          <ellipse cx="400" cy="300" rx="320" ry="180" fill={lighten(hue, 0.18)} opacity="0.6" filter={`url(#blur-${id})`} />
+          <ellipse cx="400" cy="300" rx="240" ry="110" fill="rgba(245,239,228,0.12)" filter={`url(#blur-${id})`} />
+          <ellipse cx="380" cy="290" rx="160" ry="70" fill="rgba(245,239,228,0.18)" />
+          <ellipse cx="400" cy="295" rx="180" ry="80" fill="none" stroke="rgba(245,239,228,0.25)" strokeWidth="0.6" />
+          {/* Inner ridges — like cellular fish-brain pattern */}
+          {Array.from({ length: 12 }).map((_, i) => {
+            const a = (i / 12) * Math.PI * 2;
+            const x = 400 + Math.cos(a) * (60 + (i % 3) * 20);
+            const y = 300 + Math.sin(a) * (28 + (i % 4) * 10);
+            return (
+              <ellipse key={i}
+                cx={x} cy={y}
+                rx={12 + (i % 3) * 6}
+                ry={6 + (i % 2) * 3}
+                fill="none" stroke="rgba(245,239,228,0.22)" strokeWidth="0.5"
+                transform={`rotate(${i * 30} ${x} ${y})`}
+              />
+            );
+          })}
+          <circle cx="400" cy="300" r="12" fill="rgba(245,239,228,0.4)" />
+          <circle cx="400" cy="300" r="6" fill="rgba(255,255,255,0.6)" />
+          {/* Surrounding sparse frost dots */}
+          {Array.from({ length: 22 }).map((_, i) => (
+            <circle key={`d${i}`}
+              cx={(i * 137 + 17) % 800}
+              cy={(i * 211 + 31) % 600}
+              r={0.6 + ((i * 11) % 3) * 0.4}
+              fill="rgba(245,239,228,0.35)"
+              opacity={0.25 + ((i * 19) % 50) / 120}
             />
           ))}
-          <ellipse cx="400" cy="300" rx="280" ry="140" fill="rgba(245,239,228,0.04)" />
         </>
       )}
       {pat === 3 && (
