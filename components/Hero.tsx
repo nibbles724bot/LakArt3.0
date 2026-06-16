@@ -69,7 +69,7 @@ export default function Hero() {
             initial={{ opacity: 0, filter: "blur(20px)", y: 30 }}
             animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
             transition={{ duration: 2.0, ease: [0.16, 1, 0.3, 1], delay: 0.25 }}
-            className="font-cursive text-[var(--fg)] leading-[1.05] tracking-[0.05em] text-[clamp(3.4rem,8.5vw,8.8rem)]"
+            className="font-cursive text-[var(--fg)] leading-[1.05] tracking-[0.04em] text-[clamp(2.6rem,8.5vw,8.8rem)] text-balance"
             style={{ textShadow: "0 1px 60px rgba(184,153,104,0.22), 0 0 80px rgba(0,0,0,0.55)" }}
           >
             <span className="block">一方硯，</span>
