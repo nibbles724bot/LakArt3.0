@@ -121,7 +121,7 @@ export default function Footer() {
 
       <div className="relative mt-12 pt-8 border-t border-[var(--rule)] mx-auto max-w-[1640px] flex flex-col md:flex-row items-center justify-between gap-3 text-[var(--fg-faint)]">
         <p className="font-han text-[12px] tracking-[0.3em]">
-          © {year} 樂觀堂 · Lak Arts × 千年硯韻. All rights reserved.
+          © {year} 樂觀堂 · Lak Arts. All rights reserved.
         </p>
         <BuildMark />
       </div>
