@@ -50,14 +50,9 @@ export default function Logo({
     <div className="flex items-center gap-3">
       {mark}
       {withWordmark && (
-        <div className="flex flex-col leading-tight">
-          <span className="font-display italic text-[16px] tracking-[0.22em] text-[var(--fg)]">
-            Lak Arts
-          </span>
-          <span className="font-han text-[11px] tracking-[0.3em] text-[var(--fg-muted)] mt-1">
-            千年硯韻
-          </span>
-        </div>
+        <span className="font-display italic text-[16px] tracking-[0.22em] text-[var(--fg)] leading-none">
+          Lak Arts
+        </span>
       )}
     </div>
   );
