@@ -123,9 +123,34 @@ export default function Footer() {
         <p className="font-han text-[12px] tracking-[0.3em]">
           © {year} 樂觀堂 · Lak Arts × 千年硯韻. All rights reserved.
         </p>
+        <BuildMark />
       </div>
     </footer>
   );
+}
+
+function BuildMark() {
+  const sha = process.env.NEXT_PUBLIC_GIT_SHA_SHORT;
+  const fullSha = process.env.NEXT_PUBLIC_GIT_SHA;
+  const repo = process.env.NEXT_PUBLIC_GIT_REPO_URL;
+  if (!sha) return null;
+  const label = `build · ${sha}`;
+  const className =
+    "font-display italic text-[11px] tracking-[0.3em] text-[var(--fg-faint)] hover:text-[var(--gold)] transition";
+  if (repo && fullSha) {
+    return (
+      <a
+        href={`${repo}/commit/${fullSha}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={className}
+        aria-label={`View commit ${sha} on GitHub`}
+      >
+        {label}
+      </a>
+    );
+  }
+  return <span className={className}>{label}</span>;
 }
 
 function QrTile({ label, seed }: { label: string; seed: number }) {
