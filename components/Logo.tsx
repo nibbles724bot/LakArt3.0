@@ -58,7 +58,7 @@ export default function Logo({
             </span>
           </span>
           <span className="font-display italic text-[11px] tracking-[0.22em] text-[var(--fg-muted)] mt-1">
-            千年硯韻 · Yan-Yun Digital Museum
+            千年硯韻
           </span>
         </div>
       )}
