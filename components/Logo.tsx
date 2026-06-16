@@ -51,13 +51,10 @@ export default function Logo({
       {mark}
       {withWordmark && (
         <div className="flex flex-col leading-tight">
-          <span className="font-semi text-[21px] tracking-[0.3em] text-[var(--fg)] flex items-baseline gap-3">
-            樂觀堂
-            <span className="text-[var(--fg-muted)] font-display italic tracking-[0.2em] text-[12px]">
-              Lak Arts
-            </span>
+          <span className="font-display italic text-[16px] tracking-[0.22em] text-[var(--fg)]">
+            Lak Arts
           </span>
-          <span className="font-display italic text-[11px] tracking-[0.22em] text-[var(--fg-muted)] mt-1">
+          <span className="font-han text-[11px] tracking-[0.3em] text-[var(--fg-muted)] mt-1">
             千年硯韻
           </span>
         </div>
