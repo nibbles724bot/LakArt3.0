@@ -45,17 +45,14 @@ export default function FeaturedCollection() {
       </span>
 
       <div className="mx-auto max-w-[1640px]">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-20">
+        <div className="mb-20 max-w-[65ch]">
           <SectionHeader
-            chapter="III · Featured"
-            kicker="館藏選粹"
             zh="館藏選粹．六方名器"
             en="Six masterworks · selected from the archive"
           />
-          <p className="max-w-[36ch] font-han text-[16px] leading-[2.0] tracking-[0.06em] text-[var(--fg-muted)]">
+          <p className="mt-8 font-han text-[16px] leading-[2.0] tracking-[0.06em] text-[var(--fg-muted)]">
             每一方皆獨立成卷．以斷代、產地、銘識、流傳為四條經緯。
-            <br />
-            <span className="font-display italic text-[14px] text-[var(--fg-faint)] tracking-[0.2em]">
+            <span className="block mt-2 font-display italic text-[14px] text-[var(--fg-faint)] tracking-[0.2em]">
               Each catalog entry is a small monograph.
             </span>
           </p>
@@ -98,7 +95,13 @@ export default function FeaturedCollection() {
                   }}
                 />
                 <div className="absolute inset-0 flex items-center justify-center transition-transform duration-[1500ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-105">
-                  <InkstoneArt hue={item.hue} form={formForIndex(i)} className="w-[78%] drop-shadow-[0_30px_40px_rgba(0,0,0,0.6)]" />
+                  <InkstoneArt
+                    hue={item.hue}
+                    form={formForIndex(i)}
+                    marking={item.marking}
+                    inscription={item.inscription}
+                    className="w-[78%] drop-shadow-[0_30px_40px_rgba(0,0,0,0.6)]"
+                  />
                 </div>
                 {/* Vignette */}
                 <div className="absolute inset-0 pointer-events-none"
@@ -228,7 +231,13 @@ function CollectionModal({
           }}
         >
           <div className="absolute inset-0 flex items-center justify-center">
-            <InkstoneArt hue={item.hue} form={formForIndex(idx)} className="w-[82%] drop-shadow-[0_30px_60px_rgba(0,0,0,0.7)]" />
+            <InkstoneArt
+              hue={item.hue}
+              form={formForIndex(idx)}
+              marking={item.marking}
+              inscription={item.inscription}
+              className="w-[82%] drop-shadow-[0_30px_60px_rgba(0,0,0,0.7)]"
+            />
           </div>
           <div className="absolute top-4 left-4 text-[var(--paper)]/80">
             <p className="font-display italic text-[12px] tracking-[0.3em]">

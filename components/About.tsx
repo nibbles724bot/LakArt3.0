@@ -111,8 +111,6 @@ export default function About() {
         {/* Right: prose + stats */}
         <div className="lg:col-span-7">
           <SectionHeader
-            chapter="II · The Collector"
-            kicker="關於收藏家"
             zh="三十載硯緣，一案以蔽之。"
             en="Thirty years upon a single desk."
           />
@@ -129,7 +127,7 @@ export default function About() {
                 藏者，所以記<br />文明之痕也。
               </blockquote>
               <figcaption className="mt-3 font-display italic text-[14px] tracking-[0.3em] text-[var(--fg-muted)]">
-                —— the collector, on collecting
+                the collector, on collecting
               </figcaption>
             </figure>
 
@@ -149,10 +147,11 @@ export default function About() {
               欲以數位之姿，使千年文脈不囿於書齋，得與天下同好共觀、共究、共傳。
             </p>
             <p className="font-display italic text-[16px] text-[var(--fg-faint)] leading-[1.9] tracking-[0.05em]">
-              For three decades the collector has walked the four ancient quarries — Shezhou,
-              Duanzhou, the Taohe river, and Jiangzhou's silt — assembling a corpus of five
-              hundred inkstones with the patience of a scholar and the rigor of a curator.
-              This site is the digital extension of that life's work.
+              For three decades the collector has walked the four ancient quarries:
+              Shezhou, Duanzhou, the Taohe river, and Jiangzhou's silt. The result is
+              a corpus of five hundred inkstones, assembled with the patience of a
+              scholar and the rigor of a curator. This site is the digital extension
+              of that life's work.
             </p>
           </motion.div>
 

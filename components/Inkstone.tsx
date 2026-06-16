@@ -17,6 +17,13 @@
  *  10. top-edge bevel + ambient specular
  */
 type Form = "oval" | "rect" | "moon" | "leaf" | "round" | "tablet";
+export type Marking =
+  | "golden-star"
+  | "banana-leaf"
+  | "green-ripple"
+  | "eel-yellow"
+  | "brow-stripe"
+  | "fish-brain";
 
 export function InkstoneArt({
   hue = "#1a1410",
@@ -24,14 +31,19 @@ export function InkstoneArt({
   className = "",
   showInk = true,
   detail = "high",
+  marking,
+  inscription = "素心藏",
 }: {
   hue?: string;
   form?: Form;
   className?: string;
   showInk?: boolean;
   detail?: "high" | "medium";
+  marking?: Marking;
+  inscription?: string;
 }) {
-  const id = `${form}-${hue.replace("#", "")}`;
+  const id = `${form}-${marking ?? "plain"}-${hue.replace("#", "")}`;
+  const noEyes = marking === "eel-yellow";
   const hl = lighten(hue, 0.28);
   const md = lighten(hue, 0.06);
   const sd = darken(hue, 0.55);
@@ -123,26 +135,29 @@ export function InkstoneArt({
       <ellipse cx="240" cy="320" rx="150" ry="6" fill="rgba(0,0,0,0.5)" />
 
       {/* Render the right form */}
-      {form === "oval" && <OvalForm id={id} detail={detail} />}
-      {form === "rect" && <RectForm id={id} detail={detail} />}
-      {form === "moon" && <MoonForm id={id} detail={detail} />}
-      {form === "leaf" && <LeafForm id={id} detail={detail} />}
-      {form === "round" && <RoundForm id={id} detail={detail} />}
-      {form === "tablet" && <TabletForm id={id} detail={detail} />}
+      {form === "oval" && <OvalForm id={id} detail={detail} skipEyes={noEyes} />}
+      {form === "rect" && <RectForm id={id} detail={detail} skipEyes={noEyes} />}
+      {form === "moon" && <MoonForm id={id} detail={detail} skipEyes={noEyes} />}
+      {form === "leaf" && <LeafForm id={id} detail={detail} skipEyes={noEyes} />}
+      {form === "round" && <RoundForm id={id} detail={detail} skipEyes={noEyes} />}
+      {form === "tablet" && <TabletForm id={id} detail={detail} skipEyes={noEyes} />}
+
+      {/* Stone-specific surface markings */}
+      {marking && <Markings marking={marking} />}
 
       {/* Side inscription — carved characters */}
       {detail === "high" && (
-        <g opacity="0.4">
+        <g opacity="0.45">
           <text
             x="430"
-            y="190"
-            fill="rgba(255,240,210,0.55)"
+            y={inscription.length > 3 ? 165 : 195}
+            fill="rgba(255,240,210,0.6)"
             fontFamily="serif"
             fontSize="7"
             letterSpacing="2"
             transform="rotate(90, 430, 190)"
           >
-            素心藏
+            {inscription}
           </text>
         </g>
       )}
@@ -152,7 +167,9 @@ export function InkstoneArt({
 
 /* ---------- forms ---------- */
 
-function OvalForm({ id, detail }: { id: string; detail: "high" | "medium" }) {
+type FormProps = { id: string; detail: "high" | "medium"; skipEyes?: boolean };
+
+function OvalForm({ id, detail, skipEyes }: FormProps) {
   return (
     <>
       {/* body */}
@@ -204,12 +221,12 @@ function OvalForm({ id, detail }: { id: string; detail: "high" | "medium" }) {
       <ellipse cx="216" cy="170" rx="32" ry="9" fill="rgba(255,255,255,0.22)" />
 
       {/* stone-eyes 石眼 */}
-      <StoneEyes id={id} />
+      {!skipEyes && <StoneEyes id={id} />}
     </>
   );
 }
 
-function RectForm({ id, detail }: { id: string; detail: "high" | "medium" }) {
+function RectForm({ id, detail, skipEyes }: FormProps) {
   return (
     <>
       <rect x="50" y="68" width="380" height="216" rx="10" fill={`url(#body-${id})`} />
@@ -244,12 +261,12 @@ function RectForm({ id, detail }: { id: string; detail: "high" | "medium" }) {
       )}
 
       {/* eyes */}
-      <StoneEyes id={id} variant="rect" />
+      {!skipEyes && <StoneEyes id={id} variant="rect" />}
     </>
   );
 }
 
-function MoonForm({ id, detail }: { id: string; detail: "high" | "medium" }) {
+function MoonForm({ id, detail, skipEyes }: FormProps) {
   return (
     <>
       <path
@@ -276,12 +293,12 @@ function MoonForm({ id, detail }: { id: string; detail: "high" | "medium" }) {
       <path d="M 200 250 Q 240 235 280 250 L 280 268 Q 240 252 200 268 Z" fill="rgba(0,0,0,0.6)" />
 
       {/* eyes */}
-      <StoneEyes id={id} variant="moon" />
+      {!skipEyes && <StoneEyes id={id} variant="moon" />}
     </>
   );
 }
 
-function LeafForm({ id, detail }: { id: string; detail: "high" | "medium" }) {
+function LeafForm({ id, detail, skipEyes }: FormProps) {
   return (
     <>
       <path
@@ -317,12 +334,12 @@ function LeafForm({ id, detail }: { id: string; detail: "high" | "medium" }) {
       <ellipse cx="240" cy="174" rx="60" ry="22" fill="#000" />
       <ellipse cx="220" cy="166" rx="26" ry="8" fill="rgba(255,255,255,0.22)" />
 
-      <StoneEyes id={id} variant="leaf" />
+      {!skipEyes && <StoneEyes id={id} variant="leaf" />}
     </>
   );
 }
 
-function RoundForm({ id, detail }: { id: string; detail: "high" | "medium" }) {
+function RoundForm({ id, detail, skipEyes }: FormProps) {
   return (
     <>
       <circle cx="240" cy="180" r="125" fill={`url(#body-${id})`} />
@@ -346,12 +363,12 @@ function RoundForm({ id, detail }: { id: string; detail: "high" | "medium" }) {
           return <circle key={i} cx={x} cy={y} r="1.2" fill="rgba(184,153,104,0.5)" />;
         })}
 
-      <StoneEyes id={id} variant="round" />
+      {!skipEyes && <StoneEyes id={id} variant="round" />}
     </>
   );
 }
 
-function TabletForm({ id, detail }: { id: string; detail: "high" | "medium" }) {
+function TabletForm({ id, detail, skipEyes }: FormProps) {
   return (
     <>
       <path
@@ -389,9 +406,130 @@ function TabletForm({ id, detail }: { id: string; detail: "high" | "medium" }) {
         </g>
       )}
 
-      <StoneEyes id={id} variant="tablet" />
+      {!skipEyes && <StoneEyes id={id} variant="tablet" />}
     </>
   );
+}
+
+/* ---------- markings: stone-specific surface character ---------- */
+
+function Markings({ marking }: { marking: Marking }) {
+  switch (marking) {
+    case "golden-star":
+      // 金星羅紋 — seven brighter golden specks arranged like a constellation,
+      // plus subtle radiating veil-grain lines.
+      return (
+        <g aria-hidden>
+          {[
+            { cx: 130, cy: 110, r: 2.6 },
+            { cx: 170, cy: 95, r: 2.0 },
+            { cx: 210, cy: 105, r: 2.4 },
+            { cx: 250, cy: 92, r: 2.2 },
+            { cx: 305, cy: 108, r: 2.8 },
+            { cx: 355, cy: 122, r: 2.0 },
+            { cx: 380, cy: 95, r: 1.7 },
+          ].map((s, i) => (
+            <g key={i}>
+              <circle cx={s.cx} cy={s.cy} r={s.r * 2.6} fill="#f1d27e" opacity="0.16" />
+              <circle cx={s.cx} cy={s.cy} r={s.r} fill="#f7dc8a" opacity="0.85" />
+              <circle cx={s.cx - s.r * 0.3} cy={s.cy - s.r * 0.3} r={s.r * 0.3} fill="rgba(255,250,220,0.85)" />
+            </g>
+          ))}
+          {/* veil grain — wide soft striations */}
+          <g stroke="rgba(245,239,228,0.07)" strokeWidth="0.5" fill="none">
+            <path d="M 70 250 Q 240 232 410 250" />
+            <path d="M 78 268 Q 240 252 402 268" />
+            <path d="M 88 286 Q 240 272 392 286" />
+          </g>
+        </g>
+      );
+    case "banana-leaf":
+      // 蕉葉白 + 青花 — milky white cloud markings + small green-blue speckle field
+      return (
+        <g aria-hidden>
+          {/* banana-leaf white blooms */}
+          <ellipse cx="130" cy="200" rx="30" ry="14" fill="rgba(245,239,228,0.32)" filter="url(#carve-)" />
+          <ellipse cx="380" cy="115" rx="22" ry="10" fill="rgba(245,239,228,0.26)" />
+          <ellipse cx="365" cy="240" rx="24" ry="11" fill="rgba(245,239,228,0.22)" />
+          <ellipse cx="130" cy="200" rx="30" ry="14" fill="none" stroke="rgba(245,239,228,0.18)" strokeWidth="0.4" />
+          <ellipse cx="380" cy="115" rx="22" ry="10" fill="none" stroke="rgba(245,239,228,0.14)" strokeWidth="0.4" />
+          {/* 青花 — fine blue-green specks */}
+          {Array.from({ length: 18 }).map((_, i) => {
+            const x = 80 + ((i * 53) % 320);
+            const y = 100 + ((i * 91) % 160);
+            return (
+              <circle key={i} cx={x} cy={y} r={0.8 + (i % 3) * 0.3} fill="rgba(116,158,131,0.5)" />
+            );
+          })}
+        </g>
+      );
+    case "green-ripple":
+      // 綠漪石 — wavy ripple grain, deeper green undertone
+      return (
+        <g aria-hidden>
+          <g stroke="rgba(160,200,170,0.18)" strokeWidth="0.6" fill="none">
+            <path d="M 70 110 Q 150 102 240 112 T 410 116" />
+            <path d="M 70 130 Q 160 118 240 130 T 410 134" />
+            <path d="M 70 240 Q 160 232 240 246 T 410 248" />
+            <path d="M 70 260 Q 150 250 240 264 T 410 268" />
+          </g>
+          {/* highlight crest */}
+          <path d="M 80 220 Q 240 200 400 218" stroke="rgba(212,232,200,0.22)" strokeWidth="0.4" fill="none" />
+        </g>
+      );
+    case "eel-yellow":
+      // 鱔魚黃 — smooth filtered-clay glaze, no eyes; warm amber glow + soft sheen
+      return (
+        <g aria-hidden>
+          <ellipse cx="240" cy="180" rx="170" ry="100" fill="rgba(212,170,108,0.10)" />
+          <ellipse cx="200" cy="140" rx="80" ry="22" fill="rgba(245,220,170,0.18)" />
+          <ellipse cx="280" cy="240" rx="60" ry="14" fill="rgba(180,140,80,0.18)" />
+        </g>
+      );
+    case "brow-stripe":
+      // 眉子 — fine parallel curving stripes
+      return (
+        <g aria-hidden stroke="rgba(245,239,228,0.16)" strokeWidth="0.45" fill="none">
+          {Array.from({ length: 14 }).map((_, i) => {
+            const y = 95 + i * 13;
+            const off = (i % 2) * 4;
+            return (
+              <path key={i} d={`M ${78 + off} ${y} Q 240 ${y - 4} ${402 - off} ${y + 2}`} opacity={0.5 + (i % 3) * 0.1} />
+            );
+          })}
+        </g>
+      );
+    case "fish-brain":
+      // 魚腦凍 — central frost cloud, white cellular pattern
+      return (
+        <g aria-hidden>
+          <ellipse cx="240" cy="180" rx="58" ry="22" fill="rgba(245,239,228,0.18)" />
+          <ellipse cx="240" cy="180" rx="46" ry="16" fill="rgba(245,239,228,0.28)" />
+          <ellipse cx="240" cy="180" rx="32" ry="11" fill="rgba(255,250,232,0.42)" />
+          {/* cellular figure */}
+          {Array.from({ length: 8 }).map((_, i) => {
+            const a = (i / 8) * Math.PI * 2;
+            const x = 240 + Math.cos(a) * (16 + (i % 3) * 5);
+            const y = 180 + Math.sin(a) * (8 + (i % 2) * 3);
+            return (
+              <ellipse
+                key={i}
+                cx={x}
+                cy={y}
+                rx={3 + (i % 2)}
+                ry={1.6}
+                fill="none"
+                stroke="rgba(255,250,232,0.22)"
+                strokeWidth="0.35"
+                transform={`rotate(${i * 24} ${x} ${y})`}
+              />
+            );
+          })}
+        </g>
+      );
+    default:
+      return null;
+  }
 }
 
 /* ---------- ornaments ---------- */
@@ -504,4 +642,16 @@ function clamp(v: number) { return Math.max(0, Math.min(255, Math.round(v))); }
 export const formForIndex = (i: number): Form => {
   const forms: Form[] = ["oval", "rect", "moon", "leaf", "round", "tablet"];
   return forms[i % forms.length];
+};
+
+export const markingForIndex = (i: number): Marking => {
+  const markings: Marking[] = [
+    "golden-star",
+    "banana-leaf",
+    "green-ripple",
+    "eel-yellow",
+    "brow-stripe",
+    "fish-brain",
+  ];
+  return markings[i % markings.length];
 };

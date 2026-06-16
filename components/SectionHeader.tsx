@@ -9,12 +9,13 @@ export default function SectionHeader({
   kicker,
   align = "left",
 }: {
-  chapter: string;
+  chapter?: string;
   zh: string;
   en: string;
   kicker?: string;
   align?: "left" | "center";
 }) {
+  const showRail = chapter || kicker;
   return (
     <motion.div
       initial={{ opacity: 0, y: 24 }}
@@ -26,15 +27,21 @@ export default function SectionHeader({
         align === "center" ? "items-center text-center" : "items-start",
       ].join(" ")}
     >
-      <div className="flex items-center gap-4">
-        <span className="font-display italic text-[var(--gold)] text-[14px] tracking-[0.4em]">{chapter}</span>
-        <span className="block h-px w-14 bg-[var(--rule-strong)]" />
-        {kicker && (
-          <span className="font-han text-[11px] tracking-[0.5em] text-[var(--fg-faint)] uppercase">
-            {kicker}
-          </span>
-        )}
-      </div>
+      {showRail && (
+        <div className="flex items-center gap-4">
+          {chapter && (
+            <span className="font-display italic text-[var(--gold)] text-[14px] tracking-[0.4em]">
+              {chapter}
+            </span>
+          )}
+          <span className="block h-px w-14 bg-[var(--rule-strong)]" />
+          {kicker && (
+            <span className="font-han text-[11px] tracking-[0.5em] text-[var(--fg-faint)]">
+              {kicker}
+            </span>
+          )}
+        </div>
+      )}
       <h2 className="font-semi text-[clamp(2.4rem,5vw,4.6rem)] leading-[1.2] tracking-[0.06em] text-[var(--fg)]"
           style={{ textShadow: "0 1px 30px rgba(184,153,104,0.18)" }}>
         {zh}

@@ -13,8 +13,6 @@ export default function ArtOfInkstones() {
 
       <div className="mx-auto max-w-[1640px]">
         <SectionHeader
-          chapter="IV · The Essay"
-          kicker="硯學"
           zh="一方頑石，何以成器？"
           en="How does a stone become a vessel for ink?"
         />
@@ -89,12 +87,12 @@ export default function ArtOfInkstones() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 1 }}
-            className="flex items-baseline justify-between mb-10"
+            className="mb-10 max-w-[65ch]"
           >
             <h3 className="font-han text-[25px] tracking-[0.06em]">硯之千年・年表</h3>
-            <span className="font-display italic text-[14px] tracking-[0.25em] text-[var(--fg-muted)]">
+            <p className="mt-3 font-display italic text-[14px] tracking-[0.25em] text-[var(--fg-muted)]">
               A timeline · two thousand years
-            </span>
+            </p>
           </motion.div>
 
           <div className="relative grid grid-cols-1 md:grid-cols-5 gap-px bg-[var(--rule)] border-y border-[var(--rule)]">

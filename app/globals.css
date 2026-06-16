@@ -194,6 +194,39 @@ body {
 }
 .link-underline:hover::after { width: 100%; }
 
+/* Form input — accessible focus + placeholder contrast */
+.input-line {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--rule-strong);
+  padding: 0.75rem 0.25rem;
+  font-family: var(--font-han), serif;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  color: var(--fg);
+  outline: none;
+  transition: border-color 0.4s cubic-bezier(.16,1,.3,1),
+              box-shadow 0.4s cubic-bezier(.16,1,.3,1);
+}
+.input-line::placeholder {
+  /* Stronger placeholder than --fg-faint to clear AA at small sizes */
+  color: color-mix(in srgb, var(--fg) 58%, transparent);
+}
+.input-line:hover {
+  border-bottom-color: var(--gold);
+}
+.input-line:focus,
+.input-line:focus-visible {
+  border-bottom-color: var(--accent);
+  /* Visible focus indicator beyond color change — keyboard-friendly */
+  box-shadow: 0 2px 0 0 var(--accent);
+}
+.input-line:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: 4px;
+}
+
 /* Button */
 .btn-primary {
   display: inline-flex;
@@ -235,3 +268,14 @@ body {
 /* Hide scrollbar utility */
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

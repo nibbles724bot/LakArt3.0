@@ -1,17 +1,18 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useScroll, useMotionValueEvent } from "framer-motion";
+import { useState } from "react";
 
 export default function BackToTop() {
   const [show, setShow] = useState(false);
+  const { scrollY } = useScroll();
 
-  useEffect(() => {
-    const onScroll = () => setShow(window.scrollY > window.innerHeight * 0.8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    const threshold =
+      typeof window !== "undefined" ? window.innerHeight * 0.8 : 800;
+    const next = latest > threshold;
+    setShow((prev) => (prev === next ? prev : next));
+  });
 
   return (
     <AnimatePresence>

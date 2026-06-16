@@ -1,3 +1,11 @@
+export type Marking =
+  | "golden-star"
+  | "banana-leaf"
+  | "green-ripple"
+  | "eel-yellow"
+  | "brow-stripe"
+  | "fish-brain";
+
 export type Inkstone = {
   id: string;
   nameZh: string;
@@ -10,14 +18,16 @@ export type Inkstone = {
   significance: string;
   catalogNumber: string;
   dimensions: string;
-  hue: string; // a CSS color used as illustration hint
+  hue: string;
+  marking: Marking;
+  inscription: string;
 };
 
 export const featuredCollection: Inkstone[] = [
   {
     id: "she-yan-001",
     nameZh: "歙硯・金星羅紋",
-    nameEn: "She Inkstone — Golden Star, Veiled Grain",
+    nameEn: "She Inkstone · Golden Star, Veiled Grain",
     dynasty: "北宋・元豐年間",
     dynastyEn: "Northern Song · Yuanfeng Era",
     material: "婺源龍尾石",
@@ -27,11 +37,13 @@ export const featuredCollection: Inkstone[] = [
     catalogNumber: "QNYY · 001",
     dimensions: "23.4 × 14.8 × 3.1 cm",
     hue: "#1f1812",
+    marking: "golden-star",
+    inscription: "歙州龍尾",
   },
   {
     id: "duan-yan-002",
     nameZh: "端硯・老坑大西洞",
-    nameEn: "Duan Inkstone — Old Pit, Great West Cave",
+    nameEn: "Duan Inkstone · Old Pit, Great West Cave",
     dynasty: "唐・貞元年間",
     dynastyEn: "Tang · Zhenyuan Era",
     material: "端州老坑石",
@@ -41,11 +53,13 @@ export const featuredCollection: Inkstone[] = [
     catalogNumber: "QNYY · 002",
     dimensions: "19.6 × 12.2 × 2.8 cm",
     hue: "#2a1f1a",
+    marking: "banana-leaf",
+    inscription: "貞元四年滌硯",
   },
   {
     id: "tao-he-yan-003",
     nameZh: "洮河硯・綠漪石",
-    nameEn: "Taohe Inkstone — Green-Ripple Stone",
+    nameEn: "Taohe Inkstone · Green-Ripple Stone",
     dynasty: "南宋・淳熙年間",
     dynastyEn: "Southern Song · Chunxi Era",
     material: "洮河喇嘛崖石",
@@ -55,11 +69,13 @@ export const featuredCollection: Inkstone[] = [
     catalogNumber: "QNYY · 003",
     dimensions: "21.2 × 13.4 × 2.6 cm",
     hue: "#15201c",
+    marking: "green-ripple",
+    inscription: "放翁",
   },
   {
     id: "cheng-ni-yan-004",
     nameZh: "澄泥硯・鱔魚黃",
-    nameEn: "Chengni Inkstone — Eel-Yellow Glaze",
+    nameEn: "Chengni Inkstone · Eel-Yellow Glaze",
     dynasty: "明・萬曆年間",
     dynastyEn: "Ming · Wanli Era",
     material: "絳州澄泥",
@@ -69,11 +85,13 @@ export const featuredCollection: Inkstone[] = [
     catalogNumber: "QNYY · 004",
     dimensions: "17.8 × 11.6 × 2.2 cm",
     hue: "#2a2014",
+    marking: "eel-yellow",
+    inscription: "絳州澄泥",
   },
   {
     id: "she-yan-005",
     nameZh: "歙硯・眉子坑",
-    nameEn: "She Inkstone — Brow-Stripe Pit",
+    nameEn: "She Inkstone · Brow-Stripe Pit",
     dynasty: "北宋・紹聖年間",
     dynastyEn: "Northern Song · Shaosheng Era",
     material: "歙州眉子坑石",
@@ -83,11 +101,13 @@ export const featuredCollection: Inkstone[] = [
     catalogNumber: "QNYY · 005",
     dimensions: "20.4 × 13.0 × 2.9 cm",
     hue: "#1a1410",
+    marking: "brow-stripe",
+    inscription: "東坡識",
   },
   {
     id: "duan-yan-006",
     nameZh: "端硯・宋坑魚腦凍",
-    nameEn: "Duan Inkstone — Song Pit, Fish-Brain Frost",
+    nameEn: "Duan Inkstone · Song Pit, Fish-Brain Frost",
     dynasty: "南宋・嘉定年間",
     dynastyEn: "Southern Song · Jiading Era",
     material: "端州宋坑石",
@@ -97,6 +117,8 @@ export const featuredCollection: Inkstone[] = [
     catalogNumber: "QNYY · 006",
     dimensions: "18.5 × 12.0 × 2.5 cm",
     hue: "#22191a",
+    marking: "fish-brain",
+    inscription: "三希堂",
   },
 ];
 
@@ -112,35 +134,35 @@ export const timeline: TimelineEntry[] = [
   {
     era: "漢",
     eraEn: "Han",
-    years: "B.C. 206 — A.D. 220",
+    years: "B.C. 206 - A.D. 220",
     title: "硯之始興",
     body: "漢代石硯多附研子，承繼戰國研磨之器。墨丸初成，文人之器始見於書齋。",
   },
   {
     era: "唐",
     eraEn: "Tang",
-    years: "618 — 907",
+    years: "618 - 907",
     title: "四大名硯成形",
     body: "端、歙、洮河、澄泥四大名硯次第而立。柳公權《論硯》傳世，制式由實用入雅玩。",
   },
   {
     era: "宋",
     eraEn: "Song",
-    years: "960 — 1279",
+    years: "960 - 1279",
     title: "文人案頭之巔",
     body: "蘇軾、米芾、歐陽修諸公皆嗜硯成癖。宋人尚樸，硯式趨於簡淨，雕工止於藏鋒。",
   },
   {
     era: "明",
     eraEn: "Ming",
-    years: "1368 — 1644",
+    years: "1368 - 1644",
     title: "技藝鼎盛",
     body: "金聖歎、文震亨輩著《長物志》《硯山齋雜記》。藝匠鋪陳，硯銘成派。",
   },
   {
     era: "清",
     eraEn: "Qing",
-    years: "1644 — 1912",
+    years: "1644 - 1912",
     title: "皇室典藏",
     body: "高鳳翰《硯史》、紀曉嵐《閱微草堂筆記》並錄藏硯逾千。乾隆敕製西清硯譜。",
   },
@@ -208,7 +230,7 @@ export const galleryItems: GalleryItem[] = [
     caption: "硯堂・微觀",
     detail: "Macro · ink-pool patina",
     body: "墨堂中央，三十年用墨堆積的薄釉。每一道光，皆是文人案頭夜思的痕跡。",
-    meta: "Canon EOS · 100 mm macro · ƒ/8",
+    meta: "Macro plate · ink-pool patina",
     hue: "#1a1310", height: 2,
   },
   {
@@ -240,7 +262,7 @@ export const galleryItems: GalleryItem[] = [
     caption: "案頭一景",
     detail: "Scholar's desk · dawn",
     body: "硯、紙、墨、筆——四物相須，缺一不成書。晨光自東窗斜射，硯面映出半縷光輝。",
-    meta: "Studio · 06:42 · winter",
+    meta: "Studio · the four treasures",
     hue: "#2a2018", height: 2,
   },
   {
@@ -254,9 +276,9 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "g07",
     caption: "雕工之微",
-    detail: "Carving · 0.6 mm chisel",
+    detail: "Carving · the 藏鋒 manner",
     body: "宋代雕工以「藏鋒」為要——刀路不顯，紋飾自生。眉毛紋細若髮絲。",
-    meta: "Detail · 4× magnification",
+    meta: "Detail · brush-mark register",
     hue: "#171410", height: 2,
   },
   {
@@ -264,7 +286,7 @@ export const galleryItems: GalleryItem[] = [
     caption: "魚腦凍",
     detail: "Fish-brain frost",
     body: "端石中央偶見一凍如初融之雪，形如魚腦，乃石中最貴。一硯千金，僅在此寸。",
-    meta: "Center · 12 × 18 mm",
+    meta: "Detail · the ink-pool centre",
     hue: "#1c1611", height: 1,
   },
   {
@@ -280,7 +302,7 @@ export const galleryItems: GalleryItem[] = [
     caption: "墨色三層",
     detail: "Three layers · ground ink",
     body: "新墨、半乾、全乾——墨色於硯堂中如潮起潮落。第一層為書，第二層為畫，第三層為靜。",
-    meta: "Time-lapse · 4 hours",
+    meta: "Patina · across a session",
     hue: "#0e0c0a", height: 2,
   },
 ];

@@ -51,7 +51,7 @@ export default function Footer() {
           </p>
           <p className="mt-5 font-display italic text-[14px] leading-[1.9] tracking-[0.18em] text-[var(--fg-faint)]">
             A private archive of five hundred rare inkstones, opened to scholars,
-            curators, and the curious — wherever a brush still touches paper.
+            curators, and the curious, wherever a brush still touches paper.
           </p>
         </div>
 
@@ -113,9 +113,6 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col md:items-end items-center gap-2 text-[var(--fg-faint)]">
-          <p className="font-display italic text-[12px] tracking-[0.25em]">
-            Crafted with restraint · Built in the spirit of the Song.
-          </p>
           <p className="font-han text-[12px] tracking-[0.4em]">
             一方・一墨・一念
           </p>
@@ -125,9 +122,6 @@ export default function Footer() {
       <div className="relative mt-12 pt-8 border-t border-[var(--rule)] mx-auto max-w-[1640px] flex flex-col md:flex-row items-center justify-between gap-3 text-[var(--fg-faint)]">
         <p className="font-han text-[12px] tracking-[0.3em]">
           © {year} 樂觀堂 · Lak Arts × 千年硯韻. All rights reserved.
-        </p>
-        <p className="font-display italic text-[12px] tracking-[0.2em]">
-          Site by Yan-Yun Studio · Hong Kong
         </p>
       </div>
     </footer>

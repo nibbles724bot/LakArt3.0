@@ -32,16 +32,14 @@ export default function Gallery() {
       }}
     >
       <div className="px-6 md:px-10 mx-auto max-w-[1640px]">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-16">
+        <div className="mb-16 max-w-[65ch]">
           <SectionHeader
-            chapter="V · Plates"
-            kicker="影像志"
             zh="影像志．案頭之微"
             en="Plates · the macro of the desk"
           />
-          <p className="max-w-[36ch] font-han text-[15px] tracking-[0.05em] leading-[2.0] text-[var(--fg-muted)]">
-            鏡頭之下，硯堂如海，石眼如星。<br />
-            <span className="font-display italic text-[12px] tracking-[0.2em] text-[var(--fg-faint)]">
+          <p className="mt-8 font-han text-[15px] tracking-[0.05em] leading-[2.0] text-[var(--fg-muted)]">
+            鏡頭之下，硯堂如海，石眼如星。
+            <span className="block mt-2 font-display italic text-[12px] tracking-[0.2em] text-[var(--fg-faint)]">
               Through the macro lens, the ink-pool becomes ocean.
             </span>
           </p>

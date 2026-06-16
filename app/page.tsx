@@ -22,7 +22,7 @@ export default function Page() {
         numeral="貳"
         roman="II"
         zh="關於藏家"
-        en="Of the Collector — a life upon a single desk"
+        en="Of the Collector · a life upon a single desk"
       />
       <About />
 

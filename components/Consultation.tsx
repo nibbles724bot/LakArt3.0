@@ -30,8 +30,6 @@ export default function Consultation() {
         {/* Left */}
         <div className="lg:col-span-5">
           <SectionHeader
-            chapter="VII · Consult"
-            kicker="預約交流"
             zh="藏硯交流．敬候雅函"
             en="A correspondence between connoisseurs."
           />
@@ -113,7 +111,7 @@ export default function Consultation() {
               </label>
               <select
                 id="topic"
-                className="w-full bg-transparent border-b border-[var(--rule-strong)] py-3 font-han text-[16px] tracking-[0.1em] text-[var(--fg)] outline-none focus:border-[var(--accent)] transition"
+                className="input-line"
                 defaultValue=""
               >
                 <option value="" disabled>—— 請擇一 ——</option>
@@ -136,7 +134,7 @@ export default function Consultation() {
                 id="message"
                 rows={6}
                 placeholder="敬請略述來意 ……"
-                className="w-full bg-transparent border-b border-[var(--rule-strong)] py-3 font-han text-[16px] leading-[1.9] tracking-[0.08em] text-[var(--fg)] outline-none focus:border-[var(--accent)] transition resize-none placeholder:text-[var(--fg-faint)]"
+                className="input-line resize-none leading-[1.9]"
               />
             </div>
 
@@ -186,7 +184,7 @@ function Field({
         type={type}
         required={required}
         placeholder={placeholder}
-        className="w-full bg-transparent border-b border-[var(--rule-strong)] py-3 font-han text-[16px] tracking-[0.08em] text-[var(--fg)] outline-none focus:border-[var(--accent)] transition placeholder:text-[var(--fg-faint)]"
+        className="input-line"
       />
     </div>
   );

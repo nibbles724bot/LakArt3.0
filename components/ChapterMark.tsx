@@ -4,16 +4,15 @@ import { motion } from "framer-motion";
 
 export default function ChapterMark({
   numeral,
-  roman,
   zh,
   en,
   side,
 }: {
-  numeral: string; // 壹 貳 參 肆 伍 陸 柒
-  roman: string; // II III IV …
-  zh: string; // 關於藏家
-  en: string; // Of the Collector …
-  side?: string; // optional vertical-rl decorative line in margin
+  numeral: string;
+  roman?: string;
+  zh: string;
+  en: string;
+  side?: string;
 }) {
   return (
     <section
@@ -57,10 +56,6 @@ export default function ChapterMark({
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
           className="col-span-12 md:col-span-3 flex md:flex-col items-baseline md:items-start gap-4 md:gap-3 relative z-10"
         >
-          <span className="font-display italic text-[14px] tracking-[0.4em] text-[var(--gold)]">
-            CHAPTER · {roman}
-          </span>
-          <span className="hidden md:block w-10 rule" />
           <span className="font-cursive text-[clamp(3rem,5vw,5rem)] leading-none text-[var(--fg)]"
                 style={{ textShadow: "0 1px 30px rgba(184,153,104,0.18)" }}>
             {numeral}

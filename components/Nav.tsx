@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useScroll, useMotionValueEvent } from "framer-motion";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 
@@ -16,13 +17,12 @@ const links = [
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const { scrollY } = useScroll();
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    const next = latest > 24;
+    setScrolled((prev) => (prev === next ? prev : next));
+  });
 
   return (
     <nav
@@ -57,9 +57,8 @@ export default function Nav() {
         <div className="flex items-center gap-3">
           <a
             href="#consultation"
-            className="hidden md:inline-flex items-center gap-2 text-[12px] font-han tracking-[0.4em] text-[var(--fg-muted)] hover:text-[var(--accent)] transition"
+            className="hidden md:inline-flex items-center text-[12px] font-han tracking-[0.4em] text-[var(--fg-muted)] hover:text-[var(--accent)] transition"
           >
-            <span className="w-1.5 h-1.5 bg-[var(--accent)] rounded-full" />
             預約交流
           </a>
           <ThemeToggle />

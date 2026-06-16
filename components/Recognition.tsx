@@ -23,8 +23,6 @@ export default function Recognition() {
 
       <div className="mx-auto max-w-[1640px]">
         <SectionHeader
-          chapter="VI · Recognition"
-          kicker="學術．展覽．拍場"
           zh="史冊有名 · 海內共見"
           en="Recorded · in scholarship and on the floor"
         />
@@ -55,10 +53,6 @@ export default function Recognition() {
           </p>
           <p className="mt-4 font-han text-[14px] tracking-[0.4em] text-[var(--fg-muted)]">
             ——香港學界，二〇二〇年
-          </p>
-          <p className="mt-6 font-display italic text-[14px] tracking-[0.3em] text-[var(--fg-muted)]">
-            "Quiet in possession, rigorous in scholarship — the pieces enter the vault,
-            the knowledge enters the record."
           </p>
         </motion.figure>
       </div>

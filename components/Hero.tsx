@@ -1,13 +1,14 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { InkstoneArt } from "./Inkstone";
 
 export default function Hero() {
+  const reduceMotion = useReducedMotion();
   return (
     <section
       id="top"
-      className="relative min-h-[100svh] w-full overflow-hidden grain"
+      className="relative min-h-[100dvh] w-full overflow-hidden grain"
       style={{
         background:
           "radial-gradient(ellipse 70% 80% at 70% 30%, rgba(184,153,104,0.10), transparent 60%), radial-gradient(ellipse 60% 70% at 20% 80%, rgba(139,44,32,0.08), transparent 65%), var(--bg)",
@@ -60,47 +61,10 @@ export default function Hero() {
         <span className="rule-v h-32" />
       </div>
 
-      {/* Edition strip — top of section, just under nav */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 0.6 }}
-        className="absolute top-24 md:top-28 inset-x-0 z-10"
-      >
-        <div className="mx-auto max-w-[1640px] px-6 md:px-24 flex items-center justify-between text-[var(--fg-faint)]">
-          <span className="flex items-center gap-3 font-display italic text-[11px] tracking-[0.4em]">
-            <span className="block w-6 h-px bg-current opacity-60" />
-            EDITIO PRIMA
-          </span>
-          <span className="hidden md:block font-han text-[11px] tracking-[0.6em]">
-            首卷・序章
-          </span>
-          <span className="font-display italic text-[11px] tracking-[0.4em]">
-            No. 001 / 千
-          </span>
-        </div>
-      </motion.div>
-
       {/* Content */}
-      <div className="relative z-10 mx-auto max-w-[1640px] px-6 md:px-24 pt-32 md:pt-36 pb-20 grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16 items-center min-h-[100svh]">
+      <div className="relative z-10 mx-auto max-w-[1640px] px-6 md:px-24 pt-20 md:pt-24 pb-20 grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16 items-center min-h-[100dvh]">
         {/* Left: typographic block */}
         <div className="md:col-span-7">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, delay: 0.1 }}
-            className="flex items-center gap-4 mb-10"
-          >
-            <span className="block w-10 rule" />
-            <span className="font-han text-[12px] tracking-[0.6em] text-[var(--fg-muted)]">
-              樂觀堂・LAK ARTS
-            </span>
-            <span className="block w-6 rule opacity-50" />
-            <span className="font-han text-[12px] tracking-[0.5em] text-[var(--fg-faint)]">
-              全球華人硯文化．數位博物館
-            </span>
-          </motion.div>
-
           <motion.h1
             initial={{ opacity: 0, filter: "blur(20px)", y: 30 }}
             animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
@@ -110,7 +74,7 @@ export default function Hero() {
           >
             <span className="block">一方硯，</span>
             <span className="block italic font-display text-[var(--gold)] text-[clamp(1.5rem,3.2vw,2.8rem)] tracking-[0.22em] mt-4 mb-3 ml-1 font-normal">
-              one stone, one millennium ——
+              one stone, one millennium
             </span>
             <span className="block">承載千年文脈。</span>
           </motion.h1>
@@ -141,28 +105,6 @@ export default function Hero() {
             </a>
           </motion.div>
 
-          {/* Typographic edition mark */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 1.6 }}
-            className="mt-20 max-w-[520px] grid grid-cols-3 items-center gap-px bg-[var(--rule)] border border-[var(--rule)]"
-          >
-            {[
-              { k: "EDITIO", v: "首版・限量" },
-              { k: "FOLIO", v: "硯記・卷一" },
-              { k: "ANNO", v: "丙午孟夏" },
-            ].map((c) => (
-              <div key={c.k} className="bg-[var(--bg)] py-3 px-4 flex flex-col gap-1">
-                <span className="font-display italic text-[11px] tracking-[0.35em] text-[var(--gold)]">
-                  {c.k}
-                </span>
-                <span className="font-han text-[14px] tracking-[0.25em] text-[var(--fg-muted)]">
-                  {c.v}
-                </span>
-              </div>
-            ))}
-          </motion.div>
         </div>
 
         {/* Right: cinematic inkstone plate */}
@@ -181,13 +123,15 @@ export default function Hero() {
             }} />
 
             {/* Studio scene */}
-            <StudioScene />
+            <StudioScene reduceMotion={!!reduceMotion} />
 
             {/* Inkstone */}
             <div className="absolute inset-x-0 bottom-[18%] flex justify-center z-10">
               <InkstoneArt
                 hue="#2a1f17"
                 form="oval"
+                marking="golden-star"
+                inscription="歙州龍尾"
                 className="w-[88%] drop-shadow-[0_30px_60px_rgba(0,0,0,0.85)]"
               />
             </div>
@@ -225,21 +169,11 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Scroll cue */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 2.0 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 text-[var(--fg-muted)] z-10"
-      >
-        <span className="font-display italic text-[12px] tracking-[0.4em]">scroll · 啟卷</span>
-        <span className="block h-10 w-px bg-current opacity-60 animate-shimmer" />
-      </motion.div>
     </section>
   );
 }
 
-function StudioScene() {
+function StudioScene({ reduceMotion }: { reduceMotion: boolean }) {
   return (
     <div className="absolute inset-0 overflow-hidden">
       {/* Backdrop room */}
@@ -299,18 +233,22 @@ function StudioScene() {
               fill="rgba(245,239,228,0.55)"
               opacity={0.25 + ((i * 17) % 50) / 100}
             >
-              <animate
-                attributeName="cy"
-                values={`${y}%;${y - 5}%;${y}%`}
-                dur={`${8 + (i % 5) * 2}s`}
-                repeatCount="indefinite"
-              />
-              <animate
-                attributeName="opacity"
-                values="0.15;0.55;0.15"
-                dur={`${6 + (i % 4) * 2}s`}
-                repeatCount="indefinite"
-              />
+              {!reduceMotion && (
+                <>
+                  <animate
+                    attributeName="cy"
+                    values={`${y}%;${y - 5}%;${y}%`}
+                    dur={`${8 + (i % 5) * 2}s`}
+                    repeatCount="indefinite"
+                  />
+                  <animate
+                    attributeName="opacity"
+                    values="0.15;0.55;0.15"
+                    dur={`${6 + (i % 4) * 2}s`}
+                    repeatCount="indefinite"
+                  />
+                </>
+              )}
             </circle>
           );
         })}
