@@ -1,8 +1,13 @@
-# 需在 Settings → Pages → Source 選「GitHub Actions」，否則 Pages 只會顯示 README。
+# 建議在 Settings → Pages → Source 選「GitHub Actions」。
+# 若仍是「Deploy from a branch」，GitHub 會另外發布 README；下方 workflow_run 會在它結束後重新發布網站蓋回來。
 name: Deploy to GitHub Pages
 
 on:
   push:
+    branches: [main]
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
     branches: [main]
   workflow_dispatch:
 
