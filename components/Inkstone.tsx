@@ -23,7 +23,8 @@ export type Marking =
   | "green-ripple"
   | "eel-yellow"
   | "brow-stripe"
-  | "fish-brain";
+  | "fish-brain"
+  | "red-silk";
 
 export function InkstoneArt({
   hue = "#1a1410",
@@ -43,7 +44,8 @@ export function InkstoneArt({
   inscription?: string;
 }) {
   const id = `${form}-${marking ?? "plain"}-${hue.replace("#", "")}`;
-  const noEyes = marking === "eel-yellow";
+  // 石眼只見於端硯；歙、洮河、澄泥一律不畫
+  const noEyes = !!marking && marking !== "banana-leaf" && marking !== "fish-brain";
   const hl = lighten(hue, 0.28);
   const md = lighten(hue, 0.06);
   const sd = darken(hue, 0.55);
@@ -525,6 +527,15 @@ function Markings({ marking }: { marking: Marking }) {
               />
             );
           })}
+        </g>
+      );
+    case "red-silk":
+      // 紅絲 — 層層環繞的紅色細絲
+      return (
+        <g aria-hidden stroke="#7a1f14" fill="none" opacity="0.75">
+          {Array.from({ length: 7 }).map((_, i) => (
+            <ellipse key={i} cx={236 + (i % 2) * 6} cy={178} rx={118 + i * 10} ry={56 + i * 8} strokeWidth={0.8 + (i % 3) * 0.7} />
+          ))}
         </g>
       );
     default:

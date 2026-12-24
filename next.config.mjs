@@ -27,14 +27,20 @@ function resolveRepoUrl() {
 const sha = resolveGitSha();
 const repoUrl = resolveRepoUrl();
 
+// GitHub Pages 用靜態輸出；Vercel 與本機不設此變數，行為不變。
+const basePath = process.env.PAGES_BASE_PATH ?? "";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  ...(basePath && { output: "export", basePath }),
   images: {
+    unoptimized: !!basePath,
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
     ],
   },
   env: {
+    NEXT_PUBLIC_BASE_PATH: basePath,
     NEXT_PUBLIC_GIT_SHA: sha,
     NEXT_PUBLIC_GIT_SHA_SHORT: sha ? sha.slice(0, 7) : "",
     NEXT_PUBLIC_GIT_REPO_URL: repoUrl,

@@ -24,10 +24,10 @@ export default function BackToTop() {
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="回到頁首"
-          className="group fixed right-6 md:right-10 bottom-8 z-40 flex flex-col items-center gap-3 text-[var(--fg-muted)] hover:text-[var(--fg)] transition"
+          className="group fixed right-3 md:right-5 bottom-5 z-40 flex h-11 w-11 flex-col items-center justify-center gap-3 border border-[var(--rule-strong)] bg-[var(--bg)] min-[1840px]:right-10 min-[1840px]:bottom-8 min-[1840px]:h-auto min-[1840px]:w-auto min-[1840px]:border-0 min-[1840px]:bg-transparent text-[var(--fg-muted)] hover:text-[var(--fg)] transition"
         >
           {/* vertical hairline */}
-          <span className="block w-px h-12 bg-[var(--rule-strong)] origin-bottom group-hover:scale-y-125 transition-transform duration-700" />
+          <span className="hidden min-[1840px]:block w-px h-12 bg-[var(--rule-strong)] origin-bottom group-hover:scale-y-125 transition-transform duration-700" />
           {/* arrow up */}
           <svg width="14" height="20" viewBox="0 0 14 20" fill="none" aria-hidden>
             <path
@@ -39,7 +39,7 @@ export default function BackToTop() {
             />
           </svg>
           {/* vertical Han label */}
-          <span className="vertical-rl font-han text-[11px] tracking-[0.5em] mt-1">
+          <span className="hidden min-[1840px]:block vertical-rl font-han text-[11px] tracking-[0.5em] mt-1">
             回首
           </span>
         </motion.button>

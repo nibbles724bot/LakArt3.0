@@ -1,5 +1,6 @@
 "use client";
 
+import { withBase } from "@/lib/path";
 import Image from "next/image";
 
 export default function Logo({
@@ -18,7 +19,7 @@ export default function Logo({
       aria-hidden
     >
       <Image
-        src="/lak-arts-logo.png"
+        src={withBase("/lak-arts-logo.png")}
         alt="Lak Arts 樂觀堂"
         width={size * 2}
         height={size * 2}

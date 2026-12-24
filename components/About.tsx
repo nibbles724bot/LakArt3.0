@@ -8,7 +8,7 @@ export default function About() {
   return (
     <section id="about" className="relative py-20 md:py-28 px-6 md:px-10 overflow-hidden">
       {/* Vertical chapter mark */}
-      <span className="hidden md:block absolute left-10 top-32 vertical-rl font-han text-[12px] tracking-[0.6em] text-[var(--fg-faint)]">
+      <span className="hidden min-[1840px]:block absolute left-10 top-32 vertical-rl font-han text-[12px] tracking-[0.6em] text-[var(--fg-faint)]">
         貳・其人
       </span>
 

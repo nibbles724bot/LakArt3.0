@@ -1,10 +1,15 @@
 "use client";
 
+import { withBase } from "@/lib/path";
 import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { InkstoneArt } from "./Inkstone";
 
 export default function Hero() {
-  const reduceMotion = useReducedMotion();
+  // 掛載後才套用偏好，避免與伺服器輸出的 HTML 不一致
+  const prefersReduced = useReducedMotion();
+  const [reduceMotion, setReduceMotion] = useState(false);
+  useEffect(() => setReduceMotion(!!prefersReduced), [prefersReduced]);
   return (
     <section
       id="top"
@@ -48,23 +53,23 @@ export default function Hero() {
       </div>
 
       {/* Decorative left vertical chapter mark */}
-      <div className="hidden md:flex absolute left-10 top-1/2 -translate-y-1/2 flex-col items-center gap-6 text-[var(--fg-faint)] z-20">
+      <div className="hidden lg:flex absolute left-10 top-1/2 -translate-y-1/2 flex-col items-center gap-6 text-[var(--fg-faint)] z-20">
         <span className="rule-v h-32" />
         <span className="vertical-rl font-han text-[12px] tracking-[0.6em]">壹・序章</span>
         <span className="rule-v h-32" />
       </div>
 
       {/* Decorative right rotating year */}
-      <div className="hidden md:flex absolute right-10 top-1/2 -translate-y-1/2 flex-col items-center gap-6 text-[var(--fg-faint)] z-20">
+      <div className="hidden lg:flex absolute right-10 top-1/2 -translate-y-1/2 flex-col items-center gap-6 text-[var(--fg-faint)] z-20">
         <span className="rule-v h-32" />
         <span className="vertical-rl font-display italic text-[11px] tracking-[0.5em]">A.D. MMXXVI</span>
         <span className="rule-v h-32" />
       </div>
 
       {/* Content */}
-      <div className="relative z-10 mx-auto max-w-[1640px] px-6 md:px-24 pt-20 md:pt-24 pb-20 grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16 items-center min-h-[100dvh]">
+      <div className="relative z-10 mx-auto max-w-[1640px] px-6 md:px-24 pt-20 md:pt-24 pb-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center min-h-[100dvh]">
         {/* Left: typographic block */}
-        <div className="md:col-span-7">
+        <div className="lg:col-span-7">
           <motion.h1
             initial={{ opacity: 0, filter: "blur(20px)", y: 30 }}
             animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
@@ -95,20 +100,20 @@ export default function Hero() {
             transition={{ duration: 1, delay: 1.3 }}
             className="mt-14 flex flex-wrap items-center gap-6"
           >
-            <a href="#collection" className="btn-primary">
-              <span>探索館藏</span>
+            <a href={withBase("/learn")} className="btn-primary">
+              <span>從零認識硯</span>
               <ArrowGlyph />
             </a>
-            <a href="#essay" className="group inline-flex items-center gap-3 text-[var(--fg-muted)] hover:text-[var(--fg)] transition">
+            <a href="#collection" className="group inline-flex items-center gap-3 text-[var(--fg-muted)] hover:text-[var(--fg)] transition">
               <span className="block h-px w-8 bg-current opacity-50 group-hover:w-14 transition-[width] duration-700" />
-              <span className="font-display italic text-[16px]">read the essay</span>
+              <span className="font-han text-[16px]">探索館藏</span>
             </a>
           </motion.div>
 
         </div>
 
         {/* Right: cinematic inkstone plate */}
-        <div className="md:col-span-5 relative">
+        <div className="lg:col-span-5 relative w-full max-w-[560px] mx-auto lg:max-w-none">
           <motion.div
             initial={{ opacity: 0, scale: 1.06, filter: "blur(18px)" }}
             animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
@@ -123,7 +128,7 @@ export default function Hero() {
             }} />
 
             {/* Studio scene */}
-            <StudioScene reduceMotion={!!reduceMotion} />
+            <StudioScene reduceMotion={reduceMotion} />
 
             {/* Inkstone */}
             <div className="absolute inset-x-0 bottom-[18%] flex justify-center z-10">
@@ -162,7 +167,7 @@ export default function Hero() {
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1, delay: 1.6 }}
-            className="hidden md:block absolute -left-10 top-10 vertical-rl font-han text-[11px] tracking-[0.5em] text-[var(--fg-faint)]"
+            className="hidden lg:block absolute -left-10 top-10 vertical-rl font-han text-[11px] tracking-[0.5em] text-[var(--fg-faint)]"
           >
             千年硯韻・傳世珍藏
           </motion.aside>

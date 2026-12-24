@@ -1,5 +1,6 @@
 "use client";
 
+import { withBase } from "@/lib/path";
 import Logo from "./Logo";
 
 export default function Footer() {
@@ -62,15 +63,15 @@ export default function Footer() {
           </p>
           <ul className="space-y-3 text-[var(--fg-muted)]">
             {[
-              ["#about", "關於藏家", "Collector"],
-              ["#collection", "館藏選粹", "Collection"],
-              ["#essay", "硯之為學", "Essay"],
-              ["#gallery", "影像志", "Plates"],
-              ["#recognition", "履歷", "Record"],
-              ["#consultation", "預約交流", "Consult"],
+              ["/#about", "關於藏家", "Collector"],
+              ["/#collection", "館藏選粹", "Collection"],
+              ["/learn", "硯學入門", "Learn"],
+              ["/#gallery", "影像志", "Plates"],
+              ["/#recognition", "履歷", "Record"],
+              ["/#consultation", "預約交流", "Consult"],
             ].map(([h, zh, en]) => (
               <li key={h}>
-                <a href={h} className="link-underline flex items-baseline justify-between text-[15px]">
+                <a href={withBase(h as string)} className="link-underline flex items-baseline justify-between text-[15px]">
                   <span className="font-han tracking-[0.3em]">{zh}</span>
                   <span className="font-display italic text-[11px] tracking-[0.18em] opacity-60">{en}</span>
                 </a>

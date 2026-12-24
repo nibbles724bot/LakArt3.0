@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/path";
 import type { Metadata } from "next";
 import {
   Cormorant_Garamond,
@@ -78,9 +79,9 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "/lak-arts-logo.png",
-    shortcut: "/lak-arts-logo.png",
-    apple: "/lak-arts-logo.png",
+    icon: withBase("/lak-arts-logo.png"),
+    shortcut: withBase("/lak-arts-logo.png"),
+    apple: withBase("/lak-arts-logo.png"),
   },
   openGraph: {
     title: "樂觀堂 Lak Arts · 千年硯韻",

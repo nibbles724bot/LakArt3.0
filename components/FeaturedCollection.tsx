@@ -40,7 +40,7 @@ export default function FeaturedCollection() {
           "linear-gradient(180deg, var(--bg) 0%, var(--bg-elev) 50%, var(--bg) 100%)",
       }}
     >
-      <span className="hidden md:block absolute right-10 top-32 vertical-rl font-han text-[12px] tracking-[0.6em] text-[var(--fg-faint)]">
+      <span className="hidden min-[1840px]:block absolute right-10 top-32 vertical-rl font-han text-[12px] tracking-[0.6em] text-[var(--fg-faint)]">
         參・典藏選粹
       </span>
 

@@ -1,17 +1,18 @@
 "use client";
 
+import { withBase } from "@/lib/path";
 import { useState } from "react";
 import { useScroll, useMotionValueEvent } from "framer-motion";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 
 const links = [
-  { href: "#about", zh: "藏家", en: "Collector" },
-  { href: "#collection", zh: "館藏", en: "Collection" },
-  { href: "#essay", zh: "硯學", en: "Essay" },
-  { href: "#gallery", zh: "影像", en: "Gallery" },
-  { href: "#recognition", zh: "履歷", en: "Record" },
-  { href: "#consultation", zh: "交流", en: "Consult" },
+  { href: "/learn", zh: "硯學", en: "Learn" },
+  { href: "/#about", zh: "藏家", en: "Collector" },
+  { href: "/#collection", zh: "館藏", en: "Collection" },
+  { href: "/#gallery", zh: "影像", en: "Gallery" },
+  { href: "/#recognition", zh: "履歷", en: "Record" },
+  { href: "/#consultation", zh: "交流", en: "Consult" },
 ];
 
 export default function Nav() {
@@ -34,7 +35,7 @@ export default function Nav() {
       ].join(" ")}
     >
       <div className="mx-auto max-w-[1640px] px-6 md:px-10 h-16 md:h-20 flex items-center justify-between">
-        <a href="#top" className="group">
+        <a href={withBase("/")} className="group">
           <Logo size={42} />
         </a>
 
@@ -42,7 +43,7 @@ export default function Nav() {
           {links.map((l) => (
             <li key={l.href}>
               <a
-                href={l.href}
+                href={withBase(l.href)}
                 className="group flex flex-col items-center gap-0.5 text-[var(--fg-muted)] hover:text-[var(--fg)] transition"
               >
                 <span className="font-han text-[14px] tracking-[0.4em]">{l.zh}</span>
@@ -56,7 +57,7 @@ export default function Nav() {
 
         <div className="flex items-center gap-3">
           <a
-            href="#consultation"
+            href={withBase("/#consultation")}
             className="hidden md:inline-flex items-center text-[12px] font-han tracking-[0.4em] text-[var(--fg-muted)] hover:text-[var(--accent)] transition"
           >
             預約交流
@@ -83,7 +84,7 @@ export default function Nav() {
             {links.map((l) => (
               <li key={l.href}>
                 <a
-                  href={l.href}
+                  href={withBase(l.href)}
                   className="flex items-baseline justify-between text-[var(--fg)]"
                   onClick={() => setOpen(false)}
                 >

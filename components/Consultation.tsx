@@ -22,7 +22,7 @@ export default function Consultation() {
           "linear-gradient(180deg, var(--bg) 0%, var(--bg-elev) 100%)",
       }}
     >
-      <span className="hidden md:block absolute left-10 top-32 vertical-rl font-han text-[12px] tracking-[0.6em] text-[var(--fg-faint)]">
+      <span className="hidden min-[1840px]:block absolute left-10 top-32 vertical-rl font-han text-[12px] tracking-[0.6em] text-[var(--fg-faint)]">
         柒・藏硯交流
       </span>
 

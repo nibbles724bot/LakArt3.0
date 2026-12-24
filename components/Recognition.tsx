@@ -17,7 +17,7 @@ const institutions = [
 export default function Recognition() {
   return (
     <section id="recognition" className="relative py-20 md:py-28 px-6 md:px-10 overflow-hidden">
-      <span className="hidden md:block absolute right-10 top-32 vertical-rl font-han text-[12px] tracking-[0.6em] text-[var(--fg-faint)]">
+      <span className="hidden min-[1840px]:block absolute right-10 top-32 vertical-rl font-han text-[12px] tracking-[0.6em] text-[var(--fg-faint)]">
         陸・學界與市場
       </span>
 

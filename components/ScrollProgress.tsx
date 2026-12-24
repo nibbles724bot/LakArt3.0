@@ -1,24 +1,21 @@
 "use client";
 
-import { motion, useScroll, useSpring, useReducedMotion } from "framer-motion";
+import { motion, useScroll, useSpring } from "framer-motion";
 
 export default function ScrollProgress() {
   const { scrollYProgress } = useScroll();
-  const reduce = useReducedMotion();
   const scaleY = useSpring(scrollYProgress, {
     stiffness: 100,
     damping: 30,
     restDelta: 0.001,
   });
 
-  if (reduce) return null;
-
   return (
     <>
       {/* Right-edge gold indicator */}
       <div
         aria-hidden
-        className="hidden md:block fixed right-2 top-0 bottom-0 z-40 pointer-events-none"
+        className="hidden md:block motion-reduce:!hidden fixed right-2 top-0 bottom-0 z-40 pointer-events-none"
       >
         <div className="relative h-full w-[2px]">
           <span

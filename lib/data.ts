@@ -4,7 +4,8 @@ export type Marking =
   | "green-ripple"
   | "eel-yellow"
   | "brow-stripe"
-  | "fish-brain";
+  | "fish-brain"
+  | "red-silk";
 
 export type Inkstone = {
   id: string;
@@ -33,7 +34,7 @@ export const featuredCollection: Inkstone[] = [
     material: "婺源龍尾石",
     materialEn: "Longwei Stone, Wuyuan",
     provenance: "舊藏京都泉屋博古館・1923年雅集釋出",
-    significance: "石眼七顆排列如北斗，宋代文人案頭舊器，墨堂溫潤如玉。",
+    significance: "金星七點排列如北斗，宋代文人案頭舊器，墨堂溫潤如玉。",
     catalogNumber: "QNYY · 001",
     dimensions: "23.4 × 14.8 × 3.1 cm",
     hue: "#1f1812",
@@ -133,38 +134,38 @@ export type TimelineEntry = {
 export const timeline: TimelineEntry[] = [
   {
     era: "漢",
-    eraEn: "Han",
-    years: "B.C. 206 - A.D. 220",
+    eraEn: "Qin · Han",
+    years: "B.C. 221 - A.D. 220",
     title: "硯之始興",
-    body: "漢代石硯多附研子，承繼戰國研磨之器。墨丸初成，文人之器始見於書齋。",
+    body: "雲夢睡虎地秦墓已出土石硯。秦漢的墨多為小丸，要用「研子」壓著磨，所以早期的硯都是成對的工具。",
   },
   {
     era: "唐",
     eraEn: "Tang",
     years: "618 - 907",
-    title: "四大名硯成形",
-    body: "端、歙、洮河、澄泥四大名硯次第而立。柳公權《論硯》傳世，制式由實用入雅玩。",
+    title: "名硯登場",
+    body: "端石、歙石開採，箕形硯流行。《舊唐書》記柳公權評硯以青州石末為第一，可見當時端硯還不是公認的榜首。",
   },
   {
     era: "宋",
     eraEn: "Song",
     years: "960 - 1279",
     title: "文人案頭之巔",
-    body: "蘇軾、米芾、歐陽修諸公皆嗜硯成癖。宋人尚樸，硯式趨於簡淨，雕工止於藏鋒。",
+    body: "歐陽修寫《硯譜》，米芾寫《硯史》，品硯成為學問。形制以抄手硯為代表，方正簡淨，底部可以伸手抄起。",
   },
   {
     era: "明",
     eraEn: "Ming",
     years: "1368 - 1644",
-    title: "技藝鼎盛",
-    body: "金聖歎、文震亨輩著《長物志》《硯山齋雜記》。藝匠鋪陳，硯銘成派。",
+    title: "由器入藝",
+    body: "文震亨《長物志》把硯列入書齋陳設來品評。隨形雕刻漸盛，硯銘蔚為風氣，硯從工具走向藝術品。",
   },
   {
     era: "清",
     eraEn: "Qing",
     years: "1644 - 1912",
     title: "皇室典藏",
-    body: "高鳳翰《硯史》、紀曉嵐《閱微草堂筆記》並錄藏硯逾千。乾隆敕製西清硯譜。",
+    body: "康熙推崇松花石硯；乾隆四十三年（1778）敕編《西清硯譜》，收錄約二百四十方。民間則有高鳳翰《硯史》、紀曉嵐《閱微草堂硯譜》。",
   },
 ];
 
@@ -237,7 +238,7 @@ export const galleryItems: GalleryItem[] = [
     id: "g02",
     caption: "石眼七星",
     detail: "Seven-star stone-eyes",
-    body: "歙硯特有的石眼，圓形玉黃色斑點，傳為龍尾石之精華。七顆排列宛若北斗。",
+    body: "石眼是端硯的特徵：圓形、有瞳有暈，像一顆眼睛。輪廓清楚、瞳暈分明的稱「活眼」，最受珍視。",
     meta: "Detail · NW quadrant",
     hue: "#241b14", height: 1,
   },
@@ -253,7 +254,7 @@ export const galleryItems: GalleryItem[] = [
     id: "g04",
     caption: "蕉葉白",
     detail: "Banana-leaf white",
-    body: "端硯老坑特有的白色雲狀紋理，宛如初春初融之芭蕉葉，是石中之最。",
+    body: "端硯的名貴石品，成片淺白、乾淨均勻，像剛展開的芭蕉葉。",
     meta: "Quarry · Old Pit, Duanzhou",
     hue: "#1f1814", height: 1,
   },
@@ -277,7 +278,7 @@ export const galleryItems: GalleryItem[] = [
     id: "g07",
     caption: "雕工之微",
     detail: "Carving · the 藏鋒 manner",
-    body: "宋代雕工以「藏鋒」為要——刀路不顯，紋飾自生。眉毛紋細若髮絲。",
+    body: "宋代雕工以「藏鋒」為要——刀路不顯，線條乾淨。眉紋是石頭天生的，不是刻的；好的工匠懂得讓開它。",
     meta: "Detail · brush-mark register",
     hue: "#171410", height: 2,
   },
@@ -285,7 +286,7 @@ export const galleryItems: GalleryItem[] = [
     id: "g08",
     caption: "魚腦凍",
     detail: "Fish-brain frost",
-    body: "端石中央偶見一凍如初融之雪，形如魚腦，乃石中最貴。一硯千金，僅在此寸。",
+    body: "端石上偶見的一團白霧，邊緣鬆軟，像凍住的魚腦，是最名貴的石品之一。",
     meta: "Detail · the ink-pool centre",
     hue: "#1c1611", height: 1,
   },

@@ -1,5 +1,6 @@
 "use client";
 
+import { withBase } from "@/lib/path";
 import { motion } from "framer-motion";
 import { fourTreasures, timeline } from "@/lib/data";
 import SectionHeader from "./SectionHeader";
@@ -7,7 +8,7 @@ import SectionHeader from "./SectionHeader";
 export default function ArtOfInkstones() {
   return (
     <section id="essay" className="relative py-20 md:py-28 px-6 md:px-10 overflow-hidden">
-      <span className="hidden md:block absolute left-10 top-32 vertical-rl font-han text-[12px] tracking-[0.6em] text-[var(--fg-faint)]">
+      <span className="hidden min-[1840px]:block absolute left-10 top-32 vertical-rl font-han text-[12px] tracking-[0.6em] text-[var(--fg-faint)]">
         肆・硯之為學
       </span>
 
@@ -33,14 +34,12 @@ export default function ArtOfInkstones() {
               >
                 硯
               </span>
-              ，文房四寶之首。匠者以三載相石、半載伐石、再以三十六道工序，方得一方
-              堪用。石眼為神，肌理為骨，發墨為魂——三者俱足，然後墨氣從筆端走，紙
-              上才生千古。
+              ，是磨墨用的石頭。古人沒有瓶裝墨水，要把墨條加水在硯上慢慢磨，磨出來的墨汁才能寫字。筆會禿、墨會盡、紙會用完，只有硯留得下來。
             </p>
             <p className="mt-6 font-han text-[17px] leading-[2.0] tracking-[0.04em] text-[var(--fg-muted)]">
-              本卷以三章釋之：其一，敘四大名硯之源；其二，論工藝與石性之鑒；其三，
-              述硯與文人精神之相成。
+              好硯要同時做到兩件矛盾的事：夠利，才磨得動墨；夠細，才不傷筆。蘇軾用八個字說完：「澀不留筆，滑不拒墨。」
             </p>
+            <a href={withBase("/learn")} className="btn-primary mt-10">從零開始認識硯</a>
           </motion.div>
 
           {/* Four Treasures column */}
@@ -74,7 +73,7 @@ export default function ArtOfInkstones() {
                 ))}
               </ul>
               <p className="mt-5 font-han text-[14px] leading-[2.0] tracking-[0.05em] text-[var(--fg-muted)]">
-                筆軟而墨乾，紙澀而硯潤——四物相須，缺一不成書。
+                四樣東西少一樣就寫不成字。其中只有硯不會被用完，所以最常被收藏、傳家。
               </p>
             </motion.div>
           </div>
@@ -135,21 +134,21 @@ export default function ArtOfInkstones() {
         <div className="mt-28 grid md:grid-cols-3 gap-px bg-[var(--rule)] border border-[var(--rule)]">
           {[
             {
-              ch: "VS · Stone",
+              ch: "Stone",
               zh: "辨石",
-              body: "石之為硯，貴乎細潤。歙石以發墨稱，端石以蕉葉冰紋稱，洮河以青綠稱，澄泥以鱔黃溫潤稱。",
-              hint: "Look for the figure: stone-eyes, brow-stripe, banana-leaf white, fish-brain frost.",
+              body: "先認顏色：端硯偏紫，歙硯青黑，洮河硯綠，澄泥硯是河泥燒成的黃褐。再認花紋：端硯看石眼、青花，歙硯看金星、眉紋。",
+              hint: "Stone-eyes belong to Duan; golden stars and brow-stripes belong to She.",
             },
             {
-              ch: "VI · Craft",
+              ch: "Craft",
               zh: "鑒工",
-              body: "三載相石，半載伐石，三十六工序而成。藏鋒不露，方為宋意；華而易折，乃流俗。",
+              body: "好的雕刻會讓位給石頭：漂亮的紋理留在硯堂，瑕疵用雕工化掉。雕得滿，有時是為了遮掩。",
               hint: "Restraint is the Song. Ostentation is the dilution.",
             },
             {
-              ch: "VII · Spirit",
+              ch: "Spirit",
               zh: "得意",
-              body: "硯非器，乃案頭之友。墨氣自硯生，墨氣自筆走，墨氣自紙留——三者通而文心成。",
+              body: "磨墨要慢，古人說「磨墨如病夫」。那幾分鐘不是浪費時間，是讓心先靜下來，再下筆。",
               hint: "An inkstone is not an object; it is the first reader of every brushstroke.",
             },
           ].map((p, i) => (

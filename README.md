@@ -25,6 +25,11 @@ quiet authority of a scholar's studio.
 7. **Consultation** — letter-of-introduction form with bilingual labels
 8. **Footer** — brand block, sitemap, channels, three QR placeholders
 
+## 硯學 `/learn`
+
+Beginner-to-connoisseur guide. Plain text for newcomers; collapsible 行家細讀 notes for enthusiasts.
+All copy and its sources live in `lib/learn.ts`. Diagrams are SVG illustrations, not identification references.
+
 ## Design system
 
 | Token        | Value      | Use                        |
@@ -46,6 +51,11 @@ npm run dev
 ```
 
 Then open http://localhost:3000.
+
+## GitHub Pages
+
+`.github/workflows/pages.yml` builds a static export (`PAGES_BASE_PATH=/LakArt3.0`) on every push to `main`.
+Settings → Pages → Source must be **GitHub Actions**. Use `withBase()` from `lib/path.ts` for internal links and `public/` files.
 
 ## Theming
 
