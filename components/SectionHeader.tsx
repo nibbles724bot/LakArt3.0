@@ -42,8 +42,7 @@ export default function SectionHeader({
           )}
         </div>
       )}
-      <h2 className="font-semi text-[clamp(2.2rem,4.4vw,3.6rem)] leading-[1.2] tracking-[0.08em] text-[var(--fg)]"
-          style={{ textShadow: "0 1px 30px rgba(184,153,104,0.18)" }}>
+      <h2 className="font-semi text-[clamp(2.2rem,4.4vw,3.6rem)] leading-[1.2] tracking-[0.08em] text-[var(--fg)]">
         {zh}
       </h2>
       <p className="font-display italic text-[var(--fg-muted)] text-[17px] md:text-[19px] tracking-[0.18em]">

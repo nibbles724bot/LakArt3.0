@@ -7,6 +7,11 @@ A premium digital museum landing page for a renowned private collector of Chines
 The aesthetic draws on Song Dynasty literati minimalism, museum-grade catalog typography, and the
 quiet authority of a scholar's studio.
 
+## 線上網站
+
+- GitHub Pages：https://nibbles724bot.github.io/LakArt3.0/
+- 硯學頁：https://nibbles724bot.github.io/LakArt3.0/learn
+
 ## Stack
 
 - **Next.js 15** (App Router) + **React 19**
@@ -32,13 +37,13 @@ All copy and its sources live in `lib/learn.ts`. Diagrams are SVG illustrations,
 
 ## Design system
 
-| Token        | Value      | Use                        |
-|--------------|------------|----------------------------|
-| `ink`        | `#0E0B08`  | dominant background        |
-| `paper`      | `#F5EFE4`  | foreground / light mode bg |
-| `cinnabar`   | `#8B2C20`  | seal red, accent           |
-| `teagold`    | `#B89968`  | rule lines, italic kicker  |
-| `smoke`      | `#5A4F45`  | secondary muted            |
+| Token        | Light     | Dark      | Use                         |
+|--------------|-----------|-----------|-----------------------------|
+| `--bg`       | `#F4F5F0` | `#202927` | 宣紙白 / 墨青, page          |
+| `--stage`    | celadon   | celadon   | 青瓷灰, behind every inkstone |
+| `--fg`       | `#1C2422` | `#F1F2EA` | 墨, text                    |
+| `--accent`   | `#A5342A` | `#A5342A` | 硃砂, accent                |
+| `--gold`     | `#7A5F2E` | `#D6BB85` | small labels, links         |
 
 Vertical Chinese typography is achieved via `writing-mode: vertical-rl`. Section chapter marks use
 classical numerals (壹 貳 參 肆 伍 陸 柒) paired with their Latin equivalents in italics.
@@ -59,8 +64,8 @@ Settings → Pages → Source must be **GitHub Actions**. Use `withBase()` from 
 
 ## Theming
 
-Theme toggle is in the top right. Default is dark (museum / ink mode); preference is persisted to
-`localStorage` under the `theme` key. CSS variables in `app/globals.css` drive both modes.
+Theme toggle is in the top right. Default is light; preference is persisted to
+`localStorage` under the `lakarts-theme` key. CSS variables in `app/globals.css` drive both modes.
 
 ## Notes on imagery
 

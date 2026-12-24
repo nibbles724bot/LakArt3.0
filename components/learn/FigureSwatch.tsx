@@ -13,10 +13,10 @@ const base: Record<string, string> = {
   luowen: "#363f45", yuzi: "#465054", shuibo: "#3d6153", shanyu: "#a98247",
 };
 
-export default function FigureSwatch({ id, name }: { id: string; name: string }) {
+export default function FigureSwatch({ id, name, className = "block w-full aspect-[20/13]", fit = "xMidYMid slice" }: { id: string; name: string; className?: string; fit?: string }) {
   const b = `sw-${id}-blur`;
   return (
-    <svg viewBox="0 0 200 130" preserveAspectRatio="xMidYMid slice" className="block w-full aspect-[20/13]" role="img" aria-label={`${name}示意圖`}>
+    <svg viewBox="0 0 200 130" preserveAspectRatio={fit} className={className} role="img" aria-label={`${name}示意圖`}>
       <defs>
         <filter id={b} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" /></filter>
       </defs>

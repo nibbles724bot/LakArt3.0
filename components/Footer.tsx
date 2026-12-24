@@ -19,7 +19,7 @@ export default function Footer() {
         className="pointer-events-none absolute inset-0 grid place-items-center font-cursive select-none"
         style={{
           fontSize: "clamp(20rem, 36vw, 40rem)",
-          color: "rgba(184,153,104,0.025)",
+          color: "var(--watermark)",
           lineHeight: 1,
           marginTop: "8%",
         }}
@@ -193,8 +193,8 @@ function ClosingSeal() {
             <feComposite in="SourceGraphic" operator="in" />
           </filter>
         </defs>
-        <rect x="6" y="6" width="64" height="64" fill="#8B2C20" />
-        <rect x="6" y="6" width="64" height="64" fill="#8B2C20" filter="url(#sealGrain)" style={{ mixBlendMode: "screen" } as any} opacity="0.6" />
+        <rect x="6" y="6" width="64" height="64" fill="#A5342A" />
+        <rect x="6" y="6" width="64" height="64" fill="#A5342A" filter="url(#sealGrain)" style={{ mixBlendMode: "screen" } as any} opacity="0.6" />
         <rect x="9" y="9" width="58" height="58" fill="none" stroke="rgba(245,239,228,0.3)" strokeWidth="1.4" />
         <text
           x="38"

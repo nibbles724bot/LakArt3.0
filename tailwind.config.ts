@@ -11,21 +11,21 @@ const config: Config = {
     extend: {
       colors: {
         ink: {
-          DEFAULT: "#0E0B08",
+          DEFAULT: "#1C2422",
           50: "#1a1410",
           100: "#221a14",
           200: "#2c221b",
           300: "#3a2e25",
         },
         paper: {
-          DEFAULT: "#F5EFE4",
+          DEFAULT: "#F4F5F0",
           50: "#FBF8F1",
           100: "#F5EFE4",
           200: "#EBE2D1",
           300: "#D9CDB6",
         },
         cinnabar: {
-          DEFAULT: "#8B2C20",
+          DEFAULT: "#A5342A",
           dark: "#6B1F18",
           light: "#A8362A",
         },

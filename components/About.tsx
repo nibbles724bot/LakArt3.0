@@ -27,7 +27,7 @@ export default function About() {
               className="absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(180deg, #221a14 0%, #1a1410 50%, #0e0b08 100%)",
+                  "var(--stage)",
               }}
             />
             {/* Soft window-light */}
@@ -35,30 +35,25 @@ export default function About() {
               className="absolute inset-0"
               style={{
                 background:
-                  "radial-gradient(ellipse 50% 70% at 70% 25%, rgba(245,239,228,0.18), transparent 60%)",
-              }}
-            />
-            {/* Grain */}
-            <div
-              className="absolute inset-0 opacity-30 mix-blend-overlay pointer-events-none"
-              style={{
-                backgroundImage:
-                  "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E\")",
+                  "radial-gradient(ellipse 50% 70% at 70% 25%, rgba(255,255,250,0.8), transparent 65%)",
               }}
             />
             {/* Silhouette of a scholar at desk */}
             <svg viewBox="0 0 400 500" className="absolute inset-0 w-full h-full" aria-hidden>
               <defs>
                 <linearGradient id="silh" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="rgba(0,0,0,0.4)" />
-                  <stop offset="100%" stopColor="rgba(0,0,0,0.95)" />
+                  <stop offset="0%" stopColor="#6f807a" />
+                  <stop offset="100%" stopColor="#33403d" />
                 </linearGradient>
               </defs>
+              {/* 遠山 */}
+              <path d="M0 300 Q60 220 120 262 Q190 170 260 240 Q320 190 400 262 L400 380 L0 380 Z" fill="#8fa199" opacity="0.35" />
+              <path d="M0 340 Q90 280 170 318 Q270 262 400 330 L400 380 L0 380 Z" fill="#7a8d85" opacity="0.4" />
               {/* Desk */}
               <rect x="0" y="380" width="400" height="120" fill="url(#silh)" />
               <rect x="0" y="378" width="400" height="2" fill="rgba(184,153,104,0.22)" />
               {/* Scroll on desk */}
-              <rect x="80" y="358" width="180" height="20" fill="rgba(245,239,228,0.06)" stroke="rgba(184,153,104,0.18)" strokeWidth="0.5" />
+              <rect x="80" y="358" width="180" height="20" fill="#f4f3ea" stroke="rgba(184,153,104,0.18)" strokeWidth="0.5" />
               {/* Inkstone on desk */}
               <ellipse cx="290" cy="368" rx="32" ry="6" fill="rgba(0,0,0,0.85)" />
               <ellipse cx="290" cy="365" rx="32" ry="10" fill="rgba(20,15,12,1)" />
@@ -80,7 +75,7 @@ export default function About() {
             {/* Frame */}
             <div className="absolute inset-0 border border-[var(--rule)] pointer-events-none" />
             {/* Caption */}
-            <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between text-[var(--paper)]/70">
+            <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between text-paper">
               <div>
                 <p className="font-han text-[12px] tracking-[0.4em]">藏家・素心</p>
                 <p className="font-display italic text-[11px] tracking-[0.25em] mt-0.5">
@@ -134,7 +129,7 @@ export default function About() {
             <p>
               <span
                 className="float-left mr-3 mt-1 font-cursive text-[var(--gold)] leading-[0.85]"
-                style={{ fontSize: "5.5rem", textShadow: "0 1px 30px rgba(184,153,104,0.25)" }}
+                style={{ fontSize: "5.5rem" }}
               >
                 藏
               </span>

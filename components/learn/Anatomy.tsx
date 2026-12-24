@@ -30,24 +30,24 @@ export default function Anatomy() {
 
   return (
     <div className="grid gap-8 lg:grid-cols-[3fr_2fr] lg:items-start">
-      <div className="border border-[var(--rule)] bg-ink p-4 md:p-6 grid items-center gap-8 sm:grid-cols-[2fr_3fr]">
+      <div className="border border-[var(--rule)] stage p-4 md:p-6 grid items-center gap-8 sm:grid-cols-[2fr_3fr]">
         <figure>
         <svg viewBox="30 14 262 330" className="mx-auto w-full max-w-[300px]" role="img" aria-label="硯台俯視圖，標出硯堂、硯池、硯額、硯邊、硯側">
           {/* 俯視 */}
-          <rect x="40" y="24" width="220" height="310" rx="8" fill="#33272a" {...line("ce")} />
-          <rect x="52" y="36" width="196" height="286" rx="5" fill="#40323a" {...line("chun")} />
-          <rect x="66" y="40" width="168" height="26" rx="3" fill="#4a3a42" {...line("e")} />
+          <rect x="40" y="24" width="220" height="310" rx="8" fill="#4d333b" {...line("ce")} />
+          <rect x="52" y="36" width="196" height="286" rx="5" fill="#5a3d46" {...line("chun")} />
+          <rect x="66" y="40" width="168" height="26" rx="3" fill="#6a4a54" {...line("e")} />
           <path d="M66 82 Q150 66 234 82 L234 118 Q150 138 66 118 Z" fill="#0c0909" {...line("chi")} />
-          <path d="M66 126 Q150 146 234 126 L234 296 Q234 308 222 308 L78 308 Q66 308 66 296 Z" fill="#54424b" {...line("tang")} />
+          <path d="M66 126 Q150 146 234 126 L234 296 Q234 308 222 308 L78 308 Q66 308 66 296 Z" fill="#7b5963" {...line("tang")} />
           {renderPins(topPins)}
         </svg>
-        <figcaption className="mt-2 text-center font-han text-[15px] text-paper/80">從上面看</figcaption>
+        <figcaption className="mt-2 text-center font-han text-[15px] text-[var(--fg)]">從上面看</figcaption>
         </figure>
         <figure>
         <svg viewBox="312 112 406 160" className="w-full" role="img" aria-label="硯台剖面圖，標出硯堂的斜坡、硯池與挖空的硯背">
           <path
             d="M330 130 L362 130 L372 190 Q400 204 452 186 L670 140 L676 130 L700 130 L700 262 L676 262 L664 214 L380 236 L372 262 L330 262 Z"
-            fill="#40323a" stroke="rgba(245,239,228,0.28)"
+            fill="#5a3d46" stroke="rgba(245,239,228,0.28)"
           />
           <path d="M372 186 Q400 204 452 186 L462 183 L371 183 Z" fill="#000" />
           <path d="M372 190 Q400 204 452 186" fill="none" {...line("chi")} />
@@ -55,10 +55,10 @@ export default function Anatomy() {
           <path d="M330 130 L362 130 M676 130 L700 130" fill="none" {...line("chun")} />
           <path d="M330 130 L330 262 M700 130 L700 262" fill="none" {...line("ce")} />
           <path d="M676 262 L664 214 L380 236 L372 262" fill="none" {...line("bei")} />
-          <line x1="310" y1="263" x2="722" y2="263" stroke="rgba(184,153,104,0.5)" />
+          <line x1="310" y1="263" x2="722" y2="263" stroke="#5E4A26" />
           {renderPins(sidePins)}
         </svg>
-        <figcaption className="mt-2 text-center font-han text-[15px] text-paper/80">從側面切開看</figcaption>
+        <figcaption className="mt-2 text-center font-han text-[15px] text-[var(--fg)]">從側面切開看</figcaption>
         </figure>
       </div>
 

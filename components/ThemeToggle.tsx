@@ -3,19 +3,19 @@
 import { useEffect, useState } from "react";
 
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [theme, setTheme] = useState<"dark" | "light">("light");
 
   useEffect(() => {
-    const stored = (localStorage.getItem("theme") as "dark" | "light") || "dark";
+    const stored = (localStorage.getItem("lakarts-theme") as "dark" | "light") || "light";
     setTheme(stored);
-    document.documentElement.classList.toggle("light", stored === "light");
+    document.documentElement.classList.toggle("dark", stored === "dark");
   }, []);
 
   const toggle = () => {
     const next = theme === "dark" ? "light" : "dark";
     setTheme(next);
-    document.documentElement.classList.toggle("light", next === "light");
-    localStorage.setItem("theme", next);
+    document.documentElement.classList.toggle("dark", next === "dark");
+    localStorage.setItem("lakarts-theme", next);
   };
 
   return (

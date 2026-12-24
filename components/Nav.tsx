@@ -30,8 +30,8 @@ export default function Nav() {
       className={[
         "fixed inset-x-0 top-0 z-[80] transition-all duration-500 isolate",
         scrolled
-          ? "bg-[var(--bg)] border-b border-[var(--rule-strong)] shadow-[0_10px_30px_-12px_rgba(0,0,0,0.6)]"
-          : "bg-gradient-to-b from-[var(--bg)]/85 to-[var(--bg)]/0 backdrop-blur-md",
+          ? "bg-[var(--bg)] border-b border-[var(--rule-strong)] shadow-[0_10px_30px_-20px_rgba(28,36,34,0.5)]"
+          : open ? "bg-[var(--bg)]" : "bg-transparent",
       ].join(" ")}
     >
       <div className="mx-auto max-w-[1640px] px-6 md:px-10 h-16 md:h-20 flex items-center justify-between">
@@ -79,7 +79,7 @@ export default function Nav() {
 
       {/* Mobile drawer */}
       {open && (
-        <div className="lg:hidden border-t border-[var(--rule)] bg-[var(--bg)]/95 backdrop-blur-md">
+        <div className="lg:hidden border-t border-[var(--rule)] bg-[var(--bg)]">
           <ul className="flex flex-col px-6 py-6 gap-5">
             {links.map((l) => (
               <li key={l.href}>

@@ -158,7 +158,7 @@ export default function LearnPage() {
                     {stones.filter((s) => s.tag === tag).map((s) => (
                       <li key={s.id} className="grid gap-5 border-b border-[var(--rule)] py-8 md:grid-cols-[15rem_1fr] md:gap-8">
                         <div>
-                          <div className="mb-4 max-w-[260px] md:max-w-none" style={{ background: "#14100e" }}>
+                          <div className="stage mb-4 max-w-[260px] md:max-w-none">
                             <InkstoneArt hue={s.color} form={s.form} marking={s.marking} showInk detail="medium" />
                           </div>
                           <h4 className="font-han text-[26px] leading-tight">{s.name}</h4>

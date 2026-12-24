@@ -3,38 +3,44 @@
 @tailwind utilities;
 
 :root {
-  --ink: #0E0B08;
-  --ink-50: #1a1410;
-  --ink-100: #221a14;
-  --paper: #F5EFE4;
-  --paper-100: #F5EFE4;
-  --paper-200: #EBE2D1;
-  --cinnabar: #8B2C20;
-  --teagold: #B89968;
-  --smoke: #5A4F45;
+  --ink: #1C2422;
+  --paper: #F4F5F0;
+  --cinnabar: #A5342A;
 
-  /* Theme variables (default = dark/ink mode) */
-  --bg: var(--ink);
-  --bg-elev: var(--ink-50);
-  --bg-elev-2: var(--ink-100);
-  --fg: var(--paper);
-  --fg-muted: rgba(245, 239, 228, 0.84);
-  --fg-faint: rgba(245, 239, 228, 0.55);
-  --rule: rgba(184, 153, 104, 0.30);
-  --rule-strong: rgba(184, 153, 104, 0.55);
+  /* 預設：宣紙白、青瓷灰、墨、硃砂 */
+  --bg: #F4F5F0;
+  --bg-elev: #FCFCF9;
+  --bg-elev-2: #E2E8E1;
+  --fg: #1C2422;
+  --fg-muted: #44504C;
+  --fg-faint: #65716C;
+  --rule: rgba(28, 36, 34, 0.15);
+  --rule-strong: rgba(28, 36, 34, 0.32);
   --accent: var(--cinnabar);
-  --gold: var(--teagold);
+  --gold: #7A5F2E;
+  --danger: var(--cinnabar);
+  /* 展台：所有硯台與圖解的底 */
+  --stage-a: #E6ECE5;
+  --stage-b: #C5D0C7;
+  --stage: linear-gradient(180deg, var(--stage-a), var(--stage-b));
+  --watermark: rgba(28, 36, 34, 0.035);
 }
 
-html.light {
-  --bg: var(--paper);
-  --bg-elev: #FBF8F1;
-  --bg-elev-2: #EBE2D1;
-  --fg: var(--ink);
-  --fg-muted: rgba(14, 11, 8, 0.82);
-  --fg-faint: rgba(14, 11, 8, 0.55);
-  --rule: rgba(14, 11, 8, 0.20);
-  --rule-strong: rgba(139, 44, 32, 0.55);
+/* 夜讀：墨青，不用純黑 */
+html.dark {
+  --bg: #202927;
+  --bg-elev: #28322F;
+  --bg-elev-2: #313C38;
+  --fg: #F1F2EA;
+  --fg-muted: #CBD1C8;
+  --fg-faint: #9FAAA3;
+  --rule: rgba(241, 242, 234, 0.16);
+  --rule-strong: rgba(241, 242, 234, 0.34);
+  --gold: #D6BB85;
+  --danger: #E89083;
+  --stage-a: #93A39A;
+  --stage-b: #6B7C74;
+  --watermark: rgba(241, 242, 234, 0.03);
 }
 
 * {
@@ -60,10 +66,6 @@ body {
   font-family: var(--font-serif), "Noto Serif TC", "Songti SC", serif;
   letter-spacing: 0.01em;
   line-height: 1.7;
-  background-image:
-    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(184, 153, 104, 0.06), transparent 60%),
-    radial-gradient(ellipse 70% 50% at 90% 100%, rgba(139, 44, 32, 0.05), transparent 60%);
-  background-attachment: fixed;
 }
 
 ::selection {
@@ -153,12 +155,12 @@ body {
 }
 .card-lift:hover {
   transform: translateY(-6px);
-  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 24px 48px -24px rgba(28, 36, 34, 0.35);
 }
 
 /* Lightbox */
 .lightbox-backdrop {
-  background: rgba(14, 11, 8, 0.96);
+  background: rgba(28, 36, 34, 0.72);
   backdrop-filter: blur(8px);
 }
 
@@ -281,8 +283,6 @@ body {
 }
 
 /* 硯學頁 */
-:root { --danger: #D9776A; }
-html.light { --danger: var(--cinnabar); --gold: #7D6138; }
 .learn-p {
   font-family: var(--font-han), "Noto Serif TC", serif;
   font-size: 16px;
@@ -316,3 +316,6 @@ html.light { --danger: var(--cinnabar); --gold: #7D6138; }
   color: var(--fg-muted);
 }
 :where(a, button, summary):focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* 展台 */
+.stage { background: var(--stage); }

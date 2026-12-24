@@ -41,7 +41,7 @@ export default function ChapterMark({
           className="pointer-events-none absolute inset-0 grid place-items-center font-cursive select-none"
           style={{
             fontSize: "clamp(14rem, 26vw, 28rem)",
-            color: "rgba(184,153,104,0.04)",
+            color: "var(--watermark)",
             lineHeight: 1,
           }}
         >
@@ -56,8 +56,7 @@ export default function ChapterMark({
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
           className="col-span-12 md:col-span-3 flex md:flex-col items-baseline md:items-start gap-4 md:gap-3 relative z-10"
         >
-          <span className="font-cursive text-[clamp(3rem,5vw,5rem)] leading-none text-[var(--fg)]"
-                style={{ textShadow: "0 1px 30px rgba(184,153,104,0.18)" }}>
+          <span className="font-cursive text-[clamp(3rem,5vw,5rem)] leading-none text-[var(--fg)]">
             {numeral}
           </span>
         </motion.div>
@@ -72,7 +71,6 @@ export default function ChapterMark({
         >
           <h2
             className="font-semi text-[clamp(2.2rem,4.4vw,3.6rem)] leading-[1.2] tracking-[0.08em] text-[var(--fg)]"
-            style={{ textShadow: "0 1px 30px rgba(184,153,104,0.18)" }}
           >
             {zh}
           </h2>

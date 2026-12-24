@@ -81,32 +81,17 @@ export default function FeaturedCollection() {
 
               {/* Image area */}
               <div
-                className="relative aspect-[4/3] overflow-hidden"
-                style={{
-                  background:
-                    `radial-gradient(ellipse 70% 60% at 50% 35%, ${item.hue}cc, ${item.hue} 60%, #000 100%)`,
-                }}
+                className="stage relative aspect-[4/3] overflow-hidden"
               >
-                {/* Light wash */}
-                <div className="absolute inset-0"
-                  style={{
-                    background:
-                      "radial-gradient(ellipse 60% 40% at 30% 20%, rgba(245,239,228,0.18), transparent 65%)",
-                  }}
-                />
                 <div className="absolute inset-0 flex items-center justify-center transition-transform duration-[1500ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-105">
                   <InkstoneArt
                     hue={item.hue}
                     form={formForIndex(i)}
                     marking={item.marking}
                     inscription={item.inscription}
-                    className="w-[78%] drop-shadow-[0_30px_40px_rgba(0,0,0,0.6)]"
+                    className="w-[78%]"
                   />
                 </div>
-                {/* Vignette */}
-                <div className="absolute inset-0 pointer-events-none"
-                  style={{ background: "radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.45) 100%)" }}
-                />
                 {/* Corner ticks */}
                 {[
                   "top-2 left-2 border-t border-l",
@@ -225,10 +210,7 @@ function CollectionModal({
         onClick={(e) => e.stopPropagation()}
       >
         <div
-          className="relative aspect-[4/3] md:aspect-auto"
-          style={{
-            background: `radial-gradient(ellipse 70% 60% at 50% 35%, ${item.hue}cc, ${item.hue} 60%, #000 100%)`,
-          }}
+          className="stage relative aspect-[4/3] md:aspect-auto"
         >
           <div className="absolute inset-0 flex items-center justify-center">
             <InkstoneArt
@@ -236,10 +218,10 @@ function CollectionModal({
               form={formForIndex(idx)}
               marking={item.marking}
               inscription={item.inscription}
-              className="w-[82%] drop-shadow-[0_30px_60px_rgba(0,0,0,0.7)]"
+              className="w-[82%]"
             />
           </div>
-          <div className="absolute top-4 left-4 text-[var(--paper)]/80">
+          <div className="absolute top-4 left-4 text-[var(--fg-muted)]">
             <p className="font-display italic text-[12px] tracking-[0.3em]">
               {item.catalogNumber}
             </p>

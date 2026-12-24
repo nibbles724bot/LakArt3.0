@@ -135,8 +135,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `
               try {
-                const t = localStorage.getItem('theme') || 'dark';
-                if (t === 'light') document.documentElement.classList.add('light');
+                if (localStorage.getItem('lakarts-theme') === 'dark') document.documentElement.classList.add('dark');
               } catch(e) {}
             `,
           }}

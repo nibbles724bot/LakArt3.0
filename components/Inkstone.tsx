@@ -26,6 +26,16 @@ export type Marking =
   | "fish-brain"
   | "red-silk";
 
+/** 各形制的著地位置，影子要貼著石底 */
+const grounds: Record<Form, { y: number; rx: number }> = {
+  oval: { y: 294, rx: 130 },
+  rect: { y: 283, rx: 192 },
+  moon: { y: 294, rx: 125 },
+  leaf: { y: 303, rx: 135 },
+  round: { y: 300, rx: 80 },
+  tablet: { y: 281, rx: 182 },
+};
+
 export function InkstoneArt({
   hue = "#1a1410",
   form = "oval",
@@ -46,9 +56,10 @@ export function InkstoneArt({
   const id = `${form}-${marking ?? "plain"}-${hue.replace("#", "")}`;
   // 石眼只見於端硯；歙、洮河、澄泥一律不畫
   const noEyes = !!marking && marking !== "banana-leaf" && marking !== "fish-brain";
-  const hl = lighten(hue, 0.28);
+  const ground = grounds[form];
+  const hl = lighten(hue, 0.2);
   const md = lighten(hue, 0.06);
-  const sd = darken(hue, 0.55);
+  const sd = darken(hue, 0.16);
   const wellTop = darken(hue, 0.6);
   const wellBottom = "#000";
 
@@ -133,8 +144,8 @@ export function InkstoneArt({
       </defs>
 
       {/* Cast shadow on desk */}
-      <ellipse cx="240" cy="318" rx="190" ry="11" fill="rgba(0,0,0,0.7)" filter={`url(#drop-${id})`} />
-      <ellipse cx="240" cy="320" rx="150" ry="6" fill="rgba(0,0,0,0.5)" />
+      <ellipse cx="240" cy={ground.y} rx={ground.rx} ry="12" fill="rgba(28,36,34,0.42)" filter={`url(#drop-${id})`} />
+      <ellipse cx="240" cy={ground.y} rx={ground.rx * 0.82} ry="7" fill="rgba(28,36,34,0.28)" />
 
       {/* Render the right form */}
       {form === "oval" && <OvalForm id={id} detail={detail} skipEyes={noEyes} />}
@@ -483,7 +494,7 @@ function Markings({ marking }: { marking: Marking }) {
       // 鱔魚黃 — smooth filtered-clay glaze, no eyes; warm amber glow + soft sheen
       return (
         <g aria-hidden>
-          <ellipse cx="240" cy="180" rx="170" ry="100" fill="rgba(212,170,108,0.10)" />
+          <ellipse cx="240" cy="180" rx="110" ry="80" fill="rgba(212,170,108,0.10)" />
           <ellipse cx="200" cy="140" rx="80" ry="22" fill="rgba(245,220,170,0.18)" />
           <ellipse cx="280" cy="240" rx="60" ry="14" fill="rgba(180,140,80,0.18)" />
         </g>
