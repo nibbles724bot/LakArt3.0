@@ -1,56 +1,29 @@
-import { withBase } from "@/lib/path";
-import type { Metadata } from "next";
-import {
-  Cormorant_Garamond,
-  EB_Garamond,
-  Long_Cang,
-  Ma_Shan_Zheng,
-  Noto_Serif_TC,
-  ZCOOL_XiaoWei,
-} from "next/font/google";
+import { OG_IMAGE, withBase } from "@/lib/path";
+import type { Metadata, Viewport } from "next";
+import { Cormorant_Garamond, LXGW_WenKai_TC, Noto_Serif_TC } from "next/font/google";
 import ReducedMotionConfig from "@/components/MotionConfig";
 import "./globals.css";
 
 const display = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["500"],
+  style: ["normal", "italic"],
   variable: "--font-display",
   display: "swap",
 });
 
-const serif = EB_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-serif",
-  display: "swap",
-});
-
+// 可變字重：一組檔案涵蓋所有粗細
 const han = Noto_Serif_TC({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "900"],
   variable: "--font-han",
   display: "swap",
 });
 
-const seal = ZCOOL_XiaoWei({
+// 楷體標題。必須用繁體字型：簡體字型缺「硯、關、於、鑒」等字，會被系統黑體頂替。
+const kai = LXGW_WenKai_TC({
   subsets: ["latin"],
   weight: ["400"],
-  variable: "--font-seal",
-  display: "swap",
-});
-
-const cursive = Long_Cang({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-cursive",
-  display: "swap",
-});
-
-const semi = Ma_Shan_Zheng({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-semi",
+  variable: "--font-kai",
   display: "swap",
 });
 
@@ -73,15 +46,10 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: "/",
-    languages: {
-      "zh-Hant": "/",
-      en: "/",
-    },
   },
   icons: {
-    icon: withBase("/lak-arts-logo.png"),
-    shortcut: withBase("/lak-arts-logo.png"),
-    apple: withBase("/lak-arts-logo.png"),
+    icon: withBase("/logo-192.png"),
+    apple: withBase("/logo-192.png"),
   },
   openGraph: {
     title: "樂觀堂 Lak Arts · 千年硯韻",
@@ -90,19 +58,21 @@ export const metadata: Metadata = {
     locale: "zh_TW",
     alternateLocale: ["en_US"],
     siteName: "樂觀堂 Lak Arts",
-    images: [{ url: "/lak-arts-logo.png", width: 800, height: 800 }],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "一方硯，承載千年文脈" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "樂觀堂 Lak Arts · 千年硯韻",
     description: DESCRIPTION_EN,
-    images: ["/lak-arts-logo.png"],
+    images: [OG_IMAGE],
   },
   robots: {
     index: true,
     follow: true,
   },
 };
+
+export const viewport: Viewport = { themeColor: "#F4F5F0", colorScheme: "light dark" };
 
 const museumJsonLd = {
   "@context": "https://schema.org",
@@ -113,7 +83,6 @@ const museumJsonLd = {
   logo: `${SITE_URL}/lak-arts-logo.png`,
   description: DESCRIPTION_EN,
   inLanguage: ["zh-Hant", "en"],
-  sameAs: [],
   mainEntityOfPage: {
     "@type": "CollectionPage",
     name: "館藏選粹 · Featured Collection",
@@ -127,7 +96,7 @@ export default function RootLayout({
   return (
     <html
       lang="zh-Hant"
-      className={`${display.variable} ${serif.variable} ${han.variable} ${seal.variable} ${cursive.variable} ${semi.variable}`}
+      className={`${display.variable} ${han.variable} ${kai.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -146,6 +115,8 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased">
+        <a href="#main" className="skip-link">跳到主要內容</a>
+        <noscript><style>{`[style*="opacity:0"]{opacity:1!important;transform:none!important}`}</style></noscript>
         <ReducedMotionConfig>{children}</ReducedMotionConfig>
       </body>
     </html>

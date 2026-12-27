@@ -20,7 +20,7 @@ export default function PlateArt({ id, caption, large = false }: { id: string; c
           <stop offset="0" stopColor="#dfe6df" /><stop offset="1" stopColor="#b9c6bd" />
         </linearGradient>
       </defs>
-      {scenes[id]?.(p)}
+      <svg width="400" height="400" overflow="hidden">{scenes[id]?.(p)}</svg>
     </svg>
   );
 }

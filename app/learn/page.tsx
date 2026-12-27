@@ -1,10 +1,11 @@
-import { withBase } from "@/lib/path";
+import { OG_IMAGE, withBase } from "@/lib/path";
 import type { Metadata } from "next";
 import BackToTop from "@/components/BackToTop";
 import Footer from "@/components/Footer";
 import Nav from "@/components/Nav";
 import ScrollProgress from "@/components/ScrollProgress";
 import Anatomy from "@/components/learn/Anatomy";
+import ChapterNav from "@/components/learn/ChapterNav";
 import DepthToggle from "@/components/learn/DepthToggle";
 import Expert from "@/components/learn/Expert";
 import FigureAtlas from "@/components/learn/FigureAtlas";
@@ -13,7 +14,7 @@ import QuizList from "@/components/learn/QuizList";
 import Sketch, { DeskScene, DeskSceneMobile } from "@/components/learn/Sketch";
 import { InkstoneArt } from "@/components/Inkstone";
 import {
-  buying, careRules, chapters, classics, criteria, forms, grindingSteps, references, stones,
+  buying, careRules, classics, criteria, forms, grindingSteps, references, stones,
 } from "@/lib/learn";
 
 const TITLE = "硯學入門：從零看懂一方硯台 · Lak Arts";
@@ -24,8 +25,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/learn" },
-  openGraph: { title: TITLE, description: DESCRIPTION, type: "article", locale: "zh_TW", url: "/learn", images: ["/lak-arts-logo.png"] },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/lak-arts-logo.png"] },
+  openGraph: { title: TITLE, description: DESCRIPTION, type: "article", locale: "zh_TW", url: "/learn", images: [OG_IMAGE] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [OG_IMAGE] },
 };
 
 const jsonLd = {
@@ -35,13 +36,17 @@ const jsonLd = {
   description: DESCRIPTION,
   inLanguage: "zh-Hant",
   mainEntityOfPage: "https://lakarts.studio/learn",
+  image: OG_IMAGE,
+  dateModified: "2026-12-27",
   publisher: { "@type": "Organization", name: "Lak Arts" },
 };
 
 function Chapter({ id, title, lead, children }: { id: string; title: string; lead: string; children: React.ReactNode }) {
   return (
     <section id={id} aria-labelledby={`${id}-h`} className="border-t border-[var(--rule-strong)] py-16 md:py-20">
-      <h2 id={`${id}-h`} className="font-han text-[clamp(1.7rem,3vw,2.4rem)] font-medium leading-[1.35]">{title}</h2>
+      <h2 id={`${id}-h`} className="font-han text-[clamp(1.7rem,3vw,2.4rem)] font-medium leading-[1.35]">
+        {title.split(/(?<=：)/).map((t) => <span key={t} className="inline-block">{t}</span>)}
+      </h2>
       <p className="learn-p mt-4 max-w-[38em]">{lead}</p>
       <div className="mt-10">{children}</div>
     </section>
@@ -50,10 +55,11 @@ function Chapter({ id, title, lead, children }: { id: string; title: string; lea
 
 export default function LearnPage() {
   return (
-    <main id="top" className="relative">
+    <>
+      <Nav />
+      <main id="main" className="relative">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <ScrollProgress />
-      <Nav />
 
       <div className="mx-auto max-w-[1440px] px-6 md:px-10">
         <header className="pb-14 pt-32 md:pb-20 md:pt-44">
@@ -67,15 +73,7 @@ export default function LearnPage() {
         </header>
 
         <div className="lg:grid lg:grid-cols-[190px_1fr] lg:gap-16">
-          <nav aria-label="本頁目錄" className="mb-10 lg:mb-0">
-            <ol className="grid grid-cols-2 gap-x-6 font-han text-[15px] text-[var(--fg-muted)] sm:grid-cols-3 lg:sticky lg:top-28 lg:grid-cols-1">
-              {chapters.map((c) => (
-                <li key={c.id}>
-                  <a href={`#${c.id}`} className="flex min-h-[44px] items-center transition-colors hover:text-[var(--gold)] lg:min-h-[38px]">{c.zh}</a>
-                </li>
-              ))}
-            </ol>
-          </nav>
+          <ChapterNav />
 
           <div className="min-w-0">
             <Chapter id="what" title="硯是什麼：古人的墨水製造機"
@@ -235,8 +233,8 @@ export default function LearnPage() {
                 <summary>本頁參考資料</summary>
                 <ul className="expert-body">
                   {references.map((r) => (
-                    <li key={r.u} className="py-1.5">
-                      <a href={r.u} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-[var(--gold)]">{r.t}</a>
+                    <li key={r.u}>
+                      <a href={r.u} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center underline underline-offset-4 hover:text-[var(--gold)]">{r.t}</a>
                       <span>：{r.for}</span>
                     </li>
                   ))}
@@ -248,8 +246,9 @@ export default function LearnPage() {
         </div>
       </div>
 
+      </main>
       <Footer />
       <BackToTop />
-    </main>
+    </>
   );
 }

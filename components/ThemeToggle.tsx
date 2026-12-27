@@ -21,8 +21,9 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={toggle}
-      aria-label="切換明暗"
-      className="group relative h-10 w-10 grid place-items-center border border-[var(--rule)] hover:border-[var(--rule-strong)] transition"
+      type="button"
+      aria-label={theme === "dark" ? "切換為日間模式" : "切換為夜讀模式"}
+      className="group relative h-11 w-11 grid place-items-center border border-[var(--rule)] hover:border-[var(--rule-strong)] transition"
     >
       <span className="absolute inset-0 grid place-items-center transition-opacity opacity-100 dark:opacity-100">
         {theme === "dark" ? (

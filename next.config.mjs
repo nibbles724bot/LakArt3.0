@@ -32,12 +32,10 @@ const basePath = process.env.PAGES_BASE_PATH ?? "";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  poweredByHeader: false,
   ...(basePath && { output: "export", basePath }),
   images: {
     unoptimized: !!basePath,
-    remotePatterns: [
-      { protocol: "https", hostname: "images.unsplash.com" },
-    ],
   },
   env: {
     NEXT_PUBLIC_BASE_PATH: basePath,

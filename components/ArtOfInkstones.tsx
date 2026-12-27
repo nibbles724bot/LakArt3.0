@@ -8,7 +8,7 @@ import SectionHeader from "./SectionHeader";
 export default function ArtOfInkstones() {
   return (
     <section id="essay" className="relative py-20 md:py-28 px-6 md:px-10 overflow-hidden">
-      <span className="hidden min-[1840px]:block absolute left-10 top-32 vertical-rl font-han text-[12px] tracking-[0.6em] text-[var(--fg-faint)]">
+      <span className="hidden min-[1840px]:block absolute left-10 top-32 vertical-rl font-han text-[14px] tracking-[0.6em] text-[var(--fg-faint)]">
         肆・硯之為學
       </span>
 
@@ -24,13 +24,13 @@ export default function ArtOfInkstones() {
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 1.2 }}
+            transition={{ duration: 0.6 }}
             className="lg:col-span-7 max-w-[60ch]"
           >
             <p className="font-han text-[21px] leading-[2.0] tracking-[0.05em] text-[var(--fg)]">
               <span
                 className="float-left mr-4 mt-2 font-cursive text-[var(--gold)] leading-[0.85]"
-                style={{ fontSize: "8rem" }}
+                style={{ fontSize: "clamp(5.5rem, 12vw, 8rem)" }}
               >
                 硯
               </span>
@@ -48,25 +48,25 @@ export default function ArtOfInkstones() {
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 1.2, delay: 0.2 }}
-              className="border border-[var(--rule)] p-8 relative"
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="border border-[var(--rule)] p-4 pt-8 md:p-8 relative"
             >
-              <div className="absolute -top-3 left-6 px-3 bg-[var(--bg)] font-display italic text-[14px] tracking-[0.3em] text-[var(--gold)]">
-                文房四寶 · Four Treasures
+              <div className="absolute -top-3 left-6 px-3 bg-[var(--bg)] font-han text-[16px] text-[var(--gold)]">
+                文房四寶
               </div>
               <ul className="grid grid-cols-2 gap-px bg-[var(--rule)] border border-[var(--rule)] mt-2">
                 {fourTreasures.map((t) => (
                   <li
                     key={t.zh}
-                    className="bg-[var(--bg)] p-5 flex flex-col gap-2"
+                    className="bg-[var(--bg)] p-4 md:p-5 flex flex-col gap-2"
                   >
-                    <div className="flex items-baseline justify-between">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-3">
                       <span className="font-cursive text-[40px] leading-none text-[var(--fg)]">{t.zh}</span>
-                      <span className="font-display italic text-[12px] tracking-[0.25em] text-[var(--fg-faint)]">
+                      <span className="font-display italic text-[15px] tracking-[0.04em] text-[var(--fg-faint)]" lang="en">
                         {t.en}
                       </span>
                     </div>
-                    <span className="font-han text-[12px] tracking-[0.2em] text-[var(--fg-muted)]">
+                    <span className="font-han text-[14px] tracking-[0.1em] text-[var(--fg-muted)]">
                       {t.note}
                     </span>
                   </li>
@@ -85,11 +85,11 @@ export default function ArtOfInkstones() {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 1 }}
+            transition={{ duration: 0.6 }}
             className="mb-10 max-w-[65ch]"
           >
             <h3 className="font-han text-[25px] tracking-[0.06em]">硯之千年・年表</h3>
-            <p className="mt-3 font-display italic text-[14px] tracking-[0.25em] text-[var(--fg-muted)]">
+            <p className="mt-3 font-display italic text-[15px] tracking-[0.04em] text-[var(--fg-muted)]" lang="en">
               A timeline · two thousand years
             </p>
           </motion.div>
@@ -101,18 +101,18 @@ export default function ArtOfInkstones() {
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.4 }}
-                transition={{ duration: 1, delay: i * 0.12 }}
+                transition={{ duration: 0.6, delay: i * 0.05 }}
                 className="bg-[var(--bg)] p-7 flex flex-col gap-4 relative group"
               >
                 <div className="flex items-baseline justify-between">
                   <span className="font-cursive text-[72px] leading-none text-[var(--gold)] group-hover:text-[var(--accent)] transition-colors duration-700">
                     {t.era}
                   </span>
-                  <span className="font-display italic text-[14px] tracking-[0.3em] text-[var(--fg-faint)]">
+                  <span className="font-display italic text-[15px] tracking-[0.04em] text-[var(--fg-faint)]" lang="en">
                     {t.eraEn}
                   </span>
                 </div>
-                <span className="font-display italic text-[12px] tracking-[0.2em] text-[var(--fg-muted)]">
+                <span className="font-display italic text-[15px] tracking-[0.04em] text-[var(--fg-muted)]" lang="en">
                   {t.years}
                 </span>
                 <span className="block w-8 rule" />
@@ -122,7 +122,7 @@ export default function ArtOfInkstones() {
                 <p className="font-han text-[14px] leading-[1.9] tracking-[0.04em] text-[var(--fg-muted)]">
                   {t.body}
                 </p>
-                <span className="absolute top-4 right-4 font-display italic text-[11px] tracking-[0.3em] text-[var(--fg-faint)]">
+                <span className="absolute top-4 right-4 font-display italic text-[15px] tracking-[0.04em] text-[var(--fg-faint)]" lang="en">
                   {String(i + 1).padStart(2, "0")}
                 </span>
               </motion.div>
@@ -157,16 +157,16 @@ export default function ArtOfInkstones() {
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 1, delay: i * 0.12 }}
+              transition={{ duration: 0.6, delay: i * 0.05 }}
               className="bg-[var(--bg)] p-10"
             >
-              <p className="font-display italic text-[14px] tracking-[0.3em] text-[var(--gold)]">{p.ch}</p>
+              <p className="font-display italic text-[15px] tracking-[0.04em] text-[var(--gold)]" lang="en">{p.ch}</p>
               <h4 className="mt-4 font-cursive text-[47px] tracking-[0.08em]">{p.zh}</h4>
               <span className="block mt-5 w-8 rule" />
               <p className="mt-5 font-han text-[16px] leading-[2.0] tracking-[0.05em] text-[var(--fg-muted)]">
                 {p.body}
               </p>
-              <p className="mt-4 font-display italic text-[14px] leading-[1.9] tracking-[0.18em] text-[var(--fg-faint)]">
+              <p className="mt-4 font-display italic text-[15px] leading-[1.9] tracking-[0.04em] text-[var(--fg-faint)]" lang="en">
                 {p.hint}
               </p>
             </motion.div>

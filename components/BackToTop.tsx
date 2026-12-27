@@ -39,7 +39,7 @@ export default function BackToTop() {
             />
           </svg>
           {/* vertical Han label */}
-          <span className="hidden min-[1840px]:block vertical-rl font-han text-[11px] tracking-[0.5em] mt-1">
+          <span className="hidden min-[1840px]:block vertical-rl font-han text-[14px] tracking-[0.5em] mt-1">
             回首
           </span>
         </motion.button>

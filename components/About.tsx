@@ -8,7 +8,7 @@ export default function About() {
   return (
     <section id="about" className="relative py-20 md:py-28 px-6 md:px-10 overflow-hidden">
       {/* Vertical chapter mark */}
-      <span className="hidden min-[1840px]:block absolute left-10 top-32 vertical-rl font-han text-[12px] tracking-[0.6em] text-[var(--fg-faint)]">
+      <span className="hidden min-[1840px]:block absolute left-10 top-32 vertical-rl font-han text-[14px] tracking-[0.6em] text-[var(--fg-faint)]">
         貳・其人
       </span>
 
@@ -19,7 +19,7 @@ export default function About() {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="relative aspect-[4/5] w-full"
           >
             {/* Portrait placeholder — scholar's silhouette */}
@@ -77,12 +77,12 @@ export default function About() {
             {/* Caption */}
             <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between text-paper">
               <div>
-                <p className="font-han text-[12px] tracking-[0.4em]">藏家・素心</p>
-                <p className="font-display italic text-[11px] tracking-[0.25em] mt-0.5">
+                <p className="font-han text-[14px] tracking-[0.1em]">藏家・素心</p>
+                <p className="font-display italic text-[15px] tracking-[0.04em] mt-0.5" lang="en">
                   The Collector · in repose
                 </p>
               </div>
-              <span className="font-display italic text-[11px] tracking-[0.3em]">PL. II</span>
+              <span className="font-display italic text-[15px] tracking-[0.04em]" lang="en">PL. II</span>
             </div>
           </motion.div>
 
@@ -91,11 +91,11 @@ export default function About() {
             initial={{ opacity: 0, rotate: -8 }}
             whileInView={{ opacity: 1, rotate: -4 }}
             viewport={{ once: true }}
-            transition={{ duration: 1.2, delay: 0.6 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
             className="absolute -right-4 top-12 z-10"
           >
-            <div className="seal text-[12px] w-14 h-14 rotate-3">
-              <span className="grid grid-cols-2 gap-0.5 leading-tight text-[11px]">
+            <div className="seal text-[14px] w-14 h-14 rotate-3">
+              <span className="grid grid-cols-2 gap-0.5 leading-tight text-[14px]">
                 <span>素</span><span>心</span>
                 <span>之</span><span>印</span>
               </span>
@@ -114,14 +114,14 @@ export default function About() {
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 1.2, delay: 0.2 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
             className="mt-14 max-w-[58ch] space-y-7 text-[var(--fg-muted)] font-han text-[17px] leading-[2.0] tracking-[0.05em]"
           >
-            <figure className="border-l-2 border-[var(--gold)]/50 pl-6 my-2">
+            <figure className="border-l-2 border-[var(--gold)] pl-6 my-2">
               <blockquote className="font-semi text-[25px] md:text-[30px] leading-[1.7] tracking-[0.08em] text-[var(--fg)]">
                 藏者，所以記<br />文明之痕也。
               </blockquote>
-              <figcaption className="mt-3 font-display italic text-[14px] tracking-[0.3em] text-[var(--fg-muted)]">
+              <figcaption className="mt-3 font-display italic text-[15px] tracking-[0.04em] text-[var(--fg-muted)]" lang="en">
                 the collector, on collecting
               </figcaption>
             </figure>
@@ -133,15 +133,12 @@ export default function About() {
               >
                 藏
               </span>
-              三十年踏遍歙州、肇慶、洮河、絳州，伏案研習，夜不釋卷。所藏五百方，斷代
-              而錄者過百，皆有來歷、有銘文、有研究——非為玩物，乃為文脈而藏。
+              三十年踏遍歙州、肇慶、洮河、絳州，伏案研習，夜不釋卷。所藏五百方，斷代而錄者過百，皆有來歷、有銘文、有研究——非為玩物，乃為文脈而藏。
             </p>
             <p>
-              曾受邀於故宮博物院、Sotheby's 香港、出光美術館協助學術編目；著作《硯緣三
-              十載》、論文〈論北宋歙硯石眼之分布規律〉並錄於兩岸三地多份學術期刊。今
-              欲以數位之姿，使千年文脈不囿於書齋，得與天下同好共觀、共究、共傳。
+              曾受邀於故宮博物院、Sotheby's 香港、出光美術館協助學術編目；著作《硯緣三十載》、論文〈論北宋歙硯石眼之分布規律〉並錄於兩岸三地多份學術期刊。今欲以數位之姿，使千年文脈不囿於書齋，得與天下同好共觀、共究、共傳。
             </p>
-            <p className="font-display italic text-[16px] text-[var(--fg-faint)] leading-[1.9] tracking-[0.05em]">
+            <p className="font-display italic text-[16px] text-[var(--fg-faint)] leading-[1.9] tracking-[0.04em]" lang="en">
               For three decades the collector has walked the four ancient quarries:
               Shezhou, Duanzhou, the Taohe river, and Jiangzhou's silt. The result is
               a corpus of five hundred inkstones, assembled with the patience of a
@@ -158,16 +155,16 @@ export default function About() {
                 initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.5 }}
-                transition={{ duration: 0.9, delay: 0.1 + i * 0.12 }}
+                transition={{ duration: 0.6, delay: 0.1 + i * 0.05 }}
                 className="bg-[var(--bg)] p-6 md:p-8 flex flex-col gap-2 group"
               >
                 <span className="numeral font-display text-[var(--gold)] text-[clamp(2rem,3.6vw,3rem)] leading-none group-hover:text-[var(--accent)] transition-colors duration-700">
                   {s.figure}
                 </span>
-                <span className="font-han text-[14px] tracking-[0.4em] text-[var(--fg)]">
+                <span className="font-han text-[14px] tracking-[0.1em] text-[var(--fg)]">
                   {s.label}
                 </span>
-                <span className="font-display italic text-[12px] tracking-[0.2em] text-[var(--fg-faint)]">
+                <span className="font-display italic text-[15px] tracking-[0.04em] text-[var(--fg-faint)]" lang="en">
                   {s.labelEn}
                 </span>
               </motion.div>
@@ -179,15 +176,15 @@ export default function About() {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 1.2, delay: 0.4 }}
-            className="mt-14 flex items-center gap-6"
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="mt-14 flex flex-wrap items-center gap-x-6 gap-y-2"
           >
             <span className="block w-12 rule" />
-            <p className="font-han text-[15px] tracking-[0.4em] text-[var(--fg-muted)]">
+            <p className="font-han text-[15px] tracking-[0.1em] text-[var(--fg-muted)]">
               使命 · 守護 · 傳承
             </p>
             <span className="block flex-1 rule" />
-            <span className="font-display italic text-[12px] tracking-[0.25em] text-[var(--fg-faint)]">
+            <span className="font-display italic text-[15px] tracking-[0.04em] text-[var(--fg-faint)]" lang="en">
               guard · preserve · transmit
             </span>
           </motion.div>

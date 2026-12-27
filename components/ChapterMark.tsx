@@ -53,7 +53,7 @@ export default function ChapterMark({
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="col-span-12 md:col-span-3 flex md:flex-col items-baseline md:items-start gap-4 md:gap-3 relative z-10"
         >
           <span className="font-cursive text-[clamp(3rem,5vw,5rem)] leading-none text-[var(--fg)]">
@@ -66,7 +66,7 @@ export default function ChapterMark({
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 1.4, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.6, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
           className="col-span-12 md:col-span-6 text-left md:text-center relative z-10"
         >
           <h2
@@ -74,7 +74,7 @@ export default function ChapterMark({
           >
             {zh}
           </h2>
-          <p className="mt-4 font-display italic text-[16px] md:text-[17px] tracking-[0.18em] text-[var(--fg-muted)]">
+          <p className="mt-4 font-display italic text-[16px] md:text-[17px] tracking-[0.04em] text-[var(--fg-muted)]" lang="en">
             {en}
           </p>
         </motion.div>
@@ -84,11 +84,11 @@ export default function ChapterMark({
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 1.2, delay: 0.3 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
           className="col-span-12 md:col-span-3 flex md:justify-end items-center gap-4 relative z-10"
         >
           <Ornament />
-          <span className="font-display italic text-[12px] tracking-[0.35em] text-[var(--fg-faint)]">
+          <span className="font-display italic text-[15px] tracking-[0.04em] text-[var(--fg-faint)]" lang="en">
             {side ?? "MMXXVI"}
           </span>
         </motion.div>

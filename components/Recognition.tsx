@@ -17,41 +17,34 @@ const institutions = [
 export default function Recognition() {
   return (
     <section id="recognition" className="relative py-20 md:py-28 px-6 md:px-10 overflow-hidden">
-      <span className="hidden min-[1840px]:block absolute right-10 top-32 vertical-rl font-han text-[12px] tracking-[0.6em] text-[var(--fg-faint)]">
+      <span className="hidden min-[1840px]:block absolute right-10 top-32 vertical-rl font-han text-[14px] tracking-[0.6em] text-[var(--fg-faint)]">
         陸・學界與市場
       </span>
 
       <div className="mx-auto max-w-[1640px]">
         <SectionHeader
-          zh="史冊有名 · 海內共見"
+          zh="史冊有名"
           en="Recorded · in scholarship and on the floor"
         />
 
-        {/* Marquee of institutions */}
-        <div className="mt-16 overflow-hidden border-y border-[var(--rule)] py-6 mask-reveal">
-          <div className="marquee-track flex gap-12 whitespace-nowrap text-[var(--fg-muted)]">
-            {[...institutions, ...institutions].map((n, i) => (
-              <span key={i} className="inline-flex items-center gap-12 font-han text-[16px] tracking-[0.4em]">
-                <span>{n}</span>
-                <span className="text-[var(--gold)] opacity-50">◇</span>
-              </span>
-            ))}
-          </div>
-        </div>
+        <ul className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-px bg-[var(--rule)] border border-[var(--rule)]">
+          {institutions.map((n) => (
+            <li key={n} className="grid min-h-[84px] place-items-center bg-[var(--bg)] px-3 text-center font-han text-[16px] text-[var(--fg-muted)]">{n}</li>
+          ))}
+        </ul>
 
         {/* Quotation */}
         <motion.figure
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 1.4 }}
+          transition={{ duration: 0.6 }}
           className="mt-24 max-w-[60ch] mx-auto text-center"
         >
-          <p className="font-display italic text-[var(--gold)] text-[49px] leading-none mb-4">「</p>
-          <p className="font-semi text-[28px] md:text-[32px] leading-[1.9] tracking-[0.1em] text-[var(--fg)]">
-            其藏無炫，其學有徵；<br />其器入庫，其識入冊。
+                    <p className="font-semi text-[28px] md:text-[32px] leading-[1.9] tracking-[0.1em] text-[var(--fg)]">
+            「其藏無炫，其學有徵；<br />其器入庫，其識入冊。」
           </p>
-          <p className="mt-4 font-han text-[14px] tracking-[0.4em] text-[var(--fg-muted)]">
+          <p className="mt-4 font-han text-[14px] tracking-[0.1em] text-[var(--fg-muted)]">
             ——香港學界，二〇二〇年
           </p>
         </motion.figure>

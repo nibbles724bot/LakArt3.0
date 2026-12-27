@@ -32,14 +32,7 @@ export default function Hero() {
       {/* Decorative left vertical chapter mark */}
       <div className="hidden lg:flex absolute left-10 top-1/2 -translate-y-1/2 flex-col items-center gap-6 text-[var(--fg-faint)] z-20">
         <span className="rule-v h-32" />
-        <span className="vertical-rl font-han text-[12px] tracking-[0.6em]">壹・序章</span>
-        <span className="rule-v h-32" />
-      </div>
-
-      {/* Decorative right rotating year */}
-      <div className="hidden lg:flex absolute right-10 top-1/2 -translate-y-1/2 flex-col items-center gap-6 text-[var(--fg-faint)] z-20">
-        <span className="rule-v h-32" />
-        <span className="vertical-rl font-display italic text-[11px] tracking-[0.5em]">A.D. MMXXVI</span>
+        <span className="vertical-rl font-han text-[14px] tracking-[0.6em]">壹・序章</span>
         <span className="rule-v h-32" />
       </div>
 
@@ -47,40 +40,37 @@ export default function Hero() {
       <div className="relative z-10 mx-auto max-w-[1640px] px-6 md:px-24 pt-20 md:pt-24 pb-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center min-h-[100dvh]">
         {/* Left: typographic block */}
         <div className="lg:col-span-7">
-          <motion.h1
-            initial={{ opacity: 0, filter: "blur(20px)", y: 30 }}
-            animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
-            transition={{ duration: 2.0, ease: [0.16, 1, 0.3, 1], delay: 0.25 }}
+          <h1
             className="font-semi text-[var(--fg)] leading-[1.15] tracking-[0.06em] text-[clamp(2.6rem,7.5vw,7.6rem)] text-balance"
           >
             <span className="block">一方硯，</span>
-            <span className="block italic font-display text-[var(--gold)] text-[clamp(1.5rem,3.2vw,2.8rem)] tracking-[0.22em] mt-4 mb-3 ml-1 font-normal">
+            <span className="block italic font-display text-[var(--gold)] text-[clamp(1.5rem,3.2vw,2.8rem)] tracking-[0.04em] mt-4 mb-3 ml-1 font-normal" lang="en">
               one stone, one millennium
             </span>
-            <span className="block">承載千年文脈。</span>
-          </motion.h1>
+            <span className="block"><span className="inline-block">承載千年</span><span className="inline-block">文脈。</span></span>
+          </h1>
 
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, delay: 1.0 }}
-            className="mt-12 max-w-[36ch] text-[var(--fg-muted)] font-han text-[17px] md:text-[19px] leading-[2.0] tracking-[0.18em] font-normal"
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="mt-12 max-w-[36ch] text-[var(--fg-muted)] font-han text-[17px] md:text-[19px] leading-[2.0] tracking-[0.1em] font-normal"
           >
-            私人典藏 ・ 學術研究 ・ 數位傳承。<br />
+            私人典藏・學術研究・數位傳承。<br />
             收藏不只是擁有，而是守護文明的痕跡。
           </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 1.3 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
             className="mt-14 flex flex-wrap items-center gap-6"
           >
             <a href={withBase("/learn")} className="btn-primary">
               <span>從零認識硯</span>
               <ArrowGlyph />
             </a>
-            <a href="#collection" className="group inline-flex items-center gap-3 text-[var(--fg-muted)] hover:text-[var(--fg)] transition">
+            <a href="#collection" className="group inline-flex min-h-[44px] items-center gap-3 text-[var(--fg-muted)] hover:text-[var(--fg)] transition">
               <span className="block h-px w-8 bg-current opacity-50 group-hover:w-14 transition-[width] duration-700" />
               <span className="font-han text-[16px]">探索館藏</span>
             </a>
@@ -91,9 +81,9 @@ export default function Hero() {
         {/* Right: cinematic inkstone plate */}
         <div className="lg:col-span-5 relative w-full max-w-[560px] mx-auto lg:max-w-none">
           <motion.div
-            initial={{ opacity: 0, scale: 1.06, filter: "blur(18px)" }}
-            animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-            transition={{ duration: 2.4, delay: 0.4, ease: [0.2, 0.8, 0.2, 1] }}
+            initial={{ opacity: 0, scale: 1.06 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
             className="relative aspect-[4/5] w-full"
           >
             {/* Frame */}
@@ -115,12 +105,12 @@ export default function Hero() {
 
             {/* Float caption */}
             <div className="absolute top-6 left-6 text-ink z-30">
-              <p className="font-display italic text-[12px] tracking-[0.3em]">PLATE I</p>
-              <p className="font-han text-[12px] tracking-[0.4em] mt-1">歙州・龍尾石</p>
+              <p className="font-display italic text-[15px] tracking-[0.04em]" lang="en">PLATE I</p>
+              <p className="font-han text-[14px] tracking-[0.1em] mt-1">歙州・龍尾石</p>
             </div>
             <div className="absolute bottom-6 right-6 text-right text-paper z-30">
-              <p className="font-han text-[12px] tracking-[0.4em]">北宋・元豐三年</p>
-              <p className="font-display italic text-[11px] tracking-[0.25em] mt-1">N.S. · A.D. 1080</p>
+              <p className="font-han text-[14px] tracking-[0.1em]">北宋・元豐三年</p>
+              <p className="font-display italic text-[15px] tracking-[0.04em] mt-1" lang="en">N.S. · A.D. 1080</p>
             </div>
 
             {/* Corner ticks */}
@@ -130,7 +120,7 @@ export default function Hero() {
               "bottom-2 left-2 border-b border-l",
               "bottom-2 right-2 border-b border-r",
             ].map((c) => (
-              <span key={c} className={`absolute ${c} w-3 h-3 border-[var(--gold)]/60 z-30`} />
+              <span key={c} className={`absolute ${c} w-3 h-3 border-[var(--gold)] z-30`} />
             ))}
           </motion.div>
 
@@ -138,8 +128,8 @@ export default function Hero() {
           <motion.aside
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 1, delay: 1.6 }}
-            className="hidden lg:block absolute -left-10 top-10 vertical-rl font-han text-[11px] tracking-[0.5em] text-[var(--fg-faint)]"
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="hidden lg:block absolute -left-10 top-10 vertical-rl font-han text-[14px] tracking-[0.5em] text-[var(--fg-faint)]"
           >
             千年硯韻・傳世珍藏
           </motion.aside>

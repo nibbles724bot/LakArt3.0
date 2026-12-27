@@ -1,7 +1,7 @@
 "use client";
 
 import { withBase } from "@/lib/path";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useScroll, useMotionValueEvent } from "framer-motion";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
@@ -18,6 +18,13 @@ const links = [
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
@@ -26,7 +33,7 @@ export default function Nav() {
   });
 
   return (
-    <nav
+    <header
       className={[
         "fixed inset-x-0 top-0 z-[80] transition-all duration-500 isolate",
         scrolled
@@ -35,38 +42,38 @@ export default function Nav() {
       ].join(" ")}
     >
       <div className="mx-auto max-w-[1640px] px-6 md:px-10 h-16 md:h-20 flex items-center justify-between">
-        <a href={withBase("/")} className="group">
+        <a href={withBase("/")} aria-label="Lak Arts 首頁" className="inline-flex min-h-[44px] items-center">
           <Logo size={42} />
         </a>
 
-        <ul className="hidden lg:flex items-center gap-10">
+        <nav aria-label="主選單" className="hidden lg:block"><ul className="flex items-center gap-8">
           {links.map((l) => (
             <li key={l.href}>
               <a
                 href={withBase(l.href)}
-                className="group flex flex-col items-center gap-0.5 text-[var(--fg-muted)] hover:text-[var(--fg)] transition"
+                className="flex min-h-[44px] items-center px-1 text-[var(--fg-muted)] hover:text-[var(--fg)] transition"
               >
-                <span className="font-han text-[14px] tracking-[0.4em]">{l.zh}</span>
-                <span className="font-display italic text-[9px] tracking-[0.18em] opacity-60">
-                  {l.en}
-                </span>
+                <span className="font-han text-[16px]">{l.zh}</span>
               </a>
             </li>
           ))}
-        </ul>
+        </ul></nav>
 
         <div className="flex items-center gap-3">
           <a
             href={withBase("/#consultation")}
-            className="hidden md:inline-flex items-center text-[12px] font-han tracking-[0.4em] text-[var(--fg-muted)] hover:text-[var(--accent)] transition"
+            className="hidden md:inline-flex min-h-[44px] items-center text-[14px] font-han tracking-[0.1em] text-[var(--fg-muted)] hover:text-[var(--accent)] transition"
           >
             預約交流
           </a>
           <ThemeToggle />
           <button
-            className="lg:hidden h-10 w-10 grid place-items-center border border-[var(--rule)]"
+            className="lg:hidden h-11 w-11 grid place-items-center border border-[var(--rule)]"
             onClick={() => setOpen((v) => !v)}
-            aria-label="menu"
+            type="button"
+            aria-label={open ? "關閉選單" : "開啟選單"}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
           >
             <span className="flex flex-col gap-1.5">
               <span className={`block h-px w-4 bg-current transition ${open ? "translate-y-[6px] rotate-45" : ""}`} />
@@ -79,25 +86,25 @@ export default function Nav() {
 
       {/* Mobile drawer */}
       {open && (
-        <div className="lg:hidden border-t border-[var(--rule)] bg-[var(--bg)]">
-          <ul className="flex flex-col px-6 py-6 gap-5">
+        <nav id="mobile-menu" aria-label="主選單" className="lg:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-[var(--rule)] bg-[var(--bg)]">
+          <ul className="flex flex-col px-6 py-3 divide-y divide-[var(--rule)]">
             {links.map((l) => (
               <li key={l.href}>
                 <a
                   href={withBase(l.href)}
-                  className="flex items-baseline justify-between text-[var(--fg)]"
+                  className="flex min-h-[52px] items-center justify-between text-[var(--fg)]"
                   onClick={() => setOpen(false)}
                 >
-                  <span className="font-han text-[16px] tracking-[0.4em]">{l.zh}</span>
-                  <span className="font-display italic text-[12px] tracking-[0.2em] text-[var(--fg-muted)]">
+                  <span className="font-han text-[16px] tracking-[0.1em]">{l.zh}</span>
+                  <span className="font-display italic text-[15px] tracking-[0.04em] text-[var(--fg-muted)]" lang="en">
                     {l.en}
                   </span>
                 </a>
               </li>
             ))}
           </ul>
-        </div>
+        </nav>
       )}
-    </nav>
+    </header>
   );
 }

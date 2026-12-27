@@ -1,29 +1,17 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { galleryItems } from "@/lib/data";
 import PlateArt from "./PlateArt";
+import { useDialog } from "./useDialog";
 import SectionHeader from "./SectionHeader";
 
 export default function Gallery() {
   const [active, setActive] = useState<number | null>(null);
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setActive(null);
-      if (active === null) return;
-      if (e.key === "ArrowRight") setActive((i) => (i! + 1) % galleryItems.length);
-      if (e.key === "ArrowLeft")
-        setActive((i) => (i! - 1 + galleryItems.length) % galleryItems.length);
-    };
-    window.addEventListener("keydown", onKey);
-    if (active !== null) document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [active]);
+  const step = (by: number) => setActive((i) => (i! + by + galleryItems.length) % galleryItems.length);
+  const dialog = useDialog(active !== null, { onClose: () => setActive(null), onPrev: () => step(-1), onNext: () => step(1) });
 
   return (
     <section id="gallery" className="relative py-20 md:py-28 overflow-hidden"
@@ -35,12 +23,12 @@ export default function Gallery() {
       <div className="px-6 md:px-10 mx-auto max-w-[1640px]">
         <div className="mb-16 max-w-[65ch]">
           <SectionHeader
-            zh="影像志．案頭之微"
+            zh="案頭之微"
             en="Plates · the macro of the desk"
           />
           <p className="mt-8 font-han text-[15px] tracking-[0.05em] leading-[2.0] text-[var(--fg-muted)]">
             鏡頭之下，硯堂如海，石眼如星。
-            <span className="block mt-2 font-display italic text-[12px] tracking-[0.2em] text-[var(--fg-faint)]">
+            <span className="block mt-2 font-display italic text-[15px] tracking-[0.04em] text-[var(--fg-faint)]" lang="en">
               Through the macro lens, the ink-pool becomes ocean.
             </span>
           </p>
@@ -53,7 +41,9 @@ export default function Gallery() {
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.05 }}
-              transition={{ duration: 0.9, delay: (i % 6) * 0.08 }}
+              transition={{ duration: 0.6, delay: (i % 6) * 0.05 }}
+              type="button"
+              aria-haspopup="dialog"
               onClick={() => setActive(i)}
               className={`relative overflow-hidden border border-[var(--rule)] group ${
                 g.height === 2 ? "row-span-2" : ""
@@ -65,13 +55,13 @@ export default function Gallery() {
               {/* Hover label */}
               <div className="absolute inset-0 bg-gradient-to-t from-[rgba(28,36,34,0.78)] via-transparent to-transparent" />
               <div className="absolute bottom-3 left-3 right-3 text-left text-paper">
-                <p className="font-han text-[14px] tracking-[0.3em]">{g.caption}</p>
-                <p className="font-display italic text-[11px] tracking-[0.18em] opacity-70 mt-0.5">
+                <p className="font-han text-[14px] tracking-[0.1em]">{g.caption}</p>
+                <p className="font-display italic text-[15px] tracking-[0.04em] mt-0.5" lang="en">
                   {g.detail}
                 </p>
               </div>
 
-              <span className="absolute top-2 right-2 font-display italic text-[11px] tracking-[0.15em] bg-ink/60 px-1.5 text-paper">
+              <span className="absolute top-2 right-2 font-display italic text-[15px] tracking-[0.04em] bg-ink/60 px-1.5 text-paper" lang="en">
                 PL. {String(i + 1).padStart(2, "0")}
               </span>
             </motion.button>
@@ -87,7 +77,7 @@ export default function Gallery() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.5 }}
-            className="fixed inset-0 z-[100] lightbox-backdrop flex items-center justify-center px-6"
+            className="fixed inset-0 z-[100] lightbox-backdrop flex items-center justify-center px-3 md:px-6"
             onClick={() => setActive(null)}
           >
             <motion.div
@@ -95,24 +85,29 @@ export default function Gallery() {
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.96, y: 20 }}
               transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="relative w-full max-w-[1180px] max-h-[92vh] overflow-y-auto flex flex-col border border-[var(--rule-strong)] bg-[var(--bg-elev)]"
+              ref={dialog}
+              tabIndex={-1}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="plate-title"
+              className="relative w-full max-w-[1180px] outline-none max-h-[92vh] overflow-y-auto flex flex-col border border-[var(--rule-strong)] bg-[var(--bg-elev)]"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Top bar — running titles + counter + close */}
               <header className="flex items-center justify-between px-6 py-4 border-b border-[var(--rule-strong)] text-[var(--fg-muted)]">
                 <div className="flex items-baseline gap-4">
-                  <span className="font-display italic text-[12px] tracking-[0.3em] text-[var(--gold)]">
+                  <span className="font-display italic text-[15px] tracking-[0.04em] text-[var(--gold)]" lang="en">
                     PLATE {String(active + 1).padStart(2, "0")} / {String(galleryItems.length).padStart(2, "0")}
                   </span>
                   <span className="block w-8 h-px bg-[var(--rule-strong)]" />
-                  <span className="hidden md:inline font-han text-[12px] tracking-[0.45em]">
+                  <span className="hidden md:inline font-han text-[14px] tracking-[0.1em]">
                     影像志・館藏微觀
                   </span>
                 </div>
                 <button
                   onClick={() => setActive(null)}
-                  className="h-9 w-9 grid place-items-center text-[var(--fg-muted)] hover:text-[var(--fg-muted)] hover:border-[var(--cinnabar)] hover:bg-[var(--cinnabar)]/30 border border-[var(--rule-strong)] transition"
-                  aria-label="close"
+                  className="h-11 w-11 shrink-0 grid place-items-center text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--cinnabar)] border border-[var(--rule-strong)] transition"
+                  aria-label="關閉"
                 >
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                     <path d="M6 6l12 12M18 6L6 18" />
@@ -132,23 +127,23 @@ export default function Gallery() {
                   "bottom-3 left-3 border-b border-l",
                   "bottom-3 right-3 border-b border-r",
                 ].map((c) => (
-                  <span key={c} className={`absolute ${c} w-3 h-3 border-[var(--gold)]/55`} />
+                  <span key={c} className={`absolute ${c} w-3 h-3 border-[var(--gold)]`} />
                 ))}
 
                 {/* nav arrows */}
                 <button
-                  onClick={() => setActive((i) => (i! - 1 + galleryItems.length) % galleryItems.length)}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 h-11 w-11 grid place-items-center text-[var(--fg-muted)] hover:text-[var(--fg-muted)] border border-[var(--rule-strong)] hover:border-[var(--rule-strong)] bg-[var(--bg-elev)] transition"
-                  aria-label="prev"
+                  onClick={() => step(-1)}
+                  className="absolute left-4 top-1/2 -translate-y-1/2 h-11 w-11 grid place-items-center text-[var(--fg-muted)] hover:text-[var(--fg)] border border-[var(--rule-strong)] hover:border-[var(--gold)] bg-[var(--bg-elev)] transition"
+                  aria-label="上一張"
                 >
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
                     <path d="M15 18l-6-6 6-6" />
                   </svg>
                 </button>
                 <button
-                  onClick={() => setActive((i) => (i! + 1) % galleryItems.length)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 h-11 w-11 grid place-items-center text-[var(--fg-muted)] hover:text-[var(--fg-muted)] border border-[var(--rule-strong)] hover:border-[var(--rule-strong)] bg-[var(--bg-elev)] transition"
-                  aria-label="next"
+                  onClick={() => step(1)}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 h-11 w-11 grid place-items-center text-[var(--fg-muted)] hover:text-[var(--fg)] border border-[var(--rule-strong)] hover:border-[var(--gold)] bg-[var(--bg-elev)] transition"
+                  aria-label="下一張"
                 >
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
                     <path d="M9 6l6 6-6 6" />
@@ -159,10 +154,10 @@ export default function Gallery() {
               {/* Caption block */}
               <div className="grid md:grid-cols-12 gap-6 px-6 md:px-10 py-7 border-t border-[var(--rule-strong)] text-[var(--fg-muted)]">
                 <div className="md:col-span-5">
-                  <h3 className="font-semi text-[26px] md:text-[30px] leading-[1.25] tracking-[0.1em]">
+                  <h3 id="plate-title" aria-live="polite" className="font-semi text-[26px] md:text-[30px] leading-[1.25] tracking-[0.1em]">
                     {galleryItems[active].caption}
                   </h3>
-                  <p className="font-display italic text-[14px] tracking-[0.2em] text-[var(--fg-muted)] mt-2">
+                  <p className="font-display italic text-[15px] tracking-[0.04em] text-[var(--fg-muted)] mt-2" lang="en">
                     {galleryItems[active].detail}
                   </p>
                 </div>
@@ -170,11 +165,11 @@ export default function Gallery() {
                   <p className="font-han text-[14px] leading-[2.0] tracking-[0.04em] text-[var(--fg-muted)] max-w-[58ch]">
                     {galleryItems[active].body ?? galleryItems[active].detail}
                   </p>
-                  <div className="mt-5 flex items-center justify-between text-[11px] tracking-[0.3em] text-[var(--fg-muted)]">
-                    <span className="font-display italic">
+                  <div className="mt-5 flex items-center justify-between text-[14px] tracking-[0.1em] text-[var(--fg-muted)]">
+                    <span className="font-display italic" lang="en">
                       {galleryItems[active].meta ?? "Museum-grade plate"}
                     </span>
-                    <span className="flex items-center gap-3">
+                    <span aria-hidden className="hidden md:flex items-center gap-3">
                       <span className="flex items-center gap-2">
                         <KbdLight>esc</KbdLight>
                         <span className="font-han">關閉</span>
@@ -198,7 +193,7 @@ export default function Gallery() {
 
 function KbdLight({ children }: { children: React.ReactNode }) {
   return (
-    <kbd className="inline-flex items-center justify-center min-w-[22px] h-5 px-1.5 border border-[var(--rule-strong)] font-display italic text-[11px] text-[var(--fg-muted)] bg-transparent">
+    <kbd className="inline-flex items-center justify-center min-w-[22px] h-5 px-1.5 border border-[var(--rule-strong)] font-display italic text-[13px] text-[var(--fg-muted)] bg-transparent" lang="en">
       {children}
     </kbd>
   );

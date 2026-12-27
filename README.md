@@ -12,12 +12,19 @@ quiet authority of a scholar's studio.
 - GitHub Pages：https://nibbles724bot.github.io/LakArt3.0/
 - 硯學頁：https://nibbles724bot.github.io/LakArt3.0/learn
 
+## 內容與介面規則
+
+- 標題用 LXGW WenKai TC（繁體楷體）。不要換成簡體毛筆字型，會缺「硯、關、於、鑒」等字。
+- 中文字最小 14px，按鈕與連結高度至少 44px，英文標 `lang="en"`。
+- 聯絡表單會開啟訪客的郵件程式（`mailto:`），網站本身不收資料；信箱在 `lib/path.ts` 的 `EMAIL`。
+- 分享預覽圖是 `public/og.jpg`。
+
 ## Stack
 
 - **Next.js 15** (App Router) + **React 19**
 - **Tailwind CSS 3.4** with a hand-tuned ink/paper/cinnabar palette
 - **Framer Motion 12** for slow, contemplative reveals
-- **Noto Serif TC** + **Cormorant Garamond** + **EB Garamond** + **ZCOOL XiaoWei** via `next/font/google`
+- **Noto Serif TC** (variable) + **LXGW WenKai TC** + **Cormorant Garamond** via `next/font/google`
 
 ## Sections
 
@@ -26,9 +33,9 @@ quiet authority of a scholar's studio.
 3. **Featured Collection** — six masterworks rendered as auction-catalog cards with modal entries
 4. **The Art of Inkstones** — opening prose, Four Treasures of the Study, two-millennium timeline, three-pillar essay
 5. **Gallery** — masonry plates with full lightbox (keyboard nav)
-6. **Recognition & Publications** — institution marquee + record entries + closing citation
+6. **Recognition & Publications** — institution list + record entries + closing citation
 7. **Consultation** — letter-of-introduction form with bilingual labels
-8. **Footer** — brand block, sitemap, channels, three QR placeholders
+8. **Footer** — brand block, sitemap, channels
 
 ## 硯學 `/learn`
 

@@ -4,7 +4,7 @@ export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://lakarts.studio";
-  const lastModified = new Date("2026-06-16");
+  const lastModified = new Date("2026-12-27");
   return [
     {
       url: `${base}/`,
@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${base}/learn`,
-      lastModified: new Date("2026-12-24"),
+      lastModified: new Date("2026-12-27"),
       changeFrequency: "monthly",
       priority: 0.9,
     },

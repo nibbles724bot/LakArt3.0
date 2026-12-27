@@ -13,9 +13,10 @@ import ScrollProgress from "@/components/ScrollProgress";
 
 export default function Page() {
   return (
-    <main className="relative">
-      <ScrollProgress />
+    <>
       <Nav />
+      <main id="main" className="relative">
+      <ScrollProgress />
       <Hero />
 
       <ChapterMark
@@ -66,8 +67,9 @@ export default function Page() {
       />
       <Consultation />
 
+      </main>
       <Footer />
       <BackToTop />
-    </main>
+    </>
   );
 }
