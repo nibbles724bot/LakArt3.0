@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import * as m from "framer-motion/m";
 
 export default function ChapterMark({
   numeral,
@@ -49,7 +49,7 @@ export default function ChapterMark({
         </span>
 
         {/* Left: roman + numeral */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
@@ -59,10 +59,10 @@ export default function ChapterMark({
           <span className="font-cursive text-[clamp(3rem,5vw,5rem)] leading-none text-[var(--fg)]">
             {numeral}
           </span>
-        </motion.div>
+        </m.div>
 
         {/* Center: title */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
@@ -74,13 +74,13 @@ export default function ChapterMark({
           >
             {zh}
           </h2>
-          <p className="mt-4 font-display italic text-[16px] md:text-[17px] tracking-[0.04em] text-[var(--fg-muted)]" lang="en">
+          <p className="mt-4 font-display italic text-copy md:text-copy tracking-[0.04em] text-[var(--fg-muted)]" lang="en">
             {en}
           </p>
-        </motion.div>
+        </m.div>
 
         {/* Right: ornament + serial */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
@@ -88,10 +88,10 @@ export default function ChapterMark({
           className="col-span-12 md:col-span-3 flex md:justify-end items-center gap-4 relative z-10"
         >
           <Ornament />
-          <span className="font-display italic text-[15px] tracking-[0.04em] text-[var(--fg-faint)]" lang="en">
+          <span className="font-display italic text-label tracking-[0.04em] text-[var(--fg-faint)]" lang="en">
             {side ?? "MMXXVI"}
           </span>
-        </motion.div>
+        </m.div>
       </div>
 
       {/* lower hairline */}

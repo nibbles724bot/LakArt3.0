@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import * as m from "framer-motion/m";
 import { useState } from "react";
 import SectionHeader from "./SectionHeader";
 
@@ -24,7 +24,7 @@ export default function Consultation() {
           "linear-gradient(180deg, var(--bg) 0%, var(--bg-elev) 100%)",
       }}
     >
-      <span className="hidden min-[1840px]:block absolute left-10 top-32 vertical-rl font-han text-[14px] tracking-[0.6em] text-[var(--fg-faint)]">
+      <span className="hidden min-[1840px]:block absolute left-10 top-32 vertical-rl font-han text-meta tracking-[0.6em] text-[var(--fg-faint)]">
         柒・藏硯交流
       </span>
 
@@ -35,13 +35,13 @@ export default function Consultation() {
             zh="敬候雅函"
             en="A correspondence between connoisseurs."
           />
-          <p className="mt-10 max-w-[40ch] font-han text-[17px] leading-[2.0] tracking-[0.05em] text-[var(--fg-muted)]">
+          <p className="mt-10 max-w-[40ch] font-han text-copy leading-[2.0] tracking-[0.05em] text-[var(--fg-muted)]">
             凡有志於文房四寶、欲索閱完整圖錄、研究合作、藏品鑒定、或機構借展者，敬請賜函。回覆通常在七日之內，書齋無事，必當細覆。
           </p>
 
           <ul className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-px bg-[var(--rule)] border border-[var(--rule)]">
             {offerings.map((o, i) => (
-              <motion.li
+              <m.li
                 key={o.zh}
                 initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -49,26 +49,26 @@ export default function Consultation() {
                 transition={{ duration: 0.6, delay: i * 0.05 }}
                 className="bg-[var(--bg)] p-5 flex flex-col gap-1"
               >
-                <span className="font-han text-[16px] tracking-[0.1em] text-[var(--fg)]">{o.zh}</span>
-                <span className="font-display italic text-[15px] tracking-[0.04em] text-[var(--fg-muted)]" lang="en">
+                <span className="font-han text-copy tracking-[0.1em] text-[var(--fg)]">{o.zh}</span>
+                <span className="font-display italic text-label tracking-[0.04em] text-[var(--fg-muted)]" lang="en">
                   {o.en}
                 </span>
-                <span className="font-han text-[14px] tracking-[0.1em] text-[var(--fg-faint)] mt-1">
+                <span className="font-han text-meta tracking-[0.1em] text-[var(--fg-faint)] mt-1">
                   {o.note}
                 </span>
-              </motion.li>
+              </m.li>
             ))}
           </ul>
 
           <div className="mt-10 space-y-3 text-[var(--fg-muted)]">
-            <p className="font-han text-[15px] text-[var(--fg-faint)]">
+            <p className="font-han text-label text-[var(--fg-faint)]">
               直接聯絡
             </p>
-            <p className="font-han text-[16px] tracking-[0.1em]">
+            <p className="font-han text-copy tracking-[0.1em]">
               <span className="text-[var(--gold)] mr-3" aria-hidden>✉</span>
-              <a href={`mailto:${EMAIL}`} className="inline-flex min-h-[44px] items-center break-all underline underline-offset-4 hover:text-[var(--accent)] transition-colors">{EMAIL}</a>
+              <a href={`mailto:${EMAIL}`} className="inline-flex min-h-[44px] items-center break-all underline underline-offset-4 hover:text-[var(--accent-text)] transition-colors">{EMAIL}</a>
             </p>
-            <p className="font-han text-[16px] tracking-[0.1em]">
+            <p className="font-han text-copy tracking-[0.1em]">
               <span className="text-[var(--gold)] mr-3" aria-hidden>微</span>
               微信　YanYun-Studio-2026
             </p>
@@ -77,7 +77,7 @@ export default function Consultation() {
 
         {/* Right: form */}
         <div className="lg:col-span-7">
-          <motion.form
+          <m.form
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -96,7 +96,7 @@ export default function Consultation() {
             }}
             className="relative border border-[var(--rule)] p-6 pt-10 md:p-12 bg-[var(--bg)]"
           >
-            <div className="absolute -top-3 left-8 px-3 bg-[var(--bg)] font-han text-[16px] tracking-[0.1em] text-[var(--gold)]">
+            <div className="absolute -top-3 left-8 px-3 bg-[var(--bg)] font-han text-copy tracking-[0.1em] text-[var(--gold)]">
               書函
             </div>
 
@@ -109,8 +109,8 @@ export default function Consultation() {
 
             <div className="mt-8">
               <label htmlFor="topic" className="flex items-baseline justify-between mb-2">
-                <span className="font-han text-[14px] tracking-[0.1em] text-[var(--fg)]">主題<span className="text-[var(--accent)] ml-1" aria-hidden>*</span></span>
-                <span className="font-display italic text-[15px] tracking-[0.04em] text-[var(--fg-faint)]" lang="en">
+                <span className="font-han text-meta tracking-[0.1em] text-[var(--fg)]">主題<span className="text-[var(--accent-text)] ml-1" aria-hidden>*</span></span>
+                <span className="font-display italic text-label tracking-[0.04em] text-[var(--fg-faint)]" lang="en">
                   Subject
                 </span>
               </label>
@@ -132,8 +132,8 @@ export default function Consultation() {
 
             <div className="mt-8">
               <label htmlFor="message" className="flex items-baseline justify-between mb-2">
-                <span className="font-han text-[14px] tracking-[0.1em] text-[var(--fg)]">來函<span className="text-[var(--accent)] ml-1" aria-hidden>*</span></span>
-                <span className="font-display italic text-[15px] tracking-[0.04em] text-[var(--fg-faint)]" lang="en">
+                <span className="font-han text-meta tracking-[0.1em] text-[var(--fg)]">來函<span className="text-[var(--accent-text)] ml-1" aria-hidden>*</span></span>
+                <span className="font-display italic text-label tracking-[0.04em] text-[var(--fg-faint)]" lang="en">
                   Message
                 </span>
               </label>
@@ -148,7 +148,7 @@ export default function Consultation() {
             </div>
 
             <div className="mt-10 flex flex-wrap items-center gap-6 justify-between">
-              <p className="font-display italic text-[15px] tracking-[0.04em] text-[var(--fg-faint)] max-w-[40ch]" lang="en">
+              <p className="font-display italic text-label tracking-[0.04em] text-[var(--fg-faint)] max-w-[40ch]" lang="en">
                 Replies within seven days. Letters in English, Japanese and Korean are welcome.
               </p>
               <button type="submit" className="btn-primary">
@@ -156,12 +156,12 @@ export default function Consultation() {
                 <ArrowGlyph />
               </button>
             </div>
-            <p role="status" className="mt-6 font-han text-[15px] leading-[1.9] text-[var(--fg-muted)]">
+            <p role="status" className="mt-6 font-han text-copy leading-[1.9] text-[var(--fg-muted)]">
               {opened
                 ? <>已為你開啟郵件程式，請在那裡按下傳送，信才會寄出。沒有跳出視窗的話，請直接寫信到 {EMAIL}。</>
                 : "按下後會開啟你的郵件程式，內容已經填好。本站不會儲存你填寫的資料。"}
             </p>
-          </motion.form>
+          </m.form>
         </div>
       </div>
     </section>
@@ -188,10 +188,10 @@ function Field({
   return (
     <div>
       <label htmlFor={id} className="flex items-baseline justify-between mb-2">
-        <span className="font-han text-[14px] tracking-[0.1em] text-[var(--fg)]">
-          {label}{required && <span className="text-[var(--accent)] ml-1" aria-hidden>*</span>}
+        <span className="font-han text-meta tracking-[0.1em] text-[var(--fg)]">
+          {label}{required && <span className="text-[var(--accent-text)] ml-1" aria-hidden>*</span>}
         </span>
-        <span className="font-display italic text-[15px] tracking-[0.04em] text-[var(--fg-faint)]" lang="en">
+        <span className="font-display italic text-label tracking-[0.04em] text-[var(--fg-faint)]" lang="en">
           {labelEn}
         </span>
       </label>

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import * as m from "framer-motion/m";
 import SectionHeader from "./SectionHeader";
 
 const institutions = [
@@ -17,7 +17,7 @@ const institutions = [
 export default function Recognition() {
   return (
     <section id="recognition" className="relative py-20 md:py-28 px-6 md:px-10 overflow-hidden">
-      <span className="hidden min-[1840px]:block absolute right-10 top-32 vertical-rl font-han text-[14px] tracking-[0.6em] text-[var(--fg-faint)]">
+      <span className="hidden min-[1840px]:block absolute right-10 top-32 vertical-rl font-han text-meta tracking-[0.6em] text-[var(--fg-faint)]">
         陸・學界與市場
       </span>
 
@@ -29,25 +29,25 @@ export default function Recognition() {
 
         <ul className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-px bg-[var(--rule)] border border-[var(--rule)]">
           {institutions.map((n) => (
-            <li key={n} className="grid min-h-[84px] place-items-center bg-[var(--bg)] px-3 text-center font-han text-[16px] text-[var(--fg-muted)]">{n}</li>
+            <li key={n} className="grid min-h-[84px] place-items-center bg-[var(--bg)] px-3 text-center font-han text-copy text-[var(--fg-muted)]">{n}</li>
           ))}
         </ul>
 
         {/* Quotation */}
-        <motion.figure
+        <m.figure
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
           className="mt-24 max-w-[60ch] mx-auto text-center"
         >
-                    <p className="font-semi text-[28px] md:text-[32px] leading-[1.9] tracking-[0.1em] text-[var(--fg)]">
+                    <p className="font-semi text-show md:text-show leading-[1.9] tracking-[0.1em] text-[var(--fg)]">
             「其藏無炫，其學有徵；<br />其器入庫，其識入冊。」
           </p>
-          <p className="mt-4 font-han text-[14px] tracking-[0.1em] text-[var(--fg-muted)]">
+          <p className="mt-4 font-han text-meta tracking-[0.1em] text-[var(--fg-muted)]">
             ——香港學界，二〇二〇年
           </p>
-        </motion.figure>
+        </m.figure>
       </div>
     </section>
   );

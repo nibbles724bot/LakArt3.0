@@ -18,11 +18,11 @@ export function useDialog(open: boolean, { onClose, onPrev, onNext }: { onClose:
 
     const onKey = (e: KeyboardEvent) => {
       const h = handlers.current;
-      if (e.key === "Escape") h.onClose();
+      if (e.key === "Escape" && !document.querySelector(":popover-open")) h.onClose();
       if (e.key === "ArrowRight") h.onNext();
       if (e.key === "ArrowLeft") h.onPrev();
       if (e.key === "Tab" && ref.current) {
-        const items = [...ref.current.querySelectorAll<HTMLElement>("button, a[href]")];
+        const items = [...ref.current.querySelectorAll<HTMLElement>("button, a[href], [role=button]")];
         const first = items[0];
         const last = items[items.length - 1];
         const at = document.activeElement;

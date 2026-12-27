@@ -30,7 +30,7 @@ export default function Footer() {
       {/* Closing seal — top center */}
       <div className="relative mx-auto max-w-[1640px] flex items-center justify-center mb-20">
         <span className="block flex-1 h-px bg-gradient-to-r from-transparent via-[var(--rule-strong)] to-[var(--gold)]" />
-        <span className="px-6 font-han text-[14px] text-[var(--fg-muted)]">
+        <span className="px-6 font-han text-meta text-[var(--fg-muted)]">
           卷終
         </span>
         <span className="block flex-1 h-px bg-gradient-to-l from-transparent via-[var(--rule-strong)] to-[var(--gold)]" />
@@ -40,16 +40,16 @@ export default function Footer() {
         {/* Brand block */}
         <div className="lg:col-span-5">
           <Logo size={64} />
-          <p className="mt-8 font-semi text-[23px] tracking-[0.1em] text-[var(--fg)]">
+          <p className="mt-8 font-semi text-title tracking-[0.1em] text-[var(--fg)]">
             千年硯韻
           </p>
-          <p className="mt-1 font-display italic text-[15px] tracking-[0.04em] text-[var(--fg-muted)]" lang="en">
+          <p className="mt-1 font-display italic text-label tracking-[0.04em] text-[var(--fg-muted)]" lang="en">
             A Lak Arts initiative · Digital Museum of Chinese Inkstones
           </p>
-          <p className="mt-7 max-w-[42ch] font-han text-[15px] leading-[2.0] tracking-[0.05em] text-[var(--fg-muted)]">
+          <p className="mt-7 max-w-[42ch] font-han text-copy leading-[2.0] tracking-[0.05em] text-[var(--fg-muted)]">
             一位三十載硯緣的私人藏家，匯五百方稀世名器，為全球華人讀者打造一座數位博物館——以期硯之文脈，不囿於書齋，得以與天下同好共觀、共究、共傳。
           </p>
-          <p className="mt-5 font-display italic text-[15px] leading-[1.9] tracking-[0.04em] text-[var(--fg-faint)]" lang="en">
+          <p className="mt-5 font-display italic text-label leading-[1.9] tracking-[0.04em] text-[var(--fg-faint)]" lang="en">
             A private archive of five hundred rare inkstones, opened to scholars,
             curators, and the curious, wherever a brush still touches paper.
           </p>
@@ -57,7 +57,7 @@ export default function Footer() {
 
         {/* Sitemap */}
         <div className="lg:col-span-3">
-          <p className="font-han text-[16px] text-[var(--gold)] mb-3">
+          <p className="font-han text-copy text-[var(--gold)] mb-3">
             目次
           </p>
           <ul className="grid grid-cols-2 gap-x-6 text-[var(--fg-muted)] lg:grid-cols-1">
@@ -70,7 +70,7 @@ export default function Footer() {
               ["/#consultation", "預約交流"],
             ].map(([h, zh]) => (
               <li key={h}>
-                <a href={withBase(h as string)} className="flex min-h-[44px] items-center text-[15px] hover:text-[var(--accent)] transition-colors">
+                <a href={withBase(h as string)} className="flex min-h-[44px] items-center text-label hover:text-[var(--accent-text)] transition-colors">
                   <span className="font-han tracking-[0.1em]">{zh}</span>
                 </a>
               </li>
@@ -80,11 +80,11 @@ export default function Footer() {
 
         {/* Contact + QR */}
         <div className="lg:col-span-4">
-          <p className="font-han text-[16px] text-[var(--gold)] mb-3">
+          <p className="font-han text-copy text-[var(--gold)] mb-3">
             書齋
           </p>
-          <ul className="space-y-3 text-[var(--fg-muted)] font-han text-[15px] tracking-[0.1em]">
-            <li><a href={`mailto:${EMAIL}`} className="inline-flex min-h-[44px] items-center break-all hover:text-[var(--accent)] transition-colors">{EMAIL}</a></li>
+          <ul className="space-y-3 text-[var(--fg-muted)] font-han text-label tracking-[0.1em]">
+            <li><a href={`mailto:${EMAIL}`} className="inline-flex min-h-[44px] items-center break-all hover:text-[var(--accent-text)] transition-colors">{EMAIL}</a></li>
             <li>微信　YanYun-Studio-2026</li>
             <li>微博　@千年硯韻</li>
             <li>Instagram　@yanyun.studio</li>
@@ -99,22 +99,22 @@ export default function Footer() {
         <div className="flex items-center gap-5">
           <ClosingSeal />
           <div className="flex flex-col leading-tight text-[var(--fg-muted)]">
-            <span className="font-han text-[14px] tracking-[0.1em]">素心藏硯</span>
-            <span className="font-display italic text-[15px] tracking-[0.04em] mt-1" lang="en">
+            <span className="font-han text-meta tracking-[0.1em]">素心藏硯</span>
+            <span className="font-display italic text-label tracking-[0.04em] mt-1" lang="en">
               Sealed · the Plain Heart Studio
             </span>
           </div>
         </div>
 
         <div className="flex flex-col md:items-end items-center gap-2 text-[var(--fg-faint)]">
-          <p className="font-han text-[14px] tracking-[0.1em]">
+          <p className="font-han text-meta tracking-[0.1em]">
             一方・一墨・一念
           </p>
         </div>
       </div>
 
       <div className="relative mt-12 pt-8 border-t border-[var(--rule)] mx-auto max-w-[1640px] flex flex-col md:flex-row items-center justify-between gap-3 text-[var(--fg-faint)]">
-        <p className="font-han text-[14px] tracking-[0.1em]">
+        <p className="font-han text-meta tracking-[0.1em]">
           © {year} 樂觀堂 · Lak Arts. 版權所有
         </p>
         <BuildMark />
@@ -130,7 +130,7 @@ function BuildMark() {
   if (!sha) return null;
   const label = `版本 ${sha}`;
   const className =
-    "inline-flex min-h-[44px] items-center font-han text-[14px] text-[var(--fg-faint)] hover:text-[var(--gold)] transition-colors";
+    "inline-flex min-h-[44px] items-center font-han text-meta text-[var(--fg-faint)] hover:text-[var(--gold)] transition-colors";
   if (repo && fullSha) {
     return (
       <a

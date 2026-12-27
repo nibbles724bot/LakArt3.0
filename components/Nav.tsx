@@ -46,14 +46,14 @@ export default function Nav() {
           <Logo size={42} />
         </a>
 
-        <nav aria-label="主選單" className="hidden lg:block"><ul className="flex items-center gap-8">
+        <nav aria-label="主選單" className="hidden lg:block"><ul className="flex items-center gap-[28px] whitespace-nowrap">
           {links.map((l) => (
             <li key={l.href}>
               <a
                 href={withBase(l.href)}
                 className="flex min-h-[44px] items-center px-1 text-[var(--fg-muted)] hover:text-[var(--fg)] transition"
               >
-                <span className="font-han text-[16px]">{l.zh}</span>
+                <span className="font-han text-copy">{l.zh}</span>
               </a>
             </li>
           ))}
@@ -62,7 +62,7 @@ export default function Nav() {
         <div className="flex items-center gap-3">
           <a
             href={withBase("/#consultation")}
-            className="hidden md:inline-flex min-h-[44px] items-center text-[14px] font-han tracking-[0.1em] text-[var(--fg-muted)] hover:text-[var(--accent)] transition"
+            className="hidden md:inline-flex whitespace-nowrap min-h-[44px] items-center text-meta font-han tracking-[0.1em] text-[var(--fg-muted)] hover:text-[var(--accent-text)] transition"
           >
             預約交流
           </a>
@@ -95,8 +95,8 @@ export default function Nav() {
                   className="flex min-h-[52px] items-center justify-between text-[var(--fg)]"
                   onClick={() => setOpen(false)}
                 >
-                  <span className="font-han text-[16px] tracking-[0.1em]">{l.zh}</span>
-                  <span className="font-display italic text-[15px] tracking-[0.04em] text-[var(--fg-muted)]" lang="en">
+                  <span className="font-han text-copy tracking-[0.1em]">{l.zh}</span>
+                  <span className="font-display italic text-label tracking-[0.04em] text-[var(--fg-muted)]" lang="en">
                     {l.en}
                   </span>
                 </a>

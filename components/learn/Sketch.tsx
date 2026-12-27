@@ -75,7 +75,7 @@ export function DeskSceneMobile() {
           <svg viewBox={vb} role="img" aria-label={t} className="mx-auto h-32" stroke="#5E4A26" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
             <Items />
           </svg>
-          <figcaption className="font-han text-[17px]">{t}</figcaption>
+          <figcaption className="font-han text-copy">{t}</figcaption>
         </figure>
       ))}
     </div>

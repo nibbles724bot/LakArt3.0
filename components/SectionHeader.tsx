@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import * as m from "framer-motion/m";
 
 export default function SectionHeader({
   chapter,
@@ -17,7 +17,7 @@ export default function SectionHeader({
 }) {
   const showRail = chapter || kicker;
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.5 }}
@@ -30,13 +30,13 @@ export default function SectionHeader({
       {showRail && (
         <div className="flex items-center gap-4">
           {chapter && (
-            <span className="font-display italic text-[var(--gold)] text-[15px] tracking-[0.04em]" lang="en">
+            <span className="font-display italic text-[var(--gold)] text-label tracking-[0.04em]" lang="en">
               {chapter}
             </span>
           )}
           <span className="block h-px w-14 bg-[var(--rule-strong)]" />
           {kicker && (
-            <span className="font-han text-[14px] tracking-[0.1em] text-[var(--fg-faint)]">
+            <span className="font-han text-meta tracking-[0.1em] text-[var(--fg-faint)]">
               {kicker}
             </span>
           )}
@@ -45,9 +45,9 @@ export default function SectionHeader({
       <h2 className="font-semi text-[clamp(2.2rem,4.4vw,3.6rem)] leading-[1.2] tracking-[0.08em] text-[var(--fg)]">
         {zh}
       </h2>
-      <p className="font-display italic text-[var(--fg-muted)] text-[17px] md:text-[19px] tracking-[0.04em]" lang="en">
+      <p className="font-display italic text-[var(--fg-muted)] text-copy md:text-lead tracking-[0.04em]" lang="en">
         {en}
       </p>
-    </motion.div>
+    </m.div>
   );
 }

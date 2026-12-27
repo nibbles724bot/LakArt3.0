@@ -218,7 +218,6 @@ export const recognitions: Recognition[] = [
 export type GalleryItem = {
   id: string;
   caption: string;
-  hue: string;
   height: number; // grid spans
   detail: string;
   body?: string;
@@ -232,7 +231,7 @@ export const galleryItems: GalleryItem[] = [
     detail: "Macro · ink-pool patina",
     body: "墨堂中央，三十年用墨堆積的薄釉。每一道光，皆是文人案頭夜思的痕跡。",
     meta: "Macro plate · ink-pool patina",
-    hue: "#1a1310", height: 2,
+    height: 2,
   },
   {
     id: "g02",
@@ -240,7 +239,7 @@ export const galleryItems: GalleryItem[] = [
     detail: "Stone-eyes",
     body: "石眼是端硯的特徵：圓形、有瞳有暈，像一顆眼睛。輪廓清楚、瞳暈分明的稱「活眼」，最受珍視。",
     meta: "Detail · NW quadrant",
-    hue: "#241b14", height: 1,
+    height: 1,
   },
   {
     id: "g03",
@@ -248,7 +247,7 @@ export const galleryItems: GalleryItem[] = [
     detail: "Inscription · residual ink",
     body: "硯背陰刻款，「貞元四年滌硯」，墨痕已浸入石理，與石同化。",
     meta: "Verso · raking light",
-    hue: "#13110d", height: 2,
+    height: 2,
   },
   {
     id: "g04",
@@ -256,7 +255,7 @@ export const galleryItems: GalleryItem[] = [
     detail: "Banana-leaf white",
     body: "端硯的名貴石品，成片淺白、乾淨均勻，像剛展開的芭蕉葉。",
     meta: "Quarry · Old Pit, Duanzhou",
-    hue: "#1f1814", height: 1,
+    height: 1,
   },
   {
     id: "g05",
@@ -264,7 +263,7 @@ export const galleryItems: GalleryItem[] = [
     detail: "Scholar's desk · dawn",
     body: "硯、紙、墨、筆——四物相須，缺一不成書。晨光自東窗斜射，硯面映出半縷光輝。",
     meta: "Studio · the four treasures",
-    hue: "#2a2018", height: 2,
+    height: 2,
   },
   {
     id: "g06",
@@ -272,7 +271,7 @@ export const galleryItems: GalleryItem[] = [
     detail: "Xuan paper · vermilion seal",
     body: "新蓋朱印，硃砂泥色尚潤。宣紙吸墨，留印不化。",
     meta: "Seal · the Plain Heart",
-    hue: "#3a2a1f", height: 1,
+    height: 1,
   },
   {
     id: "g07",
@@ -280,7 +279,7 @@ export const galleryItems: GalleryItem[] = [
     detail: "Carving · the hidden edge",
     body: "宋代雕工以「藏鋒」為要——刀路不顯，線條乾淨。眉紋是石頭天生的，不是刻的；好的工匠懂得讓開它。",
     meta: "Detail · brush-mark register",
-    hue: "#171410", height: 2,
+    height: 2,
   },
   {
     id: "g08",
@@ -288,7 +287,7 @@ export const galleryItems: GalleryItem[] = [
     detail: "Fish-brain frost",
     body: "端石上偶見的一團白霧，邊緣鬆軟，像凍住的魚腦，是最名貴的石品之一。",
     meta: "Detail · the ink-pool centre",
-    hue: "#1c1611", height: 2,
+    height: 2,
   },
   {
     id: "g09",
@@ -296,7 +295,7 @@ export const galleryItems: GalleryItem[] = [
     detail: "Verso · reign-mark",
     body: "「元豐三年・東坡」六字陰刻，疑為北宋紹聖年間後人補刻，亦或當年原款，存疑。",
     meta: "Provenance research ongoing",
-    hue: "#221912", height: 2,
+    height: 2,
   },
   {
     id: "g10",
@@ -304,7 +303,7 @@ export const galleryItems: GalleryItem[] = [
     detail: "Three layers · ground ink",
     body: "新墨、半乾、全乾——墨色於硯堂中如潮起潮落。第一層為書，第二層為畫，第三層為靜。",
     meta: "Patina · across a session",
-    hue: "#0e0c0a", height: 1,
+    height: 1,
   },
 ];
 

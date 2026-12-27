@@ -21,7 +21,7 @@ export default function DepthToggle() {
   }, []);
 
   return (
-    <div role="group" aria-label="閱讀深度" className="inline-flex border border-[var(--rule-strong)] font-han text-[15px]">
+    <div role="group" aria-label="閱讀深度" className="inline-flex border border-[var(--rule-strong)] font-han text-label">
       {[
         { v: false, t: "我是新手" },
         { v: true, t: "我懂一些" },

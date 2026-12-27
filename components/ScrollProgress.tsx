@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useScroll, useSpring } from "framer-motion";
+import { useScroll, useSpring } from "framer-motion";
+import * as m from "framer-motion/m";
 
 export default function ScrollProgress() {
   const { scrollYProgress } = useScroll();
@@ -22,7 +23,7 @@ export default function ScrollProgress() {
             className="absolute inset-0"
             style={{ background: "rgba(184,153,104,0.10)" }}
           />
-          <motion.span
+          <m.span
             className="absolute inset-x-0 top-0 origin-top"
             style={{
               scaleY,

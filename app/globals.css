@@ -20,6 +20,7 @@
   --accent: var(--cinnabar);
   --gold: #7A5F2E;
   --danger: var(--cinnabar);
+  --accent-text: var(--cinnabar);
   /* 展台：所有硯台與圖解的底 */
   --stage-a: #E6ECE5;
   --stage-b: #C5D0C7;
@@ -40,6 +41,7 @@ html.dark {
   --rule-strong: rgba(241, 242, 234, 0.34);
   --gold: #D6BB85;
   --danger: #E89083;
+  --accent-text: #E89083;
   --stage-a: #93A39A;
   --stage-b: #6B7C74;
   --watermark: rgba(241, 242, 234, 0.03);
@@ -59,10 +61,10 @@ html, body {
   scroll-padding-top: 92px; /* clear fixed nav on anchor jumps */
 }
 
-/* Global type scale-up — bump everything ~12% so the page reads denser */
-html { font-size: 17px; }
-@media (min-width: 768px) { html { font-size: 18px; } }
-@media (min-width: 1280px) { html { font-size: 19px; } }
+/* 用百分比，讀者調整瀏覽器字體大小時才會生效 */
+html { font-size: 106.25%; }
+@media (min-width: 768px) { html { font-size: 112.5%; } }
+@media (min-width: 1280px) { html { font-size: 118.75%; } }
 
 body {
   font-family: var(--font-han), "Songti TC", "PMingLiU", serif;
@@ -220,9 +222,10 @@ body {
 /* 硯學頁 */
 .learn-p {
   font-family: var(--font-han), "Songti TC", serif;
-  font-size: 16px;
+  font-size: 0.9412rem;
   line-height: 1.95;
   letter-spacing: 0.02em;
+  max-width: 40em;
   color: var(--fg-muted);
 }
 .learn-p strong { color: var(--fg); font-weight: 600; }
@@ -234,7 +237,7 @@ body {
   cursor: pointer;
   list-style: none;
   font-family: var(--font-han), serif;
-  font-size: 15px;
+  font-size: 0.8824rem;
   color: var(--gold);
 }
 .expert > summary::-webkit-details-marker { display: none; }
@@ -242,22 +245,22 @@ body {
 .expert[open] > summary::before { content: "－"; }
 .expert > summary:hover { color: var(--fg); }
 .expert-body {
-  max-width: 44em;
+  max-width: 41em;
   padding: 1rem 1.25rem;
   background: var(--bg-elev-2);
   font-family: var(--font-han), "Songti TC", serif;
-  font-size: 15px;
+  font-size: 0.9412rem;
   line-height: 1.95;
   color: var(--fg-muted);
 }
-:where(a, button, summary):focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+:where(a, button, summary, [role="button"]):focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
 /* 展台 */
 .stage { background: var(--stage); }
 
 /* 斷行：標題均分、內文避免末行只剩一兩個字 */
-h1, h2, h3, h4 { text-wrap: balance; }
-p, li, dd { text-wrap: pretty; }
+h1, h2, h3, h4 { text-wrap-style: balance; }
+p, li, dd { text-wrap-style: pretty; }
 p, li, dd, h1, h2, h3, h4 { line-break: strict; overflow-wrap: break-word; }
 
 .skip-link {
@@ -275,4 +278,38 @@ p, li, dd, h1, h2, h3, h4 { line-break: strict; overflow-wrap: break-word; }
   header.fixed, footer, nav, .btn-primary, .skip-link { display: none !important; }
   body { background: #fff; color: #000; }
   section, li { break-inside: avoid; }
+}
+
+/* 術語解釋 */
+.term {
+  position: relative;
+  z-index: 1;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--fg);
+  text-decoration: underline dotted var(--gold) 1.5px;
+  text-underline-offset: 0.3em;
+  cursor: help;
+  padding-block: 0.45em;
+}
+.term:hover, .term[aria-expanded="true"] { color: var(--accent-text); }
+.term-card {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: min(20rem, calc(100vw - 24px));
+  padding: 1rem 1.25rem 0.5rem;
+  border: 1px solid var(--rule-strong);
+  background: var(--bg-elev);
+  color: var(--fg);
+  font-family: var(--font-han), "Songti TC", serif;
+  font-size: 0.9412rem;
+  line-height: 1.8;
+  text-align: left;
+  box-shadow: 0 16px 40px -20px rgba(28, 36, 34, 0.55);
+}
+
+/* Windows 高對比模式：背景色會被拿掉，改用外框表示選取 */
+@media (forced-colors: active) {
+  [aria-pressed="true"], [aria-current] { outline: 2px solid Highlight; }
 }

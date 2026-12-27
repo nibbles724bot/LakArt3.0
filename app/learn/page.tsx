@@ -12,10 +12,12 @@ import FigureAtlas from "@/components/learn/FigureAtlas";
 import FormDrawing from "@/components/learn/FormDrawing";
 import QuizList from "@/components/learn/QuizList";
 import Sketch, { DeskScene, DeskSceneMobile } from "@/components/learn/Sketch";
+import Gloss from "@/components/Gloss";
 import { InkstoneArt } from "@/components/Inkstone";
 import {
-  buying, careRules, classics, criteria, forms, grindingSteps, references, stones,
+  buying, careRules, compare, classics, criteria, forms, grindingSteps, references, stones,
 } from "@/lib/learn";
+import { glossary } from "@/lib/glossary";
 
 const TITLE = "硯學入門：從零看懂一方硯台 · Lak Arts";
 const DESCRIPTION =
@@ -103,16 +105,16 @@ export default function LearnPage() {
                 {grindingSteps.map((s, i) => (
                   <li key={s.title}>
                     <Sketch id={`step-${i + 1}`} label={`步驟 ${i + 1}：${s.title}`} />
-                    <h3 className="mt-4 font-han text-[20px]"><span className="numeral mr-3 text-[var(--gold)]">{i + 1}</span>{s.title}</h3>
+                    <h3 className="mt-4 font-han text-title"><span className="numeral mr-3 text-[var(--gold)]">{i + 1}</span>{s.title}</h3>
                     <p className="learn-p mt-2">{s.body}</p>
                   </li>
                 ))}
               </ol>
-              <h3 className="mt-12 font-han text-[22px]">保養只有六條</h3>
+              <h3 className="mt-12 font-han text-title">保養只有六條</h3>
               <ul className="mt-5 grid gap-x-10 md:grid-cols-2">
                 {[true, false].map((ok) => (
                   <li key={String(ok)}>
-                    <p className={`font-han text-[16px] ${ok ? "text-[var(--gold)]" : "text-[var(--danger)]"}`}>{ok ? "可以" : "不要"}</p>
+                    <p className={`font-han text-copy ${ok ? "text-[var(--gold)]" : "text-[var(--danger)]"}`}>{ok ? "可以" : "不要"}</p>
                     <ul className="mt-2 mb-6">
                       {careRules.filter((r) => r.ok === ok).map((r) => (
                         <li key={r.t} className="learn-p border-t border-[var(--rule)] py-3">{r.t}</li>
@@ -132,14 +134,14 @@ export default function LearnPage() {
                 {criteria.map((c) => (
                   <div key={c.name} className="bg-[var(--bg)] p-6 md:p-8">
                     <dt><Sketch id={`test-${c.name}`} label={`${c.name}示意圖`} className="max-w-[260px]" /></dt>
-                    <dt className="mt-5 font-han text-[24px]">{c.name}<span className="ml-3 text-[15px] text-[var(--gold)]">{c.sub}</span></dt>
+                    <dt className="mt-5 font-han text-head">{c.name}<span className="ml-3 text-label text-[var(--gold)]">{c.sub}</span></dt>
                     <dd className="learn-p mt-3">{c.plain}</dd>
                     <dd className="learn-p mt-3"><strong>好的表現：</strong>{c.good}。</dd>
                   </div>
                 ))}
               </dl>
               <blockquote className="mt-10 border-l-2 border-[var(--gold)] pl-6">
-                <p className="font-han text-[22px] leading-[1.8]">「澀不留筆，滑不拒墨。」</p>
+                <p className="font-han text-title leading-[1.8]">「澀不留筆，滑不拒墨。」</p>
                 <footer className="learn-p mt-1">蘇軾硯銘。八個字說完好硯：有阻力，但不卡筆；夠光滑，但咬得住墨。</footer>
               </blockquote>
               <Expert>
@@ -149,25 +151,43 @@ export default function LearnPage() {
 
             <Chapter id="stones" title="名硯與產地"
               lead="最常聽到的是「四大名硯」：端、歙、洮河、澄泥。先記顏色最快：端是紫，歙是青黑，洮河是綠，澄泥是燒出來的黃褐。">
+              <div className="mb-14">
+                <h3 className="font-han text-title text-[var(--gold)]">一張表分清四大名硯</h3>
+                <ul className="mt-4 grid gap-px border border-[var(--rule)] bg-[var(--rule)] sm:grid-cols-2 xl:grid-cols-4">
+                  {compare.map((c) => (
+                    <li key={c.name} className="bg-[var(--bg)] p-5">
+                      <p className="flex items-center gap-3 font-han text-title">
+                        <span aria-hidden className="h-6 w-6 shrink-0" style={{ background: stones.find((s) => s.name === c.name)?.color }} />
+                        <a href={`#${"stone-" + stones.find((s) => s.name === c.name)?.id}`} className="inline-flex min-h-[44px] items-center hover:text-[var(--accent-text)]">{c.name}</a>
+                      </p>
+                      <dl className="learn-p mt-2 grid gap-2">
+                        {([["顏色", c.color], ["先看", c.look], ["材質", c.made], ["別弄錯", c.trap]] as const).map(([k, v]) => (
+                          <div key={k}><dt className="text-meta text-[var(--fg-faint)]">{k}</dt><dd className="text-[var(--fg)]">{v}</dd></div>
+                        ))}
+                      </dl>
+                    </li>
+                  ))}
+                </ul>
+              </div>
               {(["四大名硯", "另外三方"] as const).map((tag) => (
                 <div key={tag} className="mb-14 last:mb-0">
-                  <h3 className="font-han text-[22px] text-[var(--gold)]">{tag === "四大名硯" ? tag : "另外三方也該認識"}</h3>
+                  <h3 className="font-han text-title text-[var(--gold)]">{tag === "四大名硯" ? tag : "另外三方也該認識"}</h3>
                   <ul className="mt-4 border-t border-[var(--rule)]">
                     {stones.filter((s) => s.tag === tag).map((s) => (
-                      <li key={s.id} className="grid gap-5 border-b border-[var(--rule)] py-8 md:grid-cols-[15rem_1fr] md:gap-8">
+                      <li key={s.id} id={`stone-${s.id}`} className="scroll-mt-28 grid gap-5 border-b border-[var(--rule)] py-8 md:grid-cols-[15rem_1fr] md:gap-8">
                         <div>
                           <div className="stage mb-4 max-w-[260px] md:max-w-none">
                             <InkstoneArt hue={s.color} form={s.form} marking={s.marking} showInk detail="medium" />
                           </div>
-                          <h4 className="font-han text-[26px] leading-tight">{s.name}</h4>
-                          <p className="mt-2 font-han text-[14px] leading-[1.8] text-[var(--fg-muted)]">
+                          <h4 className="font-han text-head leading-tight">{s.name}</h4>
+                          <p className="mt-2 font-han text-meta leading-[1.8] text-[var(--fg-muted)]">
                             {s.reading}<br />{s.place}<br />{s.material}
                           </p>
                         </div>
                         <div>
-                          <p className="font-han text-[19px] leading-[1.7]">{s.oneLine}</p>
+                          <p className="font-han text-lead leading-[1.7]">{s.oneLine}</p>
                           <p className="learn-p mt-2">{s.plain}</p>
-                          <Expert>{s.expert}</Expert>
+                          <Expert><Gloss skip={s.name}>{s.expert}</Gloss></Expert>
                         </div>
                       </li>
                     ))}
@@ -188,12 +208,12 @@ export default function LearnPage() {
               lead="硯的樣子跟著兩件事改變：墨長什麼樣子，還有人坐在哪裡寫字。">
               <ol className="grid gap-x-10 gap-y-14 sm:grid-cols-2 xl:grid-cols-3">
                 {forms.map((f) => (
-                  <li key={f.id}>
+                  <li key={f.id} id={`form-${f.id}`} className="scroll-mt-32">
                     <FormDrawing id={f.id} name={f.name} />
-                    <p className="mt-5 font-han text-[15px] text-[var(--gold)]">{f.era}<span className="ml-3 text-[var(--fg-muted)]">{f.years}</span></p>
-                    <h3 className="mt-1 font-han text-[22px]">{f.name}</h3>
+                    <p className="mt-5 font-han text-label text-[var(--gold)]">{f.era}<span className="ml-3 text-[var(--fg-muted)]">{f.years}</span></p>
+                    <h3 className="mt-1 font-han text-title">{f.name}</h3>
                     <p className="learn-p mt-2">{f.plain}</p>
-                    <Expert>{f.expert}</Expert>
+                    <Expert><Gloss skip={f.name}>{f.expert}</Gloss></Expert>
                   </li>
                 ))}
               </ol>
@@ -205,8 +225,8 @@ export default function LearnPage() {
                   <li key={b.t} className="grid gap-4 border-t border-[var(--rule)] py-6 sm:grid-cols-[150px_1fr] sm:gap-6">
                     <Sketch id={`buy-${i}`} label={`${b.t}示意圖`} className="max-w-[260px] self-start" />
                     <div>
-                      <h3 className="font-han text-[19px]">{b.t}</h3>
-                      <p className="learn-p mt-2">{b.b}</p>
+                      <h3 className="font-han text-lead">{b.t}</h3>
+                      <p className="learn-p mt-2"><Gloss>{b.b}</Gloss></p>
                     </div>
                   </li>
                 ))}
@@ -216,7 +236,24 @@ export default function LearnPage() {
               </Expert>
             </Chapter>
 
-            <Chapter id="quiz" title="考考自己" lead="六題是非題，前三題給新手，後三題連行家也可能答錯。">
+            <Chapter id="words" title="小詞典：看到就能查" lead="先補上前面沒講到的詞。內文裡有點狀底線的詞，點下去就會跳出解釋。">
+              <dl className="grid gap-x-12 md:grid-cols-2">
+                {glossary.filter((g) => g.to === "words").map((g) => (
+                  <div key={g.t} className="border-t border-[var(--rule)] py-4">
+                    <dt className="font-han text-lead">{g.t}{g.alias && g.alias[0].length > 1 && <span className="ml-3 text-label text-[var(--fg-muted)]">也寫作{g.alias[0]}</span>}</dt>
+                    <dd className="learn-p mt-1">{g.def}</dd>
+                  </div>
+                ))}
+              </dl>
+              <h3 className="mt-12 font-han text-title">前面講過的，直接跳去看圖</h3>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {glossary.filter((g) => g.to !== "words").map((g) => (
+                  <li key={g.t}><a href={`#${g.to}`} className="inline-flex min-h-[44px] items-center border border-[var(--rule)] px-4 font-han text-copy text-[var(--fg-muted)] transition-colors hover:border-[var(--gold)] hover:text-[var(--fg)]">{g.t}</a></li>
+                ))}
+              </ul>
+            </Chapter>
+
+            <Chapter id="quiz" title="考考自己" lead="十題是非題，前五題給新手，後五題連行家也可能答錯。">
               <QuizList />
             </Chapter>
 
@@ -224,7 +261,7 @@ export default function LearnPage() {
               <ul className="border-t border-[var(--rule)]">
                 {classics.map((c) => (
                   <li key={c.t} className="grid gap-1 border-b border-[var(--rule)] py-5 md:grid-cols-[15rem_1fr] md:gap-8">
-                    <p className="font-han text-[18px]">{c.t}<span className="block text-[14px] text-[var(--fg-muted)]">{c.w}</span></p>
+                    <p className="font-han text-lead">{c.t}<span className="block text-meta text-[var(--fg-muted)]">{c.w}</span></p>
                     <p className="learn-p">{c.n}</p>
                   </li>
                 ))}

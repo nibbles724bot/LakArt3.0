@@ -1,5 +1,6 @@
 "use client";
 
+import Gloss from "../Gloss";
 import { useState } from "react";
 import { parts } from "@/lib/learn";
 import Expert from "./Expert";
@@ -41,7 +42,7 @@ export default function Anatomy() {
           <path d="M66 126 Q150 146 234 126 L234 296 Q234 308 222 308 L78 308 Q66 308 66 296 Z" fill="#7b5963" {...line("tang")} />
           {renderPins(topPins)}
         </svg>
-        <figcaption className="mt-2 text-center font-han text-[15px] text-[var(--fg)]">從上面看</figcaption>
+        <figcaption className="mt-2 text-center font-han text-label text-[var(--fg)]">從上面看</figcaption>
         </figure>
         <figure>
         <svg viewBox="312 112 406 160" className="w-full" role="img" aria-label="硯台剖面圖，標出硯堂的斜坡、硯池與挖空的硯背">
@@ -58,7 +59,7 @@ export default function Anatomy() {
           <line x1="310" y1="263" x2="722" y2="263" stroke="#5E4A26" />
           {renderPins(sidePins)}
         </svg>
-        <figcaption className="mt-2 text-center font-han text-[15px] text-[var(--fg)]">從側面切開看</figcaption>
+        <figcaption className="mt-2 text-center font-han text-label text-[var(--fg)]">從側面切開看</figcaption>
         </figure>
       </div>
 
@@ -70,7 +71,7 @@ export default function Anatomy() {
               type="button"
               aria-pressed={on(p.id)}
               onClick={() => setActive(p.id)}
-              className={`min-h-[48px] font-han text-[16px] transition-colors ${
+              className={`min-h-[48px] font-han text-copy transition-colors ${
                 on(p.id) ? "bg-cinnabar text-paper" : "bg-[var(--bg)] text-[var(--fg-muted)] hover:text-[var(--fg)]"
               }`}
             >
@@ -82,12 +83,12 @@ export default function Anatomy() {
         <div aria-live="polite" className="mt-6">
           {parts.map((p) => (
             <div key={p.id} hidden={p.id !== part.id}>
-              <h3 className="font-han text-[24px]">
+              <h3 className="font-han text-head">
                 {p.name}
-                {p.alias && <span className="ml-3 text-[15px] text-[var(--fg-muted)]">又叫{p.alias}</span>}
+                {p.alias && <span className="ml-3 text-label text-[var(--fg-muted)]">又叫{p.alias}</span>}
               </h3>
               <p className="learn-p mt-3">{p.plain}</p>
-              <Expert>{p.expert}</Expert>
+              <Expert><Gloss skip={p.name}>{p.expert}</Gloss></Expert>
             </div>
           ))}
         </div>

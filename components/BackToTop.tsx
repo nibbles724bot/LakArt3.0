@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useScroll, useMotionValueEvent } from "framer-motion";
+import { AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
+import * as m from "framer-motion/m";
 import { useState } from "react";
 
 export default function BackToTop() {
@@ -17,7 +18,7 @@ export default function BackToTop() {
   return (
     <AnimatePresence>
       {show && (
-        <motion.button
+        <m.button
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 20 }}
@@ -39,10 +40,10 @@ export default function BackToTop() {
             />
           </svg>
           {/* vertical Han label */}
-          <span className="hidden min-[1840px]:block vertical-rl font-han text-[14px] tracking-[0.5em] mt-1">
+          <span className="hidden min-[1840px]:block vertical-rl font-han text-meta tracking-[0.5em] mt-1">
             回首
           </span>
-        </motion.button>
+        </m.button>
       )}
     </AnimatePresence>
   );

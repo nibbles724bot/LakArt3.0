@@ -665,15 +665,3 @@ export const formForIndex = (i: number): Form => {
   const forms: Form[] = ["oval", "rect", "moon", "leaf", "round", "tablet"];
   return forms[i % forms.length];
 };
-
-export const markingForIndex = (i: number): Marking => {
-  const markings: Marking[] = [
-    "golden-star",
-    "banana-leaf",
-    "green-ripple",
-    "eel-yellow",
-    "brow-stripe",
-    "fish-brain",
-  ];
-  return markings[i % markings.length];
-};

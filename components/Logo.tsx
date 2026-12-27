@@ -36,10 +36,10 @@ export default function Logo({
       <div className="flex flex-col items-center gap-3">
         {mark}
         <div className="text-center leading-tight">
-          <p className="font-semi text-[23px] tracking-[0.1em] text-[var(--fg)]">
+          <p className="font-semi text-title tracking-[0.1em] text-[var(--fg)]">
             樂觀堂
           </p>
-          <p className="font-display italic text-[15px] tracking-[0.04em] text-[var(--fg-muted)] mt-1" lang="en">
+          <p className="font-display italic text-label tracking-[0.04em] text-[var(--fg-muted)] mt-1" lang="en">
             Lak Arts · Studio of the Inkstone Archive
           </p>
         </div>
@@ -51,7 +51,7 @@ export default function Logo({
     <div className="flex items-center gap-3">
       {mark}
       {withWordmark && (
-        <span className="font-display italic text-[16px] tracking-[0.04em] text-[var(--fg)] leading-none" lang="en">
+        <span className="font-display italic text-copy tracking-[0.04em] text-[var(--fg)] leading-none whitespace-nowrap" lang="en">
           Lak Arts
         </span>
       )}
