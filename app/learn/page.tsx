@@ -1,4 +1,4 @@
-import { OG_IMAGE, withBase } from "@/lib/path";
+import { OG_IMAGE, SITE_URL, withBase } from "@/lib/path";
 import type { Metadata } from "next";
 import BackToTop from "@/components/BackToTop";
 import Footer from "@/components/Footer";
@@ -26,8 +26,8 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: "/learn" },
-  openGraph: { title: TITLE, description: DESCRIPTION, type: "article", locale: "zh_TW", url: "/learn", images: [OG_IMAGE] },
+  alternates: { canonical: `${SITE_URL}/learn` },
+  openGraph: { title: TITLE, description: DESCRIPTION, type: "article", locale: "zh_TW", url: `${SITE_URL}/learn`, images: [OG_IMAGE] },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [OG_IMAGE] },
 };
 
@@ -37,7 +37,7 @@ const jsonLd = {
   headline: "硯學入門：從零看懂一方硯台",
   description: DESCRIPTION,
   inLanguage: "zh-Hant",
-  mainEntityOfPage: "https://lakarts.studio/learn",
+  mainEntityOfPage: `${SITE_URL}/learn`,
   image: OG_IMAGE,
   dateModified: "2026-12-27",
   publisher: { "@type": "Organization", name: "Lak Arts" },

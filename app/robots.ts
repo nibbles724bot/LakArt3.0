@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/path";
 import type { MetadataRoute } from "next";
 
 export const dynamic = "force-static";
@@ -5,6 +6,6 @@ export const dynamic = "force-static";
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [{ userAgent: "*", allow: "/" }],
-    sitemap: "https://lakarts.studio/sitemap.xml",
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

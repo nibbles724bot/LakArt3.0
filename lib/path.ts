@@ -5,9 +5,6 @@ export const withBase = (path: string) => `${BASE_PATH}${path}`;
 /** 對外聯絡信箱。留空時，整個「藏硯交流」區與選單連結會自動隱藏；務必填收得到信的地址。 */
 export const EMAIL: string = "";
 
-/** 分享預覽圖要用實際部署的網址，社群平台才抓得到。 */
-const DEPLOY_URL =
-  BASE_PATH ? `https://nibbles724bot.github.io${BASE_PATH}`
-  : process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "https://lakarts.studio";
-export const OG_IMAGE = `${DEPLOY_URL}/og.jpg`;
+/** 網站的正式網址。換網域時只改這裡；搜尋引擎、sitemap 與分享縮圖都用它。 */
+export const SITE_URL = "https://nibbles724bot.github.io/LakArt3.0";
+export const OG_IMAGE = `${SITE_URL}/og.jpg`;

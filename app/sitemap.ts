@@ -1,9 +1,10 @@
+import { SITE_URL } from "@/lib/path";
 import type { MetadataRoute } from "next";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://lakarts.studio";
+  const base = SITE_URL;
   const lastModified = new Date("2026-12-27");
   return [
     {

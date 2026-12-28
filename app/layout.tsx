@@ -1,4 +1,4 @@
-import { OG_IMAGE, withBase } from "@/lib/path";
+import { OG_IMAGE, SITE_URL, withBase } from "@/lib/path";
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, LXGW_WenKai_TC, Noto_Serif_TC } from "next/font/google";
 import ReducedMotionConfig from "@/components/MotionConfig";
@@ -27,7 +27,6 @@ const kai = LXGW_WenKai_TC({
   display: "swap",
 });
 
-const SITE_URL = "https://lakarts.studio";
 const TITLE = "樂觀堂 Lak Arts · 千年硯韻 · 從零認識硯台";
 const DESCRIPTION_ZH = "從零認識硯台：怎麼看、怎麼用、怎麼分辨。圖文並茂，新手看得懂，行家有收穫。";
 const DESCRIPTION_EN =
@@ -45,7 +44,7 @@ export const metadata: Metadata = {
     "文房四寶", "宋代美學",
   ],
   alternates: {
-    canonical: "/",
+    canonical: `${SITE_URL}/`,
   },
   icons: {
     icon: withBase("/logo-192.png"),
@@ -54,6 +53,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "樂觀堂 Lak Arts · 千年硯韻",
     description: DESCRIPTION_ZH,
+    url: `${SITE_URL}/`,
     type: "website",
     locale: "zh_TW",
     alternateLocale: ["en_US"],
@@ -79,7 +79,7 @@ const siteJsonLd = {
   "@type": "WebSite",
   name: "樂觀堂 Lak Arts · 千年硯韻",
   alternateName: "Lak Arts Inkstone Guide",
-  url: SITE_URL,
+  url: `${SITE_URL}/`,
   description: DESCRIPTION_EN,
   inLanguage: ["zh-Hant", "en"],
 };
