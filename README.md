@@ -1,11 +1,10 @@
-# 千年硯韻 — 全球華人硯文化數位博物館
+# 千年硯韻 — 從零認識硯台
 
 > 一方硯，承載千年文脈。
-> 私人典藏 × 學術研究 × 數位傳承
+> 怎麼看 × 怎麼用 × 怎麼分辨
 
-A premium digital museum landing page for a renowned private collector of Chinese inkstones (硯台).
-The aesthetic draws on Song Dynasty literati minimalism, museum-grade catalog typography, and the
-quiet authority of a scholar's studio.
+An illustrated, responsive introduction to Chinese inkstones (硯台) for complete beginners, with deeper
+notes for enthusiasts. Every inkstone picture is an illustration, not a real object or collection piece.
 
 ## 線上網站
 
@@ -31,8 +30,8 @@ quiet authority of a scholar's studio.
 ## Sections
 
 1. **Hero** — vertical Chinese typography, ink-bleed reveal, cinematic studio plate
-2. **About the Collector** — silhouette plate, four key statistics, mission line
-3. **Featured Collection** — six masterworks rendered as auction-catalog cards with modal entries
+2. **About** — why the site exists, content counts
+3. **Famous inkstones** — six illustrated kinds: origin, how to recognise, common mistakes (no real objects)
 4. **The Art of Inkstones** — opening prose, Four Treasures of the Study, two-millennium timeline, three-pillar essay
 5. **Gallery** — masonry plates with full lightbox (keyboard nav)
 6. **Consultation** — email form, shown only when `EMAIL` in `lib/path.ts` is set

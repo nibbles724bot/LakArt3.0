@@ -277,7 +277,7 @@ export default function LearnPage() {
                   ))}
                 </ul>
               </details>
-              <p className="mt-12"><a href={withBase("/#collection")} className="btn-primary">帶著眼力去看館藏</a></p>
+              <p className="mt-12"><a href={withBase("/#collection")} className="btn-primary">去看六種名硯</a></p>
             </Chapter>
           </div>
         </div>

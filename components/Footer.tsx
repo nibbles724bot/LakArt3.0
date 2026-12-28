@@ -44,14 +44,14 @@ export default function Footer() {
             千年硯韻
           </p>
           <p className="mt-1 font-display italic text-label tracking-[0.04em] text-[var(--fg-muted)]" lang="en">
-            A Lak Arts initiative · Digital Museum of Chinese Inkstones
+            A Lak Arts initiative · A Guide to Chinese Inkstones
           </p>
           <p className="mt-7 max-w-[42ch] font-han text-copy leading-[2.0] tracking-[0.05em] text-[var(--fg-muted)]">
-            一位三十載硯緣的私人藏家，匯五百方稀世名器，為全球華人讀者打造一座數位博物館——以期硯之文脈，不囿於書齋，得以與天下同好共觀、共究、共傳。
+            由一位硯台迷發起的硯台入門網站。用圖和白話，把硯台的看法、用法與故事，講給從沒接觸過的人聽。站上的硯台圖皆為插畫示意。
           </p>
           <p className="mt-5 font-display italic text-label leading-[1.9] tracking-[0.04em] text-[var(--fg-faint)]" lang="en">
-            A private archive of five hundred rare inkstones, opened to scholars,
-            curators, and the curious, wherever a brush still touches paper.
+            An illustrated introduction to Chinese inkstones,
+            written for people who have never held one.
           </p>
         </div>
 
@@ -62,8 +62,8 @@ export default function Footer() {
           </p>
           <ul className="grid grid-cols-2 gap-x-6 text-[var(--fg-muted)] lg:grid-cols-1">
             {[
-              ["/#about", "關於藏家"],
-              ["/#collection", "館藏選粹"],
+              ["/#about", "關於本站"],
+              ["/#collection", "名硯圖解"],
               ["/learn", "硯學入門"],
               ["/#gallery", "影像志"],
               ...(EMAIL ? [["/#consultation", "藏硯交流"]] : []),
@@ -90,7 +90,7 @@ export default function Footer() {
         <div className="flex items-center gap-5">
           <ClosingSeal />
           <div className="flex flex-col leading-tight text-[var(--fg-muted)]">
-            <span className="font-han text-meta tracking-[0.1em]">素心藏硯</span>
+            <span className="font-han text-meta tracking-[0.1em]">素心讀硯</span>
             <span className="font-display italic text-label tracking-[0.04em] mt-1" lang="en">
               Sealed · the Plain Heart Studio
             </span>

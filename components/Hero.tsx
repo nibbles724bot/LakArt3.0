@@ -56,8 +56,8 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="mt-12 max-w-[36ch] text-[var(--fg-muted)] font-han text-copy md:text-lead leading-[2.0] tracking-[0.1em] font-normal"
           >
-            私人典藏・學術研究・數位傳承。<br />
-            收藏不只是擁有，而是守護文明的痕跡。
+            從零認識硯台：看、用、分辨。<br />
+            新手看得懂，行家有收穫。
           </m.p>
 
           <m.div
@@ -72,7 +72,7 @@ export default function Hero() {
             </a>
             <a href="#collection" className="group inline-flex min-h-[44px] items-center gap-3 text-[var(--fg-muted)] hover:text-[var(--fg)] transition">
               <span className="block h-px w-8 bg-current opacity-50 group-hover:w-14 transition-[width] duration-700" />
-              <span className="font-han text-copy">探索館藏</span>
+              <span className="font-han text-copy">看六種名硯</span>
             </a>
           </m.div>
 
@@ -98,7 +98,6 @@ export default function Hero() {
                 hue="#4a5960"
                 form="oval"
                 marking="golden-star"
-                inscription="歙州龍尾"
                 className="w-[88%]"
               />
             </div>
@@ -109,8 +108,8 @@ export default function Hero() {
               <p className="font-han text-meta tracking-[0.1em] mt-1">歙州・龍尾石</p>
             </div>
             <div className="absolute bottom-6 right-6 text-right text-paper z-30">
-              <p className="font-han text-meta tracking-[0.1em]">北宋・元豐三年</p>
-              <p className="font-display italic text-label tracking-[0.04em] mt-1" lang="en">N.S. · A.D. 1080</p>
+              <p className="font-han text-meta tracking-[0.1em]">插畫示意</p>
+              <p className="font-display italic text-label tracking-[0.04em] mt-1" lang="en">Illustration</p>
             </div>
 
             {/* Corner ticks */}
@@ -131,7 +130,7 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="hidden lg:block absolute -left-10 top-10 vertical-rl font-han text-meta tracking-[0.5em] text-[var(--fg-faint)]"
           >
-            千年硯韻・傳世珍藏
+            千年硯韻・硯台入門
           </m.aside>
         </div>
       </div>

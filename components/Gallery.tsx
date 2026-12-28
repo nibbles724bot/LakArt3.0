@@ -29,9 +29,9 @@ export default function Gallery() {
             en="Plates · the macro of the desk"
           />
           <p className="mt-8 font-han text-copy tracking-[0.05em] leading-[2.0] text-[var(--fg-muted)]">
-            鏡頭之下，硯堂如海，石眼如星。
+            把細節放大來看：硯堂如海，石眼如星。
             <span className="block mt-2 font-display italic text-label tracking-[0.04em] text-[var(--fg-faint)]" lang="en">
-              Through the macro lens, the ink-pool becomes ocean.
+              Drawn up close, the ink-pool becomes ocean.
             </span>
           </p>
         </div>
@@ -103,7 +103,7 @@ export default function Gallery() {
                   </span>
                   <span className="block w-8 h-px bg-[var(--rule-strong)]" />
                   <span className="hidden md:inline font-han text-meta tracking-[0.1em]">
-                    影像志・館藏微觀
+                    影像志・插畫示意
                   </span>
                 </div>
                 <button
@@ -169,7 +169,7 @@ export default function Gallery() {
                   </p>
                   <div className="mt-5 flex items-center justify-between text-meta tracking-[0.1em] text-[var(--fg-muted)]">
                     <span className="font-display italic" lang="en">
-                      {galleryItems[active].meta ?? "Museum-grade plate"}
+                      Illustration, not a photograph
                     </span>
                     <span aria-hidden className="hidden md:flex items-center gap-3">
                       <span className="flex items-center gap-2">

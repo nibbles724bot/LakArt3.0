@@ -47,10 +47,8 @@ const scenes: Record<string, (p: string) => React.ReactNode> = {
       <rect width="400" height="400" fill="#6b4c55" />
       <ellipse cx="120" cy="80" rx="180" ry="110" fill="#a58790" opacity=".55" filter={`url(#${p}-soft)`} />
       <rect x="112" y="24" width="176" height="352" fill="none" stroke="#3f2a31" strokeWidth="2" />
-      {vertical("貞元四", 238, 108, 62, 104, "#cdb7ba")}
-      {vertical("貞元四", 236, 106, 62, 104, "#35222a")}
-      {vertical("年滌硯", 164, 108, 62, 104, "#cdb7ba")}
-      {vertical("年滌硯", 162, 106, 62, 104, "#35222a")}
+      {vertical("硯銘", 201, 160, 104, 132, "#cdb7ba")}
+      {vertical("硯銘", 199, 158, 104, 132, "#35222a")}
     </>
   ),
   // 案頭一景
@@ -92,8 +90,8 @@ const scenes: Record<string, (p: string) => React.ReactNode> = {
       <rect x="78" y="26" width="244" height="340" rx="10" fill={`url(#${p}-stone)`} />
       <rect x="100" y="48" width="200" height="296" rx="4" fill="#435156" />
       <path d="M100 344 L100 48 L300 48" fill="none" stroke="#243034" strokeWidth="4" />
-      {vertical("元豐三年", 232, 112, 42, 62, "#d5dcd6")}
-      {vertical("東坡", 158, 176, 42, 62, "#d5dcd6")}
+      {vertical("澀不留筆", 232, 112, 42, 62, "#d5dcd6")}
+      {vertical("滑不拒墨", 158, 112, 42, 62, "#d5dcd6")}
     </>
   ),
   // 墨色三層

@@ -8,8 +8,8 @@ import ThemeToggle from "./ThemeToggle";
 
 const links = [
   { href: "/learn", zh: "硯學", en: "Learn" },
-  { href: "/#about", zh: "藏家", en: "Collector" },
-  { href: "/#collection", zh: "館藏", en: "Collection" },
+  { href: "/#about", zh: "關於", en: "About" },
+  { href: "/#collection", zh: "名硯", en: "Inkstones" },
   { href: "/#gallery", zh: "影像", en: "Gallery" },
   ...(EMAIL ? [{ href: "/#consultation", zh: "交流", en: "Consult" }] : []),
 ];

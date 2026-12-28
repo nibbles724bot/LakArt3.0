@@ -28,10 +28,10 @@ const kai = LXGW_WenKai_TC({
 });
 
 const SITE_URL = "https://lakarts.studio";
-const TITLE = "樂觀堂 Lak Arts · 千年硯韻 · 全球華人硯文化數位博物館";
-const DESCRIPTION_ZH = "一方硯，承載千年文脈。私人典藏 × 學術研究 × 數位傳承。";
+const TITLE = "樂觀堂 Lak Arts · 千年硯韻 · 從零認識硯台";
+const DESCRIPTION_ZH = "從零認識硯台：怎麼看、怎麼用、怎麼分辨。圖文並茂，新手看得懂，行家有收穫。";
 const DESCRIPTION_EN =
-  "A Lak Arts digital museum of rare Chinese inkstones. Tang, Song, Ming and Qing masterworks.";
+  "An illustrated beginner's guide to Chinese inkstones: how to read, use and tell them apart.";
 const DESCRIPTION = `${DESCRIPTION_ZH} ${DESCRIPTION_EN}`;
 
 export const metadata: Metadata = {
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     "Lak Arts", "樂觀堂",
     "硯台", "歙硯", "端硯", "洮河硯", "澄泥硯",
     "Chinese inkstone", "scholar's studio", "Four Treasures of the Study",
-    "私人博物館", "文房四寶", "宋代美學",
+    "文房四寶", "宋代美學",
   ],
   alternates: {
     canonical: "/",
@@ -74,20 +74,14 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#F4F5F0", colorScheme: "light dark" };
 
-const museumJsonLd = {
+const siteJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Museum",
+  "@type": "WebSite",
   name: "樂觀堂 Lak Arts · 千年硯韻",
-  alternateName: "Yan-Yun Digital Museum",
+  alternateName: "Lak Arts Inkstone Guide",
   url: SITE_URL,
-  logo: `${SITE_URL}/lak-arts-logo.png`,
   description: DESCRIPTION_EN,
   inLanguage: ["zh-Hant", "en"],
-  mainEntityOfPage: {
-    "@type": "CollectionPage",
-    name: "館藏選粹 · Featured Collection",
-    url: `${SITE_URL}/#collection`,
-  },
 };
 
 export default function RootLayout({
@@ -111,7 +105,7 @@ export default function RootLayout({
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(museumJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
         />
       </head>
       <body className="antialiased">

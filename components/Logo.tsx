@@ -40,7 +40,7 @@ export default function Logo({
             樂觀堂
           </p>
           <p className="font-display italic text-label tracking-[0.04em] text-[var(--fg-muted)] mt-1" lang="en">
-            Lak Arts · Studio of the Inkstone Archive
+            Lak Arts · A Guide to Chinese Inkstones
           </p>
         </div>
       </div>

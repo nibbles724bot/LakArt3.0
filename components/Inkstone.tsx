@@ -13,8 +13,7 @@
  *   6. ink puddle with glossy specular
  *   7. carved decorative motifs (cloud / banana-leaf)
  *   8. scattered stone-eyes 石眼 with golden halo
- *   9. tiny side inscription
- *  10. top-edge bevel + ambient specular
+ *   9. top-edge bevel + ambient specular
  */
 type Form = "oval" | "rect" | "moon" | "leaf" | "round" | "tablet";
 export type Marking =
@@ -43,7 +42,6 @@ export function InkstoneArt({
   showInk = true,
   detail = "high",
   marking,
-  inscription = "素心藏",
 }: {
   hue?: string;
   form?: Form;
@@ -51,7 +49,6 @@ export function InkstoneArt({
   showInk?: boolean;
   detail?: "high" | "medium";
   marking?: Marking;
-  inscription?: string;
 }) {
   const id = `${form}-${marking ?? "plain"}-${hue.replace("#", "")}`;
   // 石眼只見於端硯；歙、洮河、澄泥一律不畫
@@ -158,22 +155,6 @@ export function InkstoneArt({
       {/* Stone-specific surface markings */}
       {marking && <Markings marking={marking} />}
 
-      {/* Side inscription — carved characters */}
-      {detail === "high" && (
-        <g opacity="0.45">
-          <text
-            x="430"
-            y={inscription.length > 3 ? 165 : 195}
-            fill="rgba(255,240,210,0.6)"
-            fontFamily="serif"
-            fontSize="7"
-            letterSpacing="2"
-            transform="rotate(90, 430, 190)"
-          >
-            {inscription}
-          </text>
-        </g>
-      )}
     </svg>
   );
 }

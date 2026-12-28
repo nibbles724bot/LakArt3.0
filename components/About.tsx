@@ -1,15 +1,16 @@
 "use client";
 
 import * as m from "framer-motion/m";
-import { stats } from "@/lib/data";
 import SectionHeader from "./SectionHeader";
 
-export default function About() {
+type Stat = { figure: number; label: string; labelEn: string };
+
+export default function About({ stats }: { stats: Stat[] }) {
   return (
     <section id="about" className="relative py-20 md:py-28 px-6 md:px-10 overflow-hidden">
       {/* Vertical chapter mark */}
       <span className="hidden min-[1840px]:block absolute left-10 top-32 vertical-rl font-han text-meta tracking-[0.6em] text-[var(--fg-faint)]">
-        貳・其人
+        貳・緣起
       </span>
 
       <div className="mx-auto max-w-[1320px] grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-20">
@@ -77,9 +78,9 @@ export default function About() {
             {/* Caption */}
             <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between text-paper">
               <div>
-                <p className="font-han text-meta tracking-[0.1em]">藏家・素心</p>
+                <p className="font-han text-meta tracking-[0.1em]">案頭讀硯</p>
                 <p className="font-display italic text-label tracking-[0.04em] mt-0.5" lang="en">
-                  The Collector · in repose
+                  At the desk · illustration
                 </p>
               </div>
               <span className="font-display italic text-label tracking-[0.04em]" lang="en">PL. II</span>
@@ -106,8 +107,8 @@ export default function About() {
         {/* Right: prose + stats */}
         <div className="lg:col-span-7">
           <SectionHeader
-            zh="三十載硯緣，一案以蔽之。"
-            en="Thirty years upon a single desk."
+            zh="從看不懂，到看得懂。"
+            en="From a plain stone to a story."
           />
 
           <m.div
@@ -119,10 +120,10 @@ export default function About() {
           >
             <figure className="border-l-2 border-[var(--gold)] pl-6 my-2">
               <blockquote className="font-semi text-head md:text-show leading-[1.7] tracking-[0.08em] text-[var(--fg)]">
-                藏者，所以記<br />文明之痕也。
+                一塊石頭，看懂了，<br />就是一段歷史。
               </blockquote>
               <figcaption className="mt-3 font-display italic text-label tracking-[0.04em] text-[var(--fg-muted)]" lang="en">
-                the collector, on collecting
+                why read an inkstone
               </figcaption>
             </figure>
 
@@ -131,19 +132,17 @@ export default function About() {
                 className="float-left mr-3 mt-1 font-cursive text-[var(--gold)] leading-[0.85]"
                 style={{ fontSize: "5.5rem" }}
               >
-                藏
+                學
               </span>
-              三十年踏遍歙州、肇慶、洮河、絳州，伏案研習，夜不釋卷。所藏五百方，斷代而錄者過百，皆有來歷、有銘文、有研究——非為玩物，乃為文脈而藏。
+              硯不用先懂書法，也不用先有一方硯。這個網站由一位硯台迷發起，把硯台的知識整理成看得懂的圖和短句。
             </p>
             <p>
-              著作《硯緣三十載》、論文〈論北宋歙硯石眼之分布規律〉並錄於兩岸三地多份學術期刊。今欲以數位之姿，使千年文脈不囿於書齋，得與天下同好共觀、共究、共傳。
+              每個主題先講白話，再附一段給行家的細節；說法有爭議的會註明存疑，參考資料列在硯學頁最後。站上的硯台圖都是插畫，用來說明石色與花紋，不是實物，也不是藏品。
             </p>
             <p className="font-display italic text-copy text-[var(--fg-faint)] leading-[1.9] tracking-[0.04em]" lang="en">
-              For three decades the collector has walked the four ancient quarries:
-              Shezhou, Duanzhou, the Taohe river, and Jiangzhou's silt. The result is
-              a corpus of five hundred inkstones, assembled with the patience of a
-              scholar and the rigor of a curator. This site is the digital extension
-              of that life's work.
+              Each topic starts in plain words, then adds detail for those who already
+              know the subject. The inkstones shown here are illustrations of stone types,
+              not real objects from a collection.
             </p>
           </m.div>
 
@@ -181,11 +180,11 @@ export default function About() {
           >
             <span className="block w-12 rule" />
             <p className="font-han text-label tracking-[0.1em] text-[var(--fg-muted)]">
-              使命 · 守護 · 傳承
+              看懂 · 會用 · 會分辨
             </p>
             <span className="block flex-1 rule" />
             <span className="font-display italic text-label tracking-[0.04em] text-[var(--fg-faint)]" lang="en">
-              guard · preserve · transmit
+              read · use · tell apart
             </span>
           </m.div>
         </div>
