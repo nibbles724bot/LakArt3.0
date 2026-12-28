@@ -133,7 +133,7 @@ export default function FeaturedCollection() {
         <div className="mt-14 flex items-center justify-center gap-6">
           <span className="block w-16 rule" />
           <p className="font-han text-meta tracking-[0.1em] text-[var(--fg-muted)]">
-            完整圖錄正在數位化中・敬請致函索閱
+            完整圖錄正在數位化中
           </p>
           <span className="block w-16 rule" />
         </div>

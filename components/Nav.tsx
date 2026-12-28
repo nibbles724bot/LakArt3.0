@@ -1,6 +1,6 @@
 "use client";
 
-import { withBase } from "@/lib/path";
+import { EMAIL, withBase } from "@/lib/path";
 import { useEffect, useState } from "react";
 import { useScroll, useMotionValueEvent } from "framer-motion";
 import Logo from "./Logo";
@@ -60,12 +60,12 @@ export default function Nav() {
         </ul></nav>
 
         <div className="flex items-center gap-3">
-          <a
+          {EMAIL && <a
             href={withBase("/#consultation")}
             className="hidden md:inline-flex whitespace-nowrap min-h-[44px] items-center text-meta font-han tracking-[0.1em] text-[var(--fg-muted)] hover:text-[var(--accent-text)] transition"
           >
             預約交流
-          </a>
+          </a>}
           <ThemeToggle />
           <button
             className="lg:hidden h-11 w-11 grid place-items-center border border-[var(--rule)]"

@@ -67,7 +67,7 @@ export default function Footer() {
               ["/learn", "硯學入門"],
               ["/#gallery", "影像志"],
               ["/#recognition", "履歷"],
-              ["/#consultation", "預約交流"],
+              ["/#consultation", "藏硯交流"],
             ].map(([h, zh]) => (
               <li key={h}>
                 <a href={withBase(h as string)} className="flex min-h-[44px] items-center text-label hover:text-[var(--accent-text)] transition-colors">
@@ -84,7 +84,7 @@ export default function Footer() {
             書齋
           </p>
           <ul className="space-y-3 text-[var(--fg-muted)] font-han text-label tracking-[0.1em]">
-            <li><a href={`mailto:${EMAIL}`} className="inline-flex min-h-[44px] items-center break-all hover:text-[var(--accent-text)] transition-colors">{EMAIL}</a></li>
+            {EMAIL && <li><a href={`mailto:${EMAIL}`} className="inline-flex min-h-[44px] items-center break-all hover:text-[var(--accent-text)] transition-colors">{EMAIL}</a></li>}
             <li>微信　YanYun-Studio-2026</li>
             <li>微博　@千年硯韻</li>
             <li>Instagram　@yanyun.studio</li>

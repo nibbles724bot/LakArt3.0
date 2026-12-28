@@ -30,13 +30,15 @@ export default function Consultation() {
 
       <div className="mx-auto max-w-[1640px] grid lg:grid-cols-12 gap-12 lg:gap-20">
         {/* Left */}
-        <div className="lg:col-span-5">
+        <div className={EMAIL ? "lg:col-span-5" : "lg:col-span-8"}>
           <SectionHeader
-            zh="敬候雅函"
+            zh={EMAIL ? "敬候雅函" : "以硯會友"}
             en="A correspondence between connoisseurs."
           />
           <p className="mt-10 max-w-[40ch] font-han text-copy leading-[2.0] tracking-[0.05em] text-[var(--fg-muted)]">
-            凡有志於文房四寶、欲索閱完整圖錄、研究合作、藏品鑒定、或機構借展者，敬請賜函。回覆通常在七日之內，書齋無事，必當細覆。
+            {EMAIL
+              ? "凡有志於文房四寶、欲索閱完整圖錄、研究合作、藏品鑒定、或機構借展者，敬請賜函。回覆通常在七日之內，書齋無事，必當細覆。"
+              : "歡迎藏品諮詢、鑒定討論、文化交流與展覽合作。線上表單整理中，暫時不收信。"}
           </p>
 
           <ul className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-px bg-[var(--rule)] border border-[var(--rule)]">
@@ -64,10 +66,10 @@ export default function Consultation() {
             <p className="font-han text-label text-[var(--fg-faint)]">
               直接聯絡
             </p>
-            <p className="font-han text-copy tracking-[0.1em]">
+            {EMAIL && <p className="font-han text-copy tracking-[0.1em]">
               <span className="text-[var(--gold)] mr-3" aria-hidden>✉</span>
               <a href={`mailto:${EMAIL}`} className="inline-flex min-h-[44px] items-center break-all underline underline-offset-4 hover:text-[var(--accent-text)] transition-colors">{EMAIL}</a>
-            </p>
+            </p>}
             <p className="font-han text-copy tracking-[0.1em]">
               <span className="text-[var(--gold)] mr-3" aria-hidden>微</span>
               微信　YanYun-Studio-2026
@@ -76,7 +78,7 @@ export default function Consultation() {
         </div>
 
         {/* Right: form */}
-        <div className="lg:col-span-7">
+        {EMAIL && <div className="lg:col-span-7">
           <m.form
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -162,7 +164,7 @@ export default function Consultation() {
                 : "按下後會開啟你的郵件程式，內容已經填好。本站不會儲存你填寫的資料。"}
             </p>
           </m.form>
-        </div>
+        </div>}
       </div>
     </section>
   );
