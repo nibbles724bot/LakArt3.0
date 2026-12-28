@@ -35,9 +35,8 @@ quiet authority of a scholar's studio.
 3. **Featured Collection** — six masterworks rendered as auction-catalog cards with modal entries
 4. **The Art of Inkstones** — opening prose, Four Treasures of the Study, two-millennium timeline, three-pillar essay
 5. **Gallery** — masonry plates with full lightbox (keyboard nav)
-6. **Recognition & Publications** — institution list + record entries + closing citation
-7. **Consultation** — letter-of-introduction form with bilingual labels
-8. **Footer** — brand block, sitemap, channels
+6. **Consultation** — email form, shown only when `EMAIL` in `lib/path.ts` is set
+7. **Footer** — brand block, sitemap
 
 ## 硯學 `/learn`
 

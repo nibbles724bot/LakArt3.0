@@ -169,52 +169,6 @@ export const timeline: TimelineEntry[] = [
   },
 ];
 
-export type Recognition = {
-  type: string;
-  year: string;
-  title: string;
-  body: string;
-};
-
-export const recognitions: Recognition[] = [
-  {
-    type: "Exhibition",
-    year: "2023",
-    title: "北京・故宮博物院「文房擷英」特展",
-    body: "受邀展出歙硯三方、端硯兩方，並協助學術圖錄編纂。",
-  },
-  {
-    type: "Publication",
-    year: "2021",
-    title: "《中國硯台研究》學術期刊・特約撰稿",
-    body: "「論北宋歙硯石眼之分布規律」一文獲國家文物局年度推薦。",
-  },
-  {
-    type: "Auction",
-    year: "2020",
-    title: "Sotheby's 香港・「文人精神」專場顧問",
-    body: "為十二件硯台撰寫圖錄條目，三方創下類別世界紀錄。",
-  },
-  {
-    type: "Exhibition",
-    year: "2019",
-    title: "東京・出光美術館「東亞文房」聯展",
-    body: "中方主要借展者，作品列於展覽圖錄首章。",
-  },
-  {
-    type: "Media",
-    year: "2018",
-    title: "《典藏・古美術》雜誌封面專訪",
-    body: "「一方硯三十年——記某收藏家的書齋」六頁深度報導。",
-  },
-  {
-    type: "Publication",
-    year: "2016",
-    title: "《硯緣三十載》專著・上海古籍出版社",
-    body: "個人收藏記錄與研究心得，圖文逾四百頁，已絕版。",
-  },
-];
-
 export type GalleryItem = {
   id: string;
   caption: string;

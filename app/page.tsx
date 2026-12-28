@@ -9,7 +9,6 @@ import Footer from "@/components/Footer";
 import Gallery from "@/components/Gallery";
 import Hero from "@/components/Hero";
 import Nav from "@/components/Nav";
-import Recognition from "@/components/Recognition";
 import ScrollProgress from "@/components/ScrollProgress";
 
 export default function Page() {
@@ -52,19 +51,11 @@ export default function Page() {
       />
       <Gallery />
 
-      <ChapterMark
-        numeral="陸"
-        roman="VI"
-        zh="海內共見"
-        en="Recognition · in scholarship and on the floor"
-      />
-      <Recognition />
-
       {EMAIL && (
         <>
       <ChapterMark
-        numeral="柒"
-        roman="VII"
+        numeral="陸"
+        roman="VI"
         zh="藏硯交流"
         en="Correspondence · between connoisseurs"
       />

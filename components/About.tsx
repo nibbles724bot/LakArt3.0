@@ -136,7 +136,7 @@ export default function About() {
               三十年踏遍歙州、肇慶、洮河、絳州，伏案研習，夜不釋卷。所藏五百方，斷代而錄者過百，皆有來歷、有銘文、有研究——非為玩物，乃為文脈而藏。
             </p>
             <p>
-              曾受邀於故宮博物院、Sotheby's 香港、出光美術館協助學術編目；著作《硯緣三十載》、論文〈論北宋歙硯石眼之分布規律〉並錄於兩岸三地多份學術期刊。今欲以數位之姿，使千年文脈不囿於書齋，得與天下同好共觀、共究、共傳。
+              著作《硯緣三十載》、論文〈論北宋歙硯石眼之分布規律〉並錄於兩岸三地多份學術期刊。今欲以數位之姿，使千年文脈不囿於書齋，得與天下同好共觀、共究、共傳。
             </p>
             <p className="font-display italic text-copy text-[var(--fg-faint)] leading-[1.9] tracking-[0.04em]" lang="en">
               For three decades the collector has walked the four ancient quarries:

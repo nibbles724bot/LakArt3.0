@@ -25,7 +25,7 @@ export default function Consultation() {
       }}
     >
       <span className="hidden min-[1840px]:block absolute left-10 top-32 vertical-rl font-han text-meta tracking-[0.6em] text-[var(--fg-faint)]">
-        柒・藏硯交流
+        陸・藏硯交流
       </span>
 
       <div className="mx-auto max-w-[1640px] grid lg:grid-cols-12 gap-12 lg:gap-20">

@@ -11,7 +11,6 @@ const links = [
   { href: "/#about", zh: "藏家", en: "Collector" },
   { href: "/#collection", zh: "館藏", en: "Collection" },
   { href: "/#gallery", zh: "影像", en: "Gallery" },
-  { href: "/#recognition", zh: "履歷", en: "Record" },
   ...(EMAIL ? [{ href: "/#consultation", zh: "交流", en: "Consult" }] : []),
 ];
 

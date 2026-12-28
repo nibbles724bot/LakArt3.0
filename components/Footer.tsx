@@ -66,7 +66,6 @@ export default function Footer() {
               ["/#collection", "館藏選粹"],
               ["/learn", "硯學入門"],
               ["/#gallery", "影像志"],
-              ["/#recognition", "履歷"],
               ...(EMAIL ? [["/#consultation", "藏硯交流"]] : []),
             ].map(([h, zh]) => (
               <li key={h}>
