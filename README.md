@@ -18,7 +18,7 @@ quiet authority of a scholar's studio.
 - 字級用 `tailwind.config.ts` 的 rem 級距（`text-copy` 等），不寫死 px，讀者放大字體才有效。
 - 術語解釋集中在 `lib/glossary.ts`；內文包一層 `<Gloss>` 就會自動加上可點的解釋。
 - 中文字最小 14px，按鈕與連結高度至少 44px，英文標 `lang="en"`。
-- 聯絡表單會開啟訪客的郵件程式（`mailto:`），網站本身不收資料；信箱在 `lib/path.ts` 的 `EMAIL`，留空時表單與信箱會自動隱藏。
+- 聯絡表單會開啟訪客的郵件程式（`mailto:`），網站本身不收資料；信箱在 `lib/path.ts` 的 `EMAIL`，留空時整個交流區與選單連結會自動隱藏。
 - 分享預覽圖是 `public/og.jpg`。
 
 ## Stack

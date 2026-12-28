@@ -12,7 +12,7 @@ const links = [
   { href: "/#collection", zh: "館藏", en: "Collection" },
   { href: "/#gallery", zh: "影像", en: "Gallery" },
   { href: "/#recognition", zh: "履歷", en: "Record" },
-  { href: "/#consultation", zh: "交流", en: "Consult" },
+  ...(EMAIL ? [{ href: "/#consultation", zh: "交流", en: "Consult" }] : []),
 ];
 
 export default function Nav() {

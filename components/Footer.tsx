@@ -56,7 +56,7 @@ export default function Footer() {
         </div>
 
         {/* Sitemap */}
-        <div className="lg:col-span-3">
+        <div className={EMAIL ? "lg:col-span-3" : "lg:col-span-3 lg:col-start-10"}>
           <p className="font-han text-copy text-[var(--gold)] mb-3">
             目次
           </p>
@@ -67,7 +67,7 @@ export default function Footer() {
               ["/learn", "硯學入門"],
               ["/#gallery", "影像志"],
               ["/#recognition", "履歷"],
-              ["/#consultation", "藏硯交流"],
+              ...(EMAIL ? [["/#consultation", "藏硯交流"]] : []),
             ].map(([h, zh]) => (
               <li key={h}>
                 <a href={withBase(h as string)} className="flex min-h-[44px] items-center text-label hover:text-[var(--accent-text)] transition-colors">
@@ -78,20 +78,12 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Contact + QR */}
-        <div className="lg:col-span-4">
-          <p className="font-han text-copy text-[var(--gold)] mb-3">
-            書齋
-          </p>
-          <ul className="space-y-3 text-[var(--fg-muted)] font-han text-label tracking-[0.1em]">
-            {EMAIL && <li><a href={`mailto:${EMAIL}`} className="inline-flex min-h-[44px] items-center break-all hover:text-[var(--accent-text)] transition-colors">{EMAIL}</a></li>}
-            <li>微信　YanYun-Studio-2026</li>
-            <li>微博　@千年硯韻</li>
-            <li>Instagram　@yanyun.studio</li>
-            <li>小紅書　千年硯韻</li>
-          </ul>
-
-        </div>
+        {EMAIL && (
+          <div className="lg:col-span-3">
+            <p className="font-han text-copy text-[var(--gold)] mb-3">書齋</p>
+            <a href={`mailto:${EMAIL}`} className="inline-flex min-h-[44px] items-center break-all font-han text-label text-[var(--fg-muted)] hover:text-[var(--accent-text)] transition-colors">{EMAIL}</a>
+          </div>
+        )}
       </div>
 
       {/* Closing seal stamp + collector mark */}

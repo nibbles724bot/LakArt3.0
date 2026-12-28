@@ -1,3 +1,4 @@
+import { EMAIL } from "@/lib/path";
 import About from "@/components/About";
 import ArtOfInkstones from "@/components/ArtOfInkstones";
 import BackToTop from "@/components/BackToTop";
@@ -59,6 +60,8 @@ export default function Page() {
       />
       <Recognition />
 
+      {EMAIL && (
+        <>
       <ChapterMark
         numeral="柒"
         roman="VII"
@@ -66,6 +69,8 @@ export default function Page() {
         en="Correspondence · between connoisseurs"
       />
       <Consultation />
+        </>
+      )}
 
       </main>
       <Footer />
